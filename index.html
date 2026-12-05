@@ -2060,6 +2060,13 @@ header nav a { margin: 0; }
         <div id="admin-actividad-resumen" style="overflow-x:auto;margin-top:12px;"></div>
         <div id="admin-actividad-ficha" style="margin-top:16px;"></div>
       </div>
+      <div id="admin-resumen-aforo" style="padding:16px;margin:0 0 24px;background:#f4f8ff;border:1px solid #c9def8;border-radius:12px;">
+        <h3 style="margin:0 0 8px;color:#17365d;">Ocupación actual de los grupos</h3>
+        <p style="margin:0 0 12px;color:#415875;">Recuento automático de alumnos con asignación activa. Los alumnos sin horario asignado no cuentan en ningún grupo.</p>
+        <button type="button" id="admin-actualizar-aforo" style="background:#1769d2;color:#fff;border:0;border-radius:8px;padding:10px 14px;cursor:pointer;">Actualizar ocupación</button>
+        <p id="admin-aforo-mensaje" role="status" aria-live="polite"></p>
+        <div id="admin-aforo-lista" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;"></div>
+      </div>
       <div id="admin-gestor-recuperaciones" style="padding:16px;margin:0 0 24px;background:#fff8e9;border:1px solid #f0d9a8;border-radius:12px;">
         <h3 style="margin:0 0 8px;color:#73520b;">Solicitudes de recuperación</h3>
         <p>Revisa las solicitudes y decide si las aceptas, las rechazas o propones otro horario. Las solicitudes a grupos completos permanecen pendientes.</p>
@@ -2337,6 +2344,7 @@ header nav a { margin: 0; }
       if (tituloMateriales) tituloMateriales.style.display = "none";
       if (columnas) columnas.style.display = "none";
       await adminInicializar();
+      await adminCargarResumenAforo();
       await adminCargarSolicitudes();
       return;
     }
@@ -2364,7 +2372,6 @@ header nav a { margin: 0; }
     prepararSeguimientoAlumno(sesion.user.id, alumno);
     mostrarZonaPrivada(true);
     await cargarMateriales(alumno.curso);
-    await inicializarGestorRecuperaciones(alumno.id);
     await inicializarGestorRecuperaciones(alumno.id);
   }
 
@@ -2394,6 +2401,8 @@ header nav a { margin: 0; }
       if (tituloMateriales) tituloMateriales.style.display = "none";
       if (columnas) columnas.style.display = "none";
       await adminInicializar();
+      await adminCargarResumenAforo();
+      await adminCargarSolicitudes();
       return;
     }
 
@@ -2422,6 +2431,7 @@ header nav a { margin: 0; }
     prepararSeguimientoAlumno(data.user.id, alumno);
     mostrarZonaPrivada(true);
     await cargarMateriales(alumno.curso);
+    await inicializarGestorRecuperaciones(alumno.id);
   });
 
   formularioRegistro.addEventListener("submit", async function(evento) {
@@ -2515,7 +2525,17 @@ async function inicializarGestorRecuperaciones(alumnoId) {
   const {data: cierres, error:errC}=await supabaseClient.from("dias_cierre_academia").select("fecha").eq("activo",true);
   if (!errC) gestorCierres=new Set((cierres||[]).map(x=>x.fecha));
   const {data: vinculo,error:e1}=await supabaseClient.from("alumnos_academia").select("id").eq("alumno_web_id",alumnoId).maybeSingle();
-  if (e1 || !vinculo) { if(msg) msg.textContent="No se ha podido localizar tu asignación de grupos. Contacta con la academia."; return; }
+  if (e1) { if(msg) msg.textContent="No se ha podido consultar tu ficha de horarios. Contacta con la academia."; console.error(e1); return; }
+  if (!vinculo) {
+    gestorGruposDisponibles=[];
+    const zonaGrupos=document.getElementById("gestor-grupos-alumno");
+    if(zonaGrupos)zonaGrupos.textContent="Todavía no tienes un horario asignado. La academia podrá incorporarte a tus grupos cuando corresponda.";
+    const formularioRec=document.getElementById("form-solicitud-recuperacion");
+    if(formularioRec)formularioRec.querySelectorAll("input,select,button").forEach(control=>{control.disabled=true;});
+    if(msg)msg.textContent="No tienes clases habituales asignadas actualmente.";
+    await cargarMisSolicitudesGestor();
+    return;
+  }
   const {data: relaciones,error:e2}=await supabaseClient.from("alumnos_academia_grupos").select("grupo_id").eq("alumno_academia_id",vinculo.id).eq("activo",true);
   if (e2) { if(msg) msg.textContent="No se han podido consultar tus grupos."; return; }
   const ids=[...new Set((relaciones||[]).map(x=>x.grupo_id))];
@@ -2535,8 +2555,10 @@ async function inicializarGestorRecuperaciones(alumnoId) {
   destino.replaceChildren(new Option("Selecciona grupo de recuperación",""));
   todosGrupos.forEach(g=>g.horarios_grupos.forEach(h=>destino.add(new Option(`${g.nombre} · ${String(h.hora_inicio).slice(0,5)}–${String(h.hora_fin).slice(0,5)}`,`${g.id}|${h.hora_inicio}`))));
   destino.dataset.grupos=JSON.stringify(todosGrupos);
-  document.getElementById("gestor-grupos-alumno").innerHTML=gestorGruposDisponibles.length?`<strong>Tus grupos habituales</strong><ul>${gestorGruposDisponibles.map(g=>`<li>${escaparGestor(formatoGrupoGestor(g))}</li>`).join("")}</ul>`:"No tienes grupos activos asignados. Contacta con la academia.";
-  if(msg)msg.textContent="Recuerda: debes avisar antes de las 10:00 del día de tu clase.";
+  document.getElementById("gestor-grupos-alumno").innerHTML=gestorGruposDisponibles.length?`<strong>Tus grupos habituales</strong><ul>${gestorGruposDisponibles.map(g=>`<li>${escaparGestor(formatoGrupoGestor(g))}</li>`).join("")}</ul>`:"No tienes grupos activos asignados. Por ahora no tienes un horario desde el que solicitar recuperaciones. La academia podrá asignarte grupos más adelante.";
+  const formularioRec=document.getElementById("form-solicitud-recuperacion");
+  if(formularioRec){formularioRec.querySelectorAll("input,select,button").forEach(control=>{control.disabled=gestorGruposDisponibles.length===0;});}
+  if(msg)msg.textContent=gestorGruposDisponibles.length?"Recuerda: debes avisar antes de las 10:00 del día de tu clase.":"No tienes clases habituales asignadas actualmente.";
   await cargarMisSolicitudesGestor();
 }
 async function cargarMisSolicitudesGestor(){
@@ -2592,6 +2614,34 @@ document.getElementById("form-solicitud-recuperacion")?.addEventListener("submit
   msg.textContent=estado==="fuera_de_plazo"?respuesta:"Solicitud enviada. Queda pendiente de revisión por la administradora."+avisoAforo;
   e.target.reset(); await cargarMisSolicitudesGestor();
 });
+async function adminCargarResumenAforo(){
+  const zona=document.getElementById("admin-aforo-lista"),msg=document.getElementById("admin-aforo-mensaje");
+  if(!zona)return;
+  msg.textContent="Consultando grupos y asignaciones activas…";
+  const [{data:grupos,error:e1},{data:horarios,error:e2},{data:relaciones,error:e3}]=await Promise.all([
+    supabaseClient.from("grupos").select("id,nombre,capacidad_maxima,activo").eq("activo",true),
+    supabaseClient.from("horarios_grupos").select("grupo_id,dia_semana,hora_inicio,hora_fin,activo").eq("activo",true),
+    supabaseClient.from("alumnos_academia_grupos").select("grupo_id").eq("activo",true)
+  ]);
+  if(e1||e2||e3){msg.textContent="No se ha podido calcular la ocupación. Comprueba los permisos de lectura.";console.error(e1||e2||e3);return;}
+  const recuentos=new Map();(relaciones||[]).forEach(r=>recuentos.set(r.grupo_id,(recuentos.get(r.grupo_id)||0)+1));
+  const ordenDia={1:1,2:2,3:3,4:4,5:5};
+  const ordenados=(grupos||[]).map(g=>({...g,horario:(horarios||[]).filter(h=>h.grupo_id===g.id).sort((a,b)=>(ordenDia[a.dia_semana]||9)-(ordenDia[b.dia_semana]||9))[0],ocupacion:recuentos.get(g.id)||0})).sort((a,b)=>{
+    const da=a.horario?.dia_semana||9,db=b.horario?.dia_semana||9;
+    if(da!==db)return da-db;
+    return String(a.horario?.hora_inicio||"").localeCompare(String(b.horario?.hora_inicio||""));
+  });
+  zona.innerHTML=ordenados.map(g=>{
+    const h=g.horario,cap=Number(g.capacidad_maxima)||12,completo=g.ocupacion>=cap;
+    const nombre= h?`${DIAS_SEMANA_GESTOR[h.dia_semana]||"Día"} · ${String(h.hora_inicio).slice(0,5)}–${String(h.hora_fin).slice(0,5)}`:g.nombre;
+    const aviso=g.ocupacion>cap?"Aforo excepcional superado: no admitir nuevas solicitudes":completo?"Completo: nuevas solicitudes quedan para decisión administrativa":"Plazas disponibles";
+    return `<article style="padding:11px;border:1px solid ${completo?"#e7c98a":"#d8e5f5"};border-radius:9px;background:${completo?"#fffaf0":"#fff"};"><strong>${escaparGestor(nombre)}</strong><div style="font-size:20px;font-weight:700;color:#17365d;margin:5px 0;">${g.ocupacion} / ${cap}</div><small>${escaparGestor(aviso)}</small></article>`;
+  }).join("");
+  const totalActivos=(relaciones||[]).length;
+  msg.textContent=`${ordenados.length} grupos activos · ${totalActivos} asignaciones activas · recuento actualizado desde Supabase.`;
+}
+document.getElementById("admin-actualizar-aforo")?.addEventListener("click",adminCargarResumenAforo);
+
 async function adminCargarSolicitudes(){
   const zona=document.getElementById("admin-rec-lista"),msg=document.getElementById("admin-rec-mensaje"); if(!zona)return;
   msg.textContent="Cargando solicitudes…";
