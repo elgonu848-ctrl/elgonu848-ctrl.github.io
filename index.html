@@ -2086,6 +2086,25 @@ header nav a { margin: 0; }
         <div id="admin-actividad-resumen" style="overflow-x:auto;margin-top:12px;"></div>
         <div id="admin-actividad-ficha" style="margin-top:16px;"></div>
       </div>
+      <section id="admin-gestion-alumnos" style="padding:16px;margin:0 0 24px;background:#f7fbf8;border:1px solid #cfe7d7;border-radius:12px;">
+        <h3 style="margin:0 0 8px;color:#17633f;">Gestión de alumnos</h3>
+        <p style="margin:0 0 12px;color:#415875;">Vincula alumnos que ya tienen una cuenta aprobada, consulta sus grupos, modifica sus datos académicos y da de baja su ficha de la academia sin borrar el historial.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
+          <button type="button" id="admin-alumnos-recargar" style="background:#16805d;color:#fff;border:0;border-radius:8px;padding:10px 14px;cursor:pointer;">Actualizar listado</button>
+          <input id="admin-alumnos-buscar" type="search" placeholder="Buscar por nombre, correo o curso" style="flex:1;min-width:220px;padding:10px;border:1px solid #cbd9d0;border-radius:8px;">
+        </div>
+        <div id="admin-alumnos-mensaje" role="status" aria-live="polite"></div>
+        <div id="admin-alumnos-lista" style="overflow-x:auto;margin-top:12px;"></div>
+        <details style="margin-top:16px;padding:12px;background:#fff;border:1px solid #dce9df;border-radius:9px;">
+          <summary style="cursor:pointer;font-weight:700;color:#17633f;">Incorporar alumno con cuenta aprobada</summary>
+          <p style="font-size:13px;color:#586779;">Primero debe haberse registrado y su cuenta debe estar aprobada en la web. Desde aquí se crea su ficha en la academia y, opcionalmente, se le asigna un grupo.</p>
+          <label for="admin-alumno-nuevo">Alumno aprobado sin ficha en la academia</label>
+          <select id="admin-alumno-nuevo" style="display:block;width:100%;padding:10px;margin:6px 0 10px;border:1px solid #cbd9d0;border-radius:8px;"><option value="">Cargar alumnos disponibles</option></select>
+          <label for="admin-alumno-grupo-nuevo">Grupo (opcional)</label>
+          <select id="admin-alumno-grupo-nuevo" style="display:block;width:100%;padding:10px;margin:6px 0 10px;border:1px solid #cbd9d0;border-radius:8px;"><option value="">Sin asignar horario por ahora</option></select>
+          <button type="button" id="admin-alumno-incorporar" style="background:#16805d;color:#fff;border:0;border-radius:8px;padding:10px 14px;cursor:pointer;">Incorporar alumno</button>
+        </details>
+      </section>
       <div id="admin-resumen-aforo" style="padding:16px;margin:0 0 24px;background:#f4f8ff;border:1px solid #c9def8;border-radius:12px;">
         <h3 style="margin:0 0 8px;color:#17365d;">Ocupación actual de los grupos</h3>
         <p style="margin:0 0 12px;color:#415875;">Recuento automático de alumnos con asignación activa. Los alumnos sin horario asignado no cuentan en ningún grupo.</p>
@@ -2100,7 +2119,7 @@ header nav a { margin: 0; }
       </div>
       <div id="admin-gestor-recuperaciones" style="padding:16px;margin:0 0 24px;background:#fff8e9;border:1px solid #f0d9a8;border-radius:12px;">
         <h3 style="margin:0 0 8px;color:#73520b;">Gestión de solicitudes de cambio de clase</h3>
-        <p>Revisa cada petición, consulta la ocupación semanal y acepta, ofrece uno o varios turnos alternativos o deniega indicando el motivo. Las solicitudes a turnos completos permanecen pendientes hasta que tomes una decisión.</p>
+        <p>Revisa cada petición, consulta la ocupación semanal y acepta, ofrece una única alternativa o deniega indicando el motivo. Las solicitudes a turnos completos permanecen pendientes hasta que tomes una decisión.</p>
         <button type="button" id="admin-recargar-solicitudes" style="background:#17365d;color:#fff;border:0;border-radius:8px;padding:10px 14px;cursor:pointer;">Actualizar solicitudes</button>
         <p id="admin-rec-mensaje" role="status" aria-live="polite"></p>
         <div id="admin-rec-lista"></div>
@@ -2783,32 +2802,40 @@ async function adminCargarResumenAforo(){
   const zona=document.getElementById("admin-aforo-lista"),msg=document.getElementById("admin-aforo-mensaje");
   if(!zona)return;
   adminActualizarEtiquetaSemana();
-  msg.textContent="Consultando grupos y asignaciones activas…";
-  const [{data:grupos,error:e1},{data:horarios,error:e2},{data:relaciones,error:e3}]=await Promise.all([
+  msg.textContent="Calculando la ocupación de cada fecha…";
+  const {lunes,viernes}=adminFechasSemana();
+  const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  const [{data:grupos,error:e1},{data:horarios,error:e2},{data:relaciones,error:e3},{data:cambios,error:e4},{data:cierres,error:e5}]=await Promise.all([
     supabaseClient.from("grupos").select("id,nombre,capacidad_maxima,activo").eq("activo",true),
     supabaseClient.from("horarios_grupos").select("grupo_id,dia_semana,hora_inicio,hora_fin,activo").eq("activo",true),
-    supabaseClient.from("alumnos_academia_grupos").select("grupo_id").eq("activo",true)
+    supabaseClient.from("alumnos_academia_grupos").select("grupo_id").eq("activo",true),
+    supabaseClient.from("solicitudes_cambio").select("grupo_origen_id,fecha_clase_original,fecha_solicitada,grupo_destino_id,estado").eq("estado","aceptada"),
+    supabaseClient.from("dias_cierre_academia").select("fecha,descripcion").eq("activo",true).gte("fecha",iso(lunes)).lte("fecha",iso(viernes))
   ]);
-  if(e1||e2||e3){msg.textContent="No se ha podido calcular la ocupación. Comprueba los permisos de lectura.";console.error(e1||e2||e3);return;}
-  const recuentos=new Map();(relaciones||[]).forEach(r=>recuentos.set(r.grupo_id,(recuentos.get(r.grupo_id)||0)+1));
-  const gruposPorId=new Map((grupos||[]).map(g=>[g.id,{...g,ocupacion:recuentos.get(g.id)||0}]));
-  const dias=[1,2,3,4,5];
-  const turnos=new Map();
+  if(e1||e2||e3||e4||e5){msg.textContent="No se ha podido calcular la ocupación. Comprueba los permisos de lectura.";console.error(e1||e2||e3||e4||e5);return;}
+  const base=new Map();(relaciones||[]).forEach(r=>base.set(r.grupo_id,(base.get(r.grupo_id)||0)+1));
+  const gm=new Map((grupos||[]).map(g=>[g.id,g]));
+  const dias=[1,2,3,4,5],nombresDias=["Lunes","Martes","Miércoles","Jueves","Viernes"];
+  const porDia=new Map();
   (horarios||[]).forEach(h=>{
-    if(!dias.includes(Number(h.dia_semana)))return;
-    const inicio=String(h.hora_inicio||"").slice(0,5),fin=String(h.hora_fin||"").slice(0,5);
-    const clave=`${inicio}|${fin}`;
-    if(!turnos.has(clave))turnos.set(clave,{inicio,fin,porDia:new Map()});
-    const grupo=gruposPorId.get(h.grupo_id); if(!grupo)return;
-    const turno=turnos.get(clave);
-    if(!turno.porDia.has(Number(h.dia_semana)))turno.porDia.set(Number(h.dia_semana),[]);
-    turno.porDia.get(Number(h.dia_semana)).push(grupo);
+    const d=Number(h.dia_semana);if(!dias.includes(d)||!gm.has(h.grupo_id))return;
+    if(!porDia.has(d))porDia.set(d,[]);
+    porDia.get(d).push(h);
   });
-  const ordenados=[...turnos.values()].sort((a,b)=>a.inicio.localeCompare(b.inicio)||a.fin.localeCompare(b.fin));
-  const cabeceras=["Lunes","Martes","Miércoles","Jueves","Viernes"];
-  zona.innerHTML=`<table class="tabla-aforo" style="width:100%;min-width:850px;border-collapse:separate;border-spacing:5px;table-layout:fixed;"><thead><tr><th style="width:125px;">Turno</th>${cabeceras.map(d=>`<th>${d}</th>`).join("")}</tr></thead><tbody>${ordenados.map(t=>`<tr><th class="aforo-turno">${escaparGestor(t.inicio)}–${escaparGestor(t.fin)}</th>${dias.map(d=>{const lista=t.porDia.get(d)||[];return `<td>${lista.length?lista.map(g=>{const cap=Number(g.capacidad_maxima)||12,completo=g.ocupacion>=cap;const aviso=g.ocupacion>cap?"Aforo superado":completo?"Completo · solicitudes pendientes de decisión":"Plazas disponibles";return `<div class="aforo-grupo ${completo?"aforo-completo":""}"><strong>${escaparGestor(g.nombre||"Grupo")}</strong><span class="aforo-cifra">${g.ocupacion}/${cap}</span><small>${aviso}</small></div>`;}).join(""):'<span class="aforo-vacio">—</span>'}</td>`;}).join("")}</tr>`).join("")}</tbody></table>`;
-  const totalActivos=(relaciones||[]).length;
-  msg.textContent=`${gruposPorId.size} grupos activos · ${totalActivos} asignaciones activas · distribución por día y turno actualizada desde Supabase.`;
+  const festivos=new Map((cierres||[]).map(c=>[c.fecha,c.descripcion||"La academia permanece cerrada"]));
+  const fechas=dias.map((_,i)=>{const d=new Date(lunes);d.setDate(lunes.getDate()+i);return d;});
+  const filas=[...new Set((horarios||[]).filter(h=>dias.includes(Number(h.dia_semana))).map(h=>`${String(h.hora_inicio).slice(0,5)}|${String(h.hora_fin).slice(0,5)}`))].sort((a,b)=>a.localeCompare(b));
+  const fmt=d=>d.toLocaleDateString("es-ES",{day:"2-digit",month:"2-digit"});
+  const ocupacionEnFecha=(grupoId,fecha)=>{
+    let n=base.get(grupoId)||0;
+    (cambios||[]).forEach(c=>{
+      if(c.fecha_clase_original===fecha && c.grupo_origen_id===grupoId)n--;
+      if(c.fecha_solicitada===fecha && c.grupo_destino_id===grupoId)n++;
+    });
+    return Math.max(0,n);
+  };
+  zona.innerHTML=`<table class="tabla-aforo" style="width:100%;min-width:850px;border-collapse:separate;border-spacing:5px;table-layout:fixed;"><thead><tr><th style="width:125px;">Turno</th>${fechas.map((d,i)=>`<th>${nombresDias[i]}<br><small>${fmt(d)}</small></th>`).join("")}</tr></thead><tbody>${filas.map(key=>{const [ini,fin]=key.split("|");return `<tr><th class="aforo-turno">${escaparGestor(ini)}–${escaparGestor(fin)}</th>${fechas.map((fecha,i)=>{const fechaISO=iso(fecha);if(festivos.has(fechaISO))return `<td style="padding:7px;background:#f2f3f5;border-radius:8px;color:#7a3440;text-align:center;"><strong>CERRADO</strong><small style="display:block;">${escaparGestor(festivos.get(fechaISO))}</small></td>`;const lista=(porDia.get(i+1)||[]).filter(h=>`${String(h.hora_inicio).slice(0,5)}|${String(h.hora_fin).slice(0,5)}`===key);return `<td>${lista.length?lista.map(h=>{const g=gm.get(h.grupo_id),n=ocupacionEnFecha(g.id,fechaISO),cap=Number(g.capacidad_maxima)||12,clase=n>=cap?"aforo-completo":n>=cap-2?"aforo-casi-completo":"";return `<div class="aforo-grupo ${clase}" style="margin:3px 0;"><strong>${escaparGestor(g.nombre||"Grupo")}</strong><span class="aforo-cifra">${n}/${cap}</span><small>${n>=cap?"Completo":n>=cap-2?"Próximo a completarse":"Plazas disponibles"}</small></div>`;}).join(""):'<span class="aforo-vacio">—</span>'}</td>`;}).join("")}</tr>`;}).join("")}</tbody></table>`;
+  msg.textContent=`${grupos?.length||0} grupos activos. Ocupación por fecha calculada con asignaciones activas, cambios aceptados y festivos. Las solicitudes pendientes no modifican el aforo.`;
 }
 document.getElementById("admin-actualizar-aforo")?.addEventListener("click",adminCargarResumenAforo);
 
@@ -2833,8 +2860,8 @@ async function adminCargarSolicitudes(){
       ${pendiente?`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;"><button type="button" data-rec-simular="${x.id}" style="background:#6b4db3;color:white;border:0;border-radius:8px;padding:10px 15px;font-weight:700;cursor:pointer;">Vista previa del planning</button><button type="button" data-rec-accion="aceptada" data-rec-id="${x.id}" style="background:#187343;color:white;border:0;border-radius:8px;padding:10px 15px;font-weight:700;cursor:pointer;">Aceptar solicitud</button><button type="button" data-rec-toggle="alternativas" data-rec-id="${x.id}" style="background:#1769d2;color:white;border:0;border-radius:8px;padding:10px 15px;font-weight:700;cursor:pointer;">Sugerir alternativas</button><button type="button" data-rec-accion="no_posible" data-rec-id="${x.id}" style="background:#a52b2b;color:white;border:0;border-radius:8px;padding:10px 15px;font-weight:700;cursor:pointer;">Denegar</button></div>
       <div id="admin-rec-simulacion-${x.id}" hidden style="padding:13px;margin:10px 0 12px;border:1px solid #cfc4eb;border-radius:10px;background:#faf8ff;"></div>
       <div id="admin-rec-alts-${x.id}" hidden style="padding:13px;border:1px solid #c9d9ed;border-radius:10px;background:#f7faff;">
-        <strong>Proponer uno o varios turnos alternativos</strong>
-        <p style="margin:5px 0 10px;font-size:13px;color:#42546a;">Elige una fecha posterior a la clase original (máximo 14 días después) y carga los turnos que tengan plazas. Puedes marcar varias opciones.</p>
+        <strong>Proponer un único turno alternativo</strong>
+        <p style="margin:5px 0 10px;font-size:13px;color:#42546a;">Elige una fecha posterior a la clase original (máximo 14 días después) y carga los turnos que tengan plazas. Solo puedes ofrecer una alternativa.</p>
         <label style="display:block;font-weight:600;margin-bottom:5px;" for="admin-rec-fecha-${x.id}">Fecha alternativa</label>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;"><input type="date" id="admin-rec-fecha-${x.id}" min="${iso(min)}" max="${iso(max)}" value="${escaparGestor(x.fecha_solicitada)}" style="padding:9px;border:1px solid #b9c9dc;border-radius:7px;"><button type="button" data-rec-cargar-alts="${x.id}" style="background:#17365d;color:#fff;border:0;border-radius:7px;padding:10px 13px;cursor:pointer;">Consultar turnos disponibles</button></div>
         <div id="admin-rec-opciones-${x.id}" style="margin-top:10px;"></div>
@@ -2904,18 +2931,19 @@ document.getElementById("admin-rec-lista")?.addEventListener("click",async e=>{
     const gm=new Map((grupos||[]).map(g=>[g.id,g]));
     const disponibles=(horarios||[]).filter(h=>{const g=gm.get(h.grupo_id);return g&&(counts.get(g.id)||0)<(Number(g.capacidad_maxima)||12);});
     if(!disponibles.length){zona.innerHTML='<p>No hay turnos con plazas disponibles para esa fecha.</p>';return;}
-    zona.innerHTML=`<p style="font-weight:700;margin:8px 0;">Marca todos los turnos que quieras ofrecer:</p>${disponibles.map(h=>{const g=gm.get(h.grupo_id),n=counts.get(g.id)||0,cap=Number(g.capacidad_maxima)||12;return `<label style="display:flex;gap:8px;align-items:center;padding:8px;margin:5px 0;background:#fff;border:1px solid #dce5ef;border-radius:7px;"><input type="checkbox" data-rec-alt-opcion="${id}" data-grupo="${g.id}" data-inicio="${String(h.hora_inicio).slice(0,5)}" data-fin="${String(h.hora_fin).slice(0,5)}"><span><strong>${escaparGestor(g.nombre||`Grupo ${g.id}`)}</strong> · ${String(h.hora_inicio).slice(0,5)}–${String(h.hora_fin).slice(0,5)} · ${n}/${cap} plazas ocupadas</span></label>`;}).join("")}`;
+    zona.innerHTML=`<p style="font-weight:700;margin:8px 0;">Selecciona un único turno alternativo:</p>${disponibles.map(h=>{const g=gm.get(h.grupo_id),n=counts.get(g.id)||0,cap=Number(g.capacidad_maxima)||12;return `<label style="display:flex;gap:8px;align-items:center;padding:8px;margin:5px 0;background:#fff;border:1px solid #dce5ef;border-radius:7px;"><input type="radio" name="rec-alt-${id}" data-rec-alt-opcion="${id}" data-grupo="${g.id}" data-inicio="${String(h.hora_inicio).slice(0,5)}" data-fin="${String(h.hora_fin).slice(0,5)}"><span><strong>${escaparGestor(g.nombre||`Grupo ${g.id}`)}</strong> · ${String(h.hora_inicio).slice(0,5)}–${String(h.hora_fin).slice(0,5)} · ${n}/${cap} plazas ocupadas</span></label>`;}).join("")}`;
     return;
   }
   const guardar=e.target.closest("button[data-rec-guardar-alts]");
   if(guardar){
     const id=guardar.dataset.recGuardarAlts,fecha=document.getElementById(`admin-rec-fecha-${id}`)?.value;
-    const checks=[...document.querySelectorAll(`input[data-rec-alt-opcion="${id}"]:checked`)];
-    if(!fecha||!checks.length){alert("Selecciona una fecha y al menos un turno alternativo disponible.");return;}
-    const opciones=checks.map(c=>{const label=c.closest("label")?.innerText||`Grupo ${c.dataset.grupo}`;return `• ${label.trim()}`;});
+    const opcion=document.querySelector(`input[data-rec-alt-opcion="${id}"]:checked`);
+    if(!fecha||!opcion){alert("Selecciona una fecha y un único turno alternativo.");return;}
+    const label=opcion.closest("label")?.innerText||`Grupo ${opcion.dataset.grupo}`;
     const nota=document.getElementById(`admin-rec-nota-${id}`)?.value.trim();
-    const respuesta=`Te proponemos estas alternativas para el ${fecha}:\n${opciones.join("\n")}${nota?`\n\n${nota}`:""}`;
-    const {error}=await supabaseClient.from("solicitudes_cambio").update({estado:"alternativa_propuesta",mensaje_respuesta:respuesta,fecha_resolucion:new Date().toISOString()}).eq("id",id);
+    const hora=opcion.dataset.inicio;
+    const respuesta=`Te proponemos esta alternativa para el ${fecha}:\n• ${label.trim()}${nota?`\n\n${nota}`:""}`;
+    const {error}=await supabaseClient.from("solicitudes_cambio").update({estado:"alternativa_propuesta",fecha_alternativa:fecha,hora_alternativa:hora,mensaje_respuesta:respuesta,fecha_resolucion:new Date().toISOString()}).eq("id",id);
     if(error){alert("No se pudieron guardar las alternativas. Revisa los permisos de administración.");console.error(error);return;}
     await adminCargarSolicitudes();return;
   }
@@ -2926,11 +2954,71 @@ document.getElementById("admin-rec-lista")?.addEventListener("click",async e=>{
     const m=motivo.trim()==="1"?"Turno completo":motivo.trim()==="2"?"Incumplimiento de una de las normas de la normativa de cambio de clases":motivo.trim()==="3"?prompt("Escribe el motivo:"):motivo;
     if(!m)return;respuesta=m;
   }
-  if(estado==="aceptada")respuesta="Solicitud aceptada. La recuperación queda confirmada.";
+  if(estado==="aceptada"){
+    // Revalidar la capacidad en el día solicitado antes de confirmar.
+    const {data:sol,error:es}=await supabaseClient.from("solicitudes_cambio").select("grupo_destino_id,fecha_solicitada,grupo_origen_id,fecha_clase_original").eq("id",id).maybeSingle();
+    if(es||!sol){alert("No se pudo comprobar la solicitud. Sigue pendiente.");console.error(es);return;}
+    const [{data:g,error:eg},{data:as,error:ea},{data:aceptadas,error:ec},{data:cierre,error:eh}]=await Promise.all([
+      supabaseClient.from("grupos").select("id,nombre,capacidad_maxima").eq("id",sol.grupo_destino_id).maybeSingle(),
+      supabaseClient.from("alumnos_academia_grupos").select("id").eq("grupo_id",sol.grupo_destino_id).eq("activo",true),
+      supabaseClient.from("solicitudes_cambio").select("id,grupo_origen_id,grupo_destino_id,fecha_clase_original,fecha_solicitada").eq("estado","aceptada").neq("id",id),
+      supabaseClient.from("dias_cierre_academia").select("fecha").eq("fecha",sol.fecha_solicitada).eq("activo",true).limit(1)
+    ]);
+    if(eg||ea||ec||eh){alert("No se pudo verificar el aforo o el calendario. La solicitud sigue pendiente.");console.error(eg||ea||ec||eh);return;}
+    if(cierre?.length){alert("No se puede aceptar: la academia permanece cerrada en la fecha solicitada.");return;}
+    let ocupacion=(as||[]).length;
+    (aceptadas||[]).forEach(c=>{if(c.fecha_clase_original===sol.fecha_solicitada&&String(c.grupo_origen_id)===String(sol.grupo_destino_id))ocupacion--;if(c.fecha_solicitada===sol.fecha_solicitada&&String(c.grupo_destino_id)===String(sol.grupo_destino_id))ocupacion++;});
+    const capacidad=Number(g?.capacidad_maxima)||12;
+    if(ocupacion>=capacidad){alert(`El turno está completo (${ocupacion}/${capacidad}). La solicitud permanecerá pendiente para que puedas proponer una alternativa o denegarla.`);return;}
+    respuesta="Solicitud aceptada. La recuperación queda confirmada.";
+  }
   const {error}=await supabaseClient.from("solicitudes_cambio").update({estado,mensaje_respuesta:respuesta,fecha_resolucion:new Date().toISOString()}).eq("id",id);
   if(error){alert("No se pudo actualizar la solicitud. Revisa la consola.");console.error(error);return;}
   await adminCargarSolicitudes();
 });
+
+// Gestión visual de alumnos: trabaja con cuentas ya aprobadas en public.alumnos.
+async function adminCargarGestionAlumnos(){
+  const zona=document.getElementById('admin-alumnos-lista'),msg=document.getElementById('admin-alumnos-mensaje');if(!zona)return;
+  msg.textContent='Cargando alumnos…';
+  const [{data:aa,error:e1},{data:al,error:e2},{data:grupos,error:e3}]=await Promise.all([
+    supabaseClient.from('alumnos_academia').select('id,nombre_completo,alumno_web_id,activo,created_at'),
+    supabaseClient.from('alumnos').select('id,nombre,apellidos,email,telefono,curso,user_id,aprobado'),
+    supabaseClient.from('grupos').select('id,nombre,capacidad_maxima,activo').eq('activo',true)
+  ]);
+  if(e1||e2||e3){msg.textContent='No se pudo cargar la gestión. Comprueba los permisos RLS de lectura.';console.error(e1||e2||e3);return;}
+  window.__adminAlumnosCache={aa:aa||[],al:al||[],grupos:grupos||[]};
+  const linked=new Set((aa||[]).map(x=>String(x.alumno_web_id)));
+  const disponibles=(al||[]).filter(a=>a.aprobado===true&&!linked.has(String(a.id)));
+  const sel=document.getElementById('admin-alumno-nuevo');if(sel){sel.innerHTML='<option value="">Selecciona un alumno aprobado</option>'+disponibles.map(a=>`<option value="${a.id}">${escaparGestor(`${a.nombre||''} ${a.apellidos||''}`.trim())} · ${escaparGestor(a.email||'')}</option>`).join('');}
+  const sg=document.getElementById('admin-alumno-grupo-nuevo');if(sg){sg.innerHTML='<option value="">Sin asignar horario por ahora</option>'+(grupos||[]).map(g=>`<option value="${g.id}">${escaparGestor(g.nombre)} · capacidad ${Number(g.capacidad_maxima)||12}</option>`).join('');}
+  const q=(document.getElementById('admin-alumnos-buscar')?.value||'').trim().toLocaleLowerCase('es');
+  const rows=(aa||[]).map(x=>{const a=(al||[]).find(y=>String(y.id)===String(x.alumno_web_id));return {x,a};}).filter(({x,a})=>{const t=[x.nombre_completo,a?.nombre,a?.apellidos,a?.email,a?.curso].join(' ').toLocaleLowerCase('es');return !q||t.includes(q);}).sort((u,v)=>(u.x.nombre_completo||'').localeCompare(v.x.nombre_completo||'','es'));
+  if(!rows.length){zona.innerHTML='<p>No hay alumnos que coincidan con la búsqueda.</p>';}
+  else zona.innerHTML=rows.map(({x,a})=>`<article style="padding:12px;margin:8px 0;border:1px solid #dce9df;border-radius:9px;background:#fff;min-width:560px;"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;"><strong>${escaparGestor(x.nombre_completo||`${a?.nombre||''} ${a?.apellidos||''}`)}</strong><span style="font-size:12px;font-weight:700;color:${x.activo?'#16805d':'#a52b2b'};">${x.activo?'ACTIVO':'DE BAJA'}</span></div><div style="font-size:13px;color:#586779;margin:5px 0 10px;">${escaparGestor(a?.email||'Sin correo')} · ${escaparGestor(a?.curso||'Sin curso')} · ${escaparGestor(a?.telefono||'Sin teléfono')}</div><div style="display:flex;gap:7px;flex-wrap:wrap;"><button type="button" data-alumno-editar="${x.id}" style="padding:8px 11px;border:0;border-radius:7px;background:#1769d2;color:white;cursor:pointer;">Editar datos</button><button type="button" data-alumno-grupos="${x.id}" style="padding:8px 11px;border:0;border-radius:7px;background:#596b7d;color:white;cursor:pointer;">Ver/asignar grupos</button><button type="button" data-alumno-baja="${x.id}" data-activo="${x.activo?'1':'0'}" style="padding:8px 11px;border:0;border-radius:7px;background:${x.activo?'#a52b2b':'#16805d'};color:white;cursor:pointer;">${x.activo?'Dar de baja':'Reactivar'}</button></div><div id="admin-alumno-detalle-${x.id}" style="margin-top:10px;"></div></article>`).join('');
+  msg.textContent=`${rows.length} fichas mostradas · ${disponibles.length} cuentas aprobadas disponibles para incorporar.`;
+}
+document.getElementById('admin-alumnos-recargar')?.addEventListener('click',adminCargarGestionAlumnos);
+document.getElementById('admin-alumnos-buscar')?.addEventListener('input',()=>adminCargarGestionAlumnos());
+document.getElementById('admin-alumno-incorporar')?.addEventListener('click',async()=>{
+  const msg=document.getElementById('admin-alumnos-mensaje'),id=document.getElementById('admin-alumno-nuevo')?.value,grupo=document.getElementById('admin-alumno-grupo-nuevo')?.value;if(!id){msg.textContent='Selecciona un alumno aprobado.';return;}
+  const a=window.__adminAlumnosCache?.al.find(x=>String(x.id)===String(id));if(!a)return;
+  const nombre=`${a.nombre||''} ${a.apellidos||''}`.trim();
+  const {data:link,error}=await supabaseClient.from('alumnos_academia').insert({nombre_completo:nombre,alumno_web_id:a.id,activo:true}).select('id').single();
+  if(error){msg.textContent='No se pudo incorporar. Comprueba permisos RLS y que no exista ya una ficha.';console.error(error);return;}
+  if(grupo){const {error:e}=await supabaseClient.from('alumnos_academia_grupos').insert({alumno_academia_id:link.id,grupo_id:Number(grupo),activo:true,fecha_incorporacion:new Date().toISOString().slice(0,10)});if(e){msg.textContent='La ficha se creó, pero no se pudo asignar el grupo. Puedes asignarlo desde “Ver/asignar grupos”.';console.error(e);await adminCargarGestionAlumnos();return;}}
+  msg.textContent='Alumno incorporado correctamente.';await adminCargarGestionAlumnos();
+});
+document.getElementById('admin-alumnos-lista')?.addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;const cache=window.__adminAlumnosCache;if(!cache)return;
+  const id=b.dataset.alumnoEditar||b.dataset.alumnoGrupos||b.dataset.alumnoBaja;if(!id)return;
+  const x=cache.aa.find(z=>String(z.id)===String(id)),a=cache.al.find(z=>String(z.id)===String(x?.alumno_web_id)),panel=document.getElementById(`admin-alumno-detalle-${id}`);if(!x||!panel)return;
+  if(b.dataset.alumnoEditar){if(!a){panel.textContent='No se encuentra la ficha web vinculada.';return;}panel.innerHTML=`<form data-alumno-form="${id}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;"><label>Nombre<input name="nombre" value="${escaparGestor(a.nombre||'')}" required style="display:block;width:100%;padding:8px;box-sizing:border-box;"></label><label>Apellidos<input name="apellidos" value="${escaparGestor(a.apellidos||'')}" required style="display:block;width:100%;padding:8px;box-sizing:border-box;"></label><label>Teléfono<input name="telefono" value="${escaparGestor(a.telefono||'')}" style="display:block;width:100%;padding:8px;box-sizing:border-box;"></label><label>Curso<input name="curso" value="${escaparGestor(a.curso||'')}" required style="display:block;width:100%;padding:8px;box-sizing:border-box;"></label><button type="submit" style="background:#16805d;color:#fff;border:0;border-radius:7px;padding:9px;">Guardar cambios</button></form>`;return;}
+  if(b.dataset.alumnoGrupos){const {data:rels,error}=await supabaseClient.from('alumnos_academia_grupos').select('id,grupo_id,activo,fecha_incorporacion').eq('alumno_academia_id',id);if(error){panel.textContent='No se pudieron consultar los grupos.';console.error(error);return;}panel.innerHTML=`<strong>Grupos asignados</strong>${(rels||[]).map(r=>{const g=cache.grupos.find(z=>String(z.id)===String(r.grupo_id));return `<div style="padding:6px 0;">${escaparGestor(g?.nombre||`Grupo ${r.grupo_id}`)} · ${r.activo?'Activo':'Inactivo'}</div>`;}).join('')||'<p>Sin grupos asignados.</p>'}<div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px;"><select id="admin-asignar-grupo-${id}" style="padding:8px;">${cache.grupos.map(g=>`<option value="${g.id}">${escaparGestor(g.nombre)}</option>`).join('')}</select><button type="button" data-alumno-anadir-grupo="${id}" style="background:#16805d;color:white;border:0;border-radius:7px;padding:8px;">Asignar grupo</button></div>`;return;}
+  if(b.dataset.alumnoBaja){const activo=b.dataset.activo==='1';if(!confirm(activo?'¿Dar de baja a este alumno? Se desactivarán sus asignaciones, pero no se borrará su historial.':'¿Reactivar la ficha de este alumno?'))return;const {error}=await supabaseClient.from('alumnos_academia').update({activo:!activo}).eq('id',id);if(error){alert('No se pudo actualizar la ficha.');console.error(error);return;}if(activo){const {error:e2}=await supabaseClient.from('alumnos_academia_grupos').update({activo:false}).eq('alumno_academia_id',id);if(e2)console.error(e2);}await adminCargarGestionAlumnos();return;}
+});
+document.getElementById('admin-alumnos-lista')?.addEventListener('submit',async e=>{const f=e.target.closest('form[data-alumno-form]');if(!f)return;e.preventDefault();const id=f.dataset.alumnoForm,x=window.__adminAlumnosCache.aa.find(z=>String(z.id)===String(id));const fd=new FormData(f),payload={nombre:fd.get('nombre').trim(),apellidos:fd.get('apellidos').trim(),telefono:fd.get('telefono').trim(),curso:fd.get('curso').trim()};const {error}=await supabaseClient.from('alumnos').update(payload).eq('id',x.alumno_web_id);if(error){alert('No se pudieron guardar los datos.');console.error(error);return;}await adminCargarGestionAlumnos();});
+document.getElementById('admin-alumnos-lista')?.addEventListener('click',async e=>{const b=e.target.closest('button[data-alumno-anadir-grupo]');if(!b)return;const id=b.dataset.alumnoAnadirGrupo,sel=document.getElementById(`admin-asignar-grupo-${id}`);if(!sel?.value)return;const {error}=await supabaseClient.from('alumnos_academia_grupos').insert({alumno_academia_id:Number(id),grupo_id:Number(sel.value),activo:true,fecha_incorporacion:new Date().toISOString().slice(0,10)});if(error){alert('No se pudo asignar el grupo.');console.error(error);return;}await adminCargarGestionAlumnos();});
 
 async function cargarMateriales(cursoAlumno) {
   const tipos = ["apuntes", "ejercicios"];
