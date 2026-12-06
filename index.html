@@ -980,7 +980,12 @@ header nav a {
       .botones-cookies-analitica button { flex: 1; }
     }
 
-  </style>
+  
+#form-solicitud-recuperacion > label { min-width:0; }
+@media (max-width: 720px) {
+  #form-solicitud-recuperacion { grid-template-columns:1fr !important; }
+}
+</style>
 <style>\n
 /* Ajuste final de la cabecera de Zona de alumnos */
 #acceso .zona-banner {
@@ -2042,12 +2047,12 @@ header nav a { margin: 0; }
         <p><strong>Nota:</strong> Esta normativa está sujeta a que exista horario disponible para ser utilizado.</p>
       </div>
       <div id="gestor-grupos-alumno" style="margin:14px 0;"></div>
-      <h4>Solicitar recuperación</h4>
-      <form id="form-solicitud-recuperacion" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;align-items:end;">
-        <label>Clase que vas a recuperar<select id="rec-grupo-origen" required style="display:block;width:100%;padding:10px;margin-top:5px;"><option value="">Cargando tus grupos…</option></select></label>
-        <label>Fecha de la clase original<input id="rec-fecha-original" type="date" required style="display:block;width:100%;padding:10px;margin-top:5px;"></label>
-        <label>Día solicitado<input id="rec-fecha-destino" type="date" required aria-label="Selecciona en el calendario el día en que quieres recuperar la clase" style="display:block;width:100%;padding:10px;margin-top:5px;"></label>
-        <label>Turno solicitado<select id="rec-turno-destino" required style="display:block;width:100%;padding:10px;margin-top:5px;">
+      <h4>Solicitud de cambio de clase</h4>
+      <form id="form-solicitud-recuperacion" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch;">
+        
+        <label style="display:flex;flex-direction:column;justify-content:space-between;gap:9px;padding:13px;border:1px solid #cbd9ea;border-radius:10px;background:#f8fbff;font-weight:600;">CLASE QUE QUIERES CAMBIAR<input id="rec-fecha-original" type="date" required style="box-sizing:border-box;display:block;width:100%;padding:10px;margin-top:5px;border:1px solid #b8c8dc;border-radius:7px;background:#fff;font-weight:400;"></label>
+        <label style="display:flex;flex-direction:column;justify-content:space-between;gap:9px;padding:13px;border:1px solid #cbd9ea;border-radius:10px;background:#f8fbff;font-weight:600;">DÍA AL QUE QUIERES PASAR ESA CLASE<input id="rec-fecha-destino" type="date" required aria-label="Selecciona en el calendario el día al que quieres pasar esa clase" style="box-sizing:border-box;display:block;width:100%;padding:10px;margin-top:5px;border:1px solid #b8c8dc;border-radius:7px;background:#fff;font-weight:400;"></label>
+        <label style="display:flex;flex-direction:column;justify-content:space-between;gap:9px;padding:13px;border:1px solid #cbd9ea;border-radius:10px;background:#f8fbff;font-weight:600;">TURNO DESEADO<select id="rec-turno-destino" required style="box-sizing:border-box;display:block;width:100%;padding:10px;margin-top:5px;border:1px solid #b8c8dc;border-radius:7px;background:#fff;font-weight:400;">
           <option value="">Selecciona un turno</option>
           <option value="A">A: de 15:30 a 17:00 h</option>
           <option value="B">B: de 17:00 a 18:30 h</option>
@@ -2566,9 +2571,6 @@ async function inicializarGestorRecuperaciones(alumnoId) {
   const {data:horarios,error:e4}=await supabaseClient.from("horarios_grupos").select("grupo_id,dia_semana,hora_inicio,hora_fin,activo").eq("activo",true);
   if(e3||e4){if(msg)msg.textContent="No se han podido cargar los horarios.";return;}
   gestorGruposDisponibles=(grupos||[]).map(g=>({...g,horarios_grupos:(horarios||[]).filter(h=>h.grupo_id===g.id)}));
-  const origen=document.getElementById("rec-grupo-origen");
-  origen.replaceChildren(new Option("Selecciona tu grupo habitual",""));
-  gestorGruposDisponibles.forEach(g=>origen.add(new Option(formatoGrupoGestor(g),g.id)));
   const destino=document.getElementById("rec-grupo-destino");
   destino.replaceChildren(new Option("Selecciona grupo de recuperación",""));
   const {data:todos}=await supabaseClient.from("grupos").select("id,nombre,capacidad_maxima,activo").eq("activo",true);
@@ -2682,17 +2684,22 @@ document.getElementById("rec-turno-destino")?.addEventListener("change",actualiz
 document.getElementById("form-solicitud-recuperacion")?.addEventListener("submit",async e=>{
   e.preventDefault(); const msg=document.getElementById("rec-mensaje");
   if(!gestorCierresCargados){msg.textContent="No se ha podido comprobar el calendario de festivos. No puedes enviar solicitudes en este momento; inténtalo más tarde.";return;}
-  const grupoOrigen=Number(document.getElementById("rec-grupo-origen").value), fechaOriginal=document.getElementById("rec-fecha-original").value;
+  const fechaOriginal=document.getElementById("rec-fecha-original").value;
   const [grupoDestinoStr]=document.getElementById("rec-grupo-destino").value.split("|"); const grupoDestino=Number(grupoDestinoStr);
   const fechaDestino=document.getElementById("rec-fecha-destino").value, horaDestino=document.getElementById("rec-hora-destino").value;
   const turnoDestino=document.getElementById("rec-turno-destino").value;
-  if(!grupoOrigen||!grupoDestino||!fechaOriginal||!fechaDestino||!horaDestino||!turnoDestino){msg.textContent="Completa todos los campos y selecciona un día y un turno válido.";return;}
+  if(!fechaOriginal||!grupoDestino||!fechaDestino||!horaDestino||!turnoDestino){msg.textContent="Selecciona la clase que quieres cambiar, el nuevo día y el turno solicitado.";return;}
   if(gestorCierres.has(fechaOriginal)){msg.textContent="Esta clase no se puede modificar porque coincide con un día festivo y la academia permanece cerrada. Las clases que coinciden con festivos oficiales no se recuperan.";return;}
   const fechaOriginalObj=new Date(`${fechaOriginal}T12:00:00`);
   const diaOriginal=fechaOriginalObj.getDay()===0?7:fechaOriginalObj.getDay();
-  const grupoOrigenObj=gestorGruposDisponibles.find(g=>Number(g.id)===grupoOrigen);
-  const horarioOrigen=grupoOrigenObj?.horarios_grupos?.find(h=>Number(h.dia_semana)===diaOriginal);
-  if(!horarioOrigen){msg.textContent="La fecha seleccionada no corresponde a uno de tus días habituales de clase. Comprueba el grupo y la fecha original.";return;}
+  const coincidenciasOrigen=[];
+  gestorGruposDisponibles.forEach(g=>(g.horarios_grupos||[]).forEach(h=>{
+    if(Number(h.dia_semana)===diaOriginal) coincidenciasOrigen.push({grupo:g,horario:h});
+  }));
+  if(!coincidenciasOrigen.length){msg.textContent="La fecha seleccionada no coincide con ninguno de tus días habituales de clase. Selecciona en el calendario un día en el que tengas clase.";return;}
+  if(coincidenciasOrigen.length>1){msg.textContent="Tienes más de una clase habitual ese día. Contacta con la academia para identificar cuál quieres cambiar.";return;}
+  const grupoOrigen=Number(coincidenciasOrigen[0].grupo.id);
+  const horarioOrigen=coincidenciasOrigen[0].horario;
   const horaOriginal=String(horarioOrigen.hora_inicio||"").slice(0,5);
   const ahora=new Date(), limite=new Date(`${fechaOriginal}T10:00:00`);
   let estado="pendiente", respuesta=null;
