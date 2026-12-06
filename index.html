@@ -1873,6 +1873,21 @@ header nav a { margin: 0; }
 }
 </style>
 
+<style>
+
+/* Ocupación de grupos: matriz semanal con turnos en filas y días en columnas */
+.tabla-aforo { color:#17365d; font-size:13px; }
+.tabla-aforo thead th { padding:12px 8px; background:#e8f1fc; border:1px solid #d5e2f2; border-radius:8px; font-size:14px; }
+.tabla-aforo tbody th.aforo-turno { padding:10px 8px; background:#f0f4fa; border:1px solid #dbe5f1; border-radius:8px; white-space:nowrap; }
+.tabla-aforo td { padding:5px; vertical-align:top; background:#f8fbff; border:1px solid #e0e9f4; border-radius:8px; }
+.aforo-grupo { display:flex; flex-direction:column; gap:4px; padding:9px 8px; margin:2px 0; background:#fff; border:1px solid #d8e5f5; border-radius:8px; text-align:center; }
+.aforo-grupo.aforo-completo { background:#fff9ed; border-color:#e7c98a; }
+.aforo-cifra { color:#17365d; font-size:18px; font-weight:800; }
+.aforo-grupo small { color:#52657e; line-height:1.3; }
+.aforo-vacio { color:#a0aec0; }
+@media(max-width:700px) { .tabla-aforo { min-width:800px; } }
+
+</style>
 </head>
 <body>
   <header>
@@ -2065,7 +2080,7 @@ header nav a { margin: 0; }
         <p style="margin:0 0 12px;color:#415875;">Recuento automático de alumnos con asignación activa. Los alumnos sin horario asignado no cuentan en ningún grupo.</p>
         <button type="button" id="admin-actualizar-aforo" style="background:#1769d2;color:#fff;border:0;border-radius:8px;padding:10px 14px;cursor:pointer;">Actualizar ocupación</button>
         <p id="admin-aforo-mensaje" role="status" aria-live="polite"></p>
-        <div id="admin-aforo-lista" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;"></div>
+        <div id="admin-aforo-lista" class="tabla-aforo-contenedor" style="margin-top:14px;overflow-x:auto;"></div>
       </div>
       <div id="admin-gestor-recuperaciones" style="padding:16px;margin:0 0 24px;background:#fff8e9;border:1px solid #f0d9a8;border-radius:12px;">
         <h3 style="margin:0 0 8px;color:#73520b;">Solicitudes de recuperación</h3>
@@ -2207,6 +2222,7 @@ header nav a { margin: 0; }
   let gestorAlumnoActual = null;
   let gestorGruposDisponibles = [];
   let gestorCierres = new Set();
+  let gestorCierresCargados = false;
 
   const formulario = document.getElementById("form-login");
   const formularioRegistro = document.getElementById("form-registro");
@@ -2523,7 +2539,8 @@ async function inicializarGestorRecuperaciones(alumnoId) {
   const msg=document.getElementById("rec-mensaje");
   if (msg) msg.textContent="Cargando tus grupos y el calendario…";
   const {data: cierres, error:errC}=await supabaseClient.from("dias_cierre_academia").select("fecha").eq("activo",true);
-  if (!errC) gestorCierres=new Set((cierres||[]).map(x=>x.fecha));
+  if (!errC) { gestorCierres=new Set((cierres||[]).map(x=>x.fecha)); gestorCierresCargados=true; }
+  else { gestorCierresCargados=false; console.error("No se ha podido cargar el calendario de cierres:",errC); if(msg) msg.textContent="No se ha podido comprobar el calendario de festivos. No puedes enviar solicitudes en este momento; inténtalo más tarde."; }
   const {data: vinculo,error:e1}=await supabaseClient.from("alumnos_academia").select("id").eq("alumno_web_id",alumnoId).maybeSingle();
   if (e1) { if(msg) msg.textContent="No se ha podido consultar tu ficha de horarios. Contacta con la academia."; console.error(e1); return; }
   if (!vinculo) {
@@ -2575,10 +2592,12 @@ document.getElementById("rec-grupo-destino")?.addEventListener("change",e=>{
 });
 document.getElementById("form-solicitud-recuperacion")?.addEventListener("submit",async e=>{
   e.preventDefault(); const msg=document.getElementById("rec-mensaje");
+  if(!gestorCierresCargados){msg.textContent="No se ha podido comprobar el calendario de festivos. No puedes enviar solicitudes en este momento; inténtalo más tarde.";return;}
   const grupoOrigen=Number(document.getElementById("rec-grupo-origen").value), fechaOriginal=document.getElementById("rec-fecha-original").value, horaOriginal=document.getElementById("rec-hora-original").value;
   const [grupoDestinoStr]=document.getElementById("rec-grupo-destino").value.split("|"); const grupoDestino=Number(grupoDestinoStr);
   const fechaDestino=document.getElementById("rec-fecha-destino").value, horaDestino=document.getElementById("rec-hora-destino").value;
   if(!grupoOrigen||!grupoDestino||!fechaOriginal||!horaOriginal||!fechaDestino||!horaDestino){msg.textContent="Completa todos los campos.";return;}
+  if(gestorCierres.has(fechaOriginal)){msg.textContent="Esta clase no se puede modificar porque coincide con un día festivo y la academia permanece cerrada. Las clases que coinciden con festivos oficiales no se recuperan.";return;}
   const ahora=new Date(), limite=new Date(`${fechaOriginal}T10:00:00`);
   let estado="pendiente", respuesta=null;
   if(ahora>=limite){estado="fuera_de_plazo";respuesta="No es posible realizar el cambio solicitado porque la comunicación se ha recibido fuera del plazo establecido. Recuerda que debes avisar antes de las 10:00 de la mañana del día de tu clase.";}
@@ -2625,20 +2644,24 @@ async function adminCargarResumenAforo(){
   ]);
   if(e1||e2||e3){msg.textContent="No se ha podido calcular la ocupación. Comprueba los permisos de lectura.";console.error(e1||e2||e3);return;}
   const recuentos=new Map();(relaciones||[]).forEach(r=>recuentos.set(r.grupo_id,(recuentos.get(r.grupo_id)||0)+1));
-  const ordenDia={1:1,2:2,3:3,4:4,5:5};
-  const ordenados=(grupos||[]).map(g=>({...g,horario:(horarios||[]).filter(h=>h.grupo_id===g.id).sort((a,b)=>(ordenDia[a.dia_semana]||9)-(ordenDia[b.dia_semana]||9))[0],ocupacion:recuentos.get(g.id)||0})).sort((a,b)=>{
-    const da=a.horario?.dia_semana||9,db=b.horario?.dia_semana||9;
-    if(da!==db)return da-db;
-    return String(a.horario?.hora_inicio||"").localeCompare(String(b.horario?.hora_inicio||""));
+  const gruposPorId=new Map((grupos||[]).map(g=>[g.id,{...g,ocupacion:recuentos.get(g.id)||0}]));
+  const dias=[1,2,3,4,5];
+  const turnos=new Map();
+  (horarios||[]).forEach(h=>{
+    if(!dias.includes(Number(h.dia_semana)))return;
+    const inicio=String(h.hora_inicio||"").slice(0,5),fin=String(h.hora_fin||"").slice(0,5);
+    const clave=`${inicio}|${fin}`;
+    if(!turnos.has(clave))turnos.set(clave,{inicio,fin,porDia:new Map()});
+    const grupo=gruposPorId.get(h.grupo_id); if(!grupo)return;
+    const turno=turnos.get(clave);
+    if(!turno.porDia.has(Number(h.dia_semana)))turno.porDia.set(Number(h.dia_semana),[]);
+    turno.porDia.get(Number(h.dia_semana)).push(grupo);
   });
-  zona.innerHTML=ordenados.map(g=>{
-    const h=g.horario,cap=Number(g.capacidad_maxima)||12,completo=g.ocupacion>=cap;
-    const nombre= h?`${DIAS_SEMANA_GESTOR[h.dia_semana]||"Día"} · ${String(h.hora_inicio).slice(0,5)}–${String(h.hora_fin).slice(0,5)}`:g.nombre;
-    const aviso=g.ocupacion>cap?"Aforo excepcional superado: no admitir nuevas solicitudes":completo?"Completo: nuevas solicitudes quedan para decisión administrativa":"Plazas disponibles";
-    return `<article style="padding:11px;border:1px solid ${completo?"#e7c98a":"#d8e5f5"};border-radius:9px;background:${completo?"#fffaf0":"#fff"};"><strong>${escaparGestor(nombre)}</strong><div style="font-size:20px;font-weight:700;color:#17365d;margin:5px 0;">${g.ocupacion} / ${cap}</div><small>${escaparGestor(aviso)}</small></article>`;
-  }).join("");
+  const ordenados=[...turnos.values()].sort((a,b)=>a.inicio.localeCompare(b.inicio)||a.fin.localeCompare(b.fin));
+  const cabeceras=["Lunes","Martes","Miércoles","Jueves","Viernes"];
+  zona.innerHTML=`<table class="tabla-aforo" style="width:100%;min-width:850px;border-collapse:separate;border-spacing:5px;table-layout:fixed;"><thead><tr><th style="width:125px;">Turno</th>${cabeceras.map(d=>`<th>${d}</th>`).join("")}</tr></thead><tbody>${ordenados.map(t=>`<tr><th class="aforo-turno">${escaparGestor(t.inicio)}–${escaparGestor(t.fin)}</th>${dias.map(d=>{const lista=t.porDia.get(d)||[];return `<td>${lista.length?lista.map(g=>{const cap=Number(g.capacidad_maxima)||12,completo=g.ocupacion>=cap;const aviso=g.ocupacion>cap?"Aforo superado":completo?"Completo · solicitudes pendientes de decisión":"Plazas disponibles";return `<div class="aforo-grupo ${completo?"aforo-completo":""}"><strong>${escaparGestor(g.nombre||"Grupo")}</strong><span class="aforo-cifra">${g.ocupacion} / ${cap}</span><small>${aviso}</small></div>`;}).join(""):'<span class="aforo-vacio">—</span>'}</td>`;}).join("")}</tr>`).join("")}</tbody></table>`;
   const totalActivos=(relaciones||[]).length;
-  msg.textContent=`${ordenados.length} grupos activos · ${totalActivos} asignaciones activas · recuento actualizado desde Supabase.`;
+  msg.textContent=`${gruposPorId.size} grupos activos · ${totalActivos} asignaciones activas · distribución por día y turno actualizada desde Supabase.`;
 }
 document.getElementById("admin-actualizar-aforo")?.addEventListener("click",adminCargarResumenAforo);
 
