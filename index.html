@@ -2046,10 +2046,16 @@ header nav a { margin: 0; }
       <form id="form-solicitud-recuperacion" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;align-items:end;">
         <label>Clase que vas a recuperar<select id="rec-grupo-origen" required style="display:block;width:100%;padding:10px;margin-top:5px;"><option value="">Cargando tus grupos…</option></select></label>
         <label>Fecha de la clase original<input id="rec-fecha-original" type="date" required style="display:block;width:100%;padding:10px;margin-top:5px;"></label>
-        <label>Hora de la clase original<input id="rec-hora-original" type="time" required style="display:block;width:100%;padding:10px;margin-top:5px;"></label>
-        <label>Grupo al que quieres asistir<select id="rec-grupo-destino" required style="display:block;width:100%;padding:10px;margin-top:5px;"><option value="">Cargando horarios…</option></select></label>
-        <label>Fecha solicitada<input id="rec-fecha-destino" type="date" required style="display:block;width:100%;padding:10px;margin-top:5px;"></label>
-        <label>Hora solicitada<select id="rec-hora-destino" required style="display:block;width:100%;padding:10px;margin-top:5px;"><option value="">Selecciona primero el grupo</option></select></label>
+        <label>Día solicitado<input id="rec-fecha-destino" type="date" required aria-label="Selecciona en el calendario el día en que quieres recuperar la clase" style="display:block;width:100%;padding:10px;margin-top:5px;"></label>
+        <label>Turno solicitado<select id="rec-turno-destino" required style="display:block;width:100%;padding:10px;margin-top:5px;">
+          <option value="">Selecciona un turno</option>
+          <option value="A">A: de 15:30 a 17:00 h</option>
+          <option value="B">B: de 17:00 a 18:30 h</option>
+          <option value="C">C: de 18:30 a 20:00 h</option>
+          <option value="D">D: de 20:00 a 21:30 h</option>
+        </select></label>
+        <select id="rec-grupo-destino" hidden aria-hidden="true" tabindex="-1"><option value="">Selecciona grupo de recuperación</option></select>
+        <select id="rec-hora-destino" hidden aria-hidden="true" tabindex="-1"><option value="">Selecciona hora</option></select>
         <button type="submit" style="background:#1769d2;color:#fff;border:0;border-radius:8px;padding:12px 16px;font-weight:bold;cursor:pointer;">Enviar solicitud</button>
       </form>
       <p id="rec-mensaje" role="status" aria-live="polite"></p>
@@ -2572,6 +2578,10 @@ async function inicializarGestorRecuperaciones(alumnoId) {
   destino.replaceChildren(new Option("Selecciona grupo de recuperación",""));
   todosGrupos.forEach(g=>g.horarios_grupos.forEach(h=>destino.add(new Option(`${g.nombre} · ${String(h.hora_inicio).slice(0,5)}–${String(h.hora_fin).slice(0,5)}`,`${g.id}|${h.hora_inicio}`))));
   destino.dataset.grupos=JSON.stringify(todosGrupos);
+  document.getElementById("rec-fecha-destino").value="";
+  document.getElementById("rec-turno-destino").value="";
+  document.getElementById("rec-grupo-destino").replaceChildren(new Option("",""));
+  document.getElementById("rec-hora-destino").replaceChildren(new Option("",""));
   document.getElementById("gestor-grupos-alumno").innerHTML=gestorGruposDisponibles.length?`<strong>Tus grupos habituales</strong><ul>${gestorGruposDisponibles.map(g=>`<li>${escaparGestor(formatoGrupoGestor(g))}</li>`).join("")}</ul>`:"No tienes grupos activos asignados. Por ahora no tienes un horario desde el que solicitar recuperaciones. La academia podrá asignarte grupos más adelante.";
   const formularioRec=document.getElementById("form-solicitud-recuperacion");
   if(formularioRec){formularioRec.querySelectorAll("input,select,button").forEach(control=>{control.disabled=gestorGruposDisponibles.length===0;});}
@@ -2586,30 +2596,117 @@ async function cargarMisSolicitudesGestor(){
 }
 document.getElementById("btn-normas-recuperacion")?.addEventListener("click",()=>{document.getElementById("modal-normas-recuperacion").hidden=false;});
 document.getElementById("cerrar-normas-recuperacion")?.addEventListener("click",()=>{document.getElementById("modal-normas-recuperacion").hidden=true;});
-document.getElementById("rec-grupo-destino")?.addEventListener("change",e=>{
-  const [gid,hora]=e.target.value.split("|"); const selector=document.getElementById("rec-hora-destino");
-  selector.replaceChildren(new Option("Selecciona hora","")); if(gid&&hora)selector.add(new Option(String(hora).slice(0,5),hora));
+// El alumno elige una fecha en el calendario y un turno A–D. El sistema
+// localiza automáticamente el grupo real que imparte ese turno en ese día.
+const TURNOS_RECUPERACION = {
+  A: {inicio:"15:30", fin:"17:00"},
+  B: {inicio:"17:00", fin:"18:30"},
+  C: {inicio:"18:30", fin:"20:00"},
+  D: {inicio:"20:00", fin:"21:30"}
+};
+function actualizarLimiteFechaRecuperacion() {
+  const original=document.getElementById("rec-fecha-original").value;
+  const destino=document.getElementById("rec-fecha-destino");
+  if(!original) {
+    destino.min="";
+    destino.max="";
+    return;
+  }
+  const inicio=new Date(`${original}T12:00:00`);
+  const minimo=new Date(inicio); minimo.setDate(minimo.getDate()+1);
+  const maximo=new Date(inicio); maximo.setDate(maximo.getDate()+14);
+  const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  destino.min=iso(minimo);
+  destino.max=iso(maximo);
+  if(destino.value && (destino.value<destino.min || destino.value>destino.max)) {
+    destino.value="";
+    document.getElementById("rec-turno-destino").value="";
+    document.getElementById("rec-grupo-destino").value="";
+    document.getElementById("rec-hora-destino").value="";
+    document.getElementById("rec-mensaje").textContent="La nueva fecha debe ser posterior a la clase original y no puede aplazarse más de 14 días. Elige otra fecha.";
+  }
+}
+document.getElementById("rec-fecha-original")?.addEventListener("change",()=>{
+  actualizarLimiteFechaRecuperacion();
+  actualizarDestinoRecuperacion();
 });
+function actualizarDestinoRecuperacion() {
+  const fecha=document.getElementById("rec-fecha-destino").value;
+  const turno=document.getElementById("rec-turno-destino").value;
+  const grupoSelect=document.getElementById("rec-grupo-destino");
+  const horaSelect=document.getElementById("rec-hora-destino");
+  const msg=document.getElementById("rec-mensaje");
+  grupoSelect.value=""; horaSelect.value="";
+  grupoSelect.replaceChildren(new Option("",""));
+  horaSelect.replaceChildren(new Option("",""));
+  if(!fecha || !turno) return;
+  const original=document.getElementById("rec-fecha-original").value;
+  if(original) {
+    const d0=new Date(`${original}T12:00:00`), d1=new Date(`${fecha}T12:00:00`);
+    const diff=Math.round((d1-d0)/86400000);
+    if(diff<1 || diff>14) {
+      msg.textContent="La nueva fecha debe ser posterior a la clase original y no puede aplazarse más de 14 días.";
+      return;
+    }
+  }
+  if(fechaNoDisponibleGestor(fecha)) {
+    msg.textContent="Ese día la academia permanece cerrada. Elige otro día lectivo.";
+    return;
+  }
+  const d=new Date(`${fecha}T12:00:00`);
+  const dia=d.getDay()===0?7:d.getDay();
+  const franja=TURNOS_RECUPERACION[turno];
+  if(!franja) return;
+  const grupos=JSON.parse(grupoSelect.dataset.grupos||"[]");
+  const coincidencias=[];
+  grupos.forEach(g=>(g.horarios_grupos||[]).forEach(h=>{
+    const inicio=String(h.hora_inicio||"").slice(0,5);
+    const fin=String(h.hora_fin||"").slice(0,5);
+    if(Number(h.dia_semana)===dia && inicio===franja.inicio && fin===franja.fin) coincidencias.push({g,h});
+  }));
+  if(!coincidencias.length) {
+    msg.textContent=`No hay un grupo disponible para el turno ${turno} (${franja.inicio}–${franja.fin}) en ese día. Selecciona otra fecha o turno.`;
+    return;
+  }
+  // Si hubiera más de un grupo con el mismo turno, se conserva una opción válida
+  // para la estructura actual de solicitudes; el administrador seguirá revisándola.
+  const {g,h}=coincidencias[0];
+  grupoSelect.add(new Option(String(g.nombre||`Grupo ${g.id}`),`${g.id}|${h.hora_inicio}`));
+  grupoSelect.value=`${g.id}|${h.hora_inicio}`;
+  horaSelect.add(new Option(String(h.hora_inicio).slice(0,5),h.hora_inicio));
+  horaSelect.value=h.hora_inicio;
+  msg.textContent="";
+}
+document.getElementById("rec-fecha-destino")?.addEventListener("change",actualizarDestinoRecuperacion);
+document.getElementById("rec-turno-destino")?.addEventListener("change",actualizarDestinoRecuperacion);
 document.getElementById("form-solicitud-recuperacion")?.addEventListener("submit",async e=>{
   e.preventDefault(); const msg=document.getElementById("rec-mensaje");
   if(!gestorCierresCargados){msg.textContent="No se ha podido comprobar el calendario de festivos. No puedes enviar solicitudes en este momento; inténtalo más tarde.";return;}
-  const grupoOrigen=Number(document.getElementById("rec-grupo-origen").value), fechaOriginal=document.getElementById("rec-fecha-original").value, horaOriginal=document.getElementById("rec-hora-original").value;
+  const grupoOrigen=Number(document.getElementById("rec-grupo-origen").value), fechaOriginal=document.getElementById("rec-fecha-original").value;
   const [grupoDestinoStr]=document.getElementById("rec-grupo-destino").value.split("|"); const grupoDestino=Number(grupoDestinoStr);
   const fechaDestino=document.getElementById("rec-fecha-destino").value, horaDestino=document.getElementById("rec-hora-destino").value;
-  if(!grupoOrigen||!grupoDestino||!fechaOriginal||!horaOriginal||!fechaDestino||!horaDestino){msg.textContent="Completa todos los campos.";return;}
+  const turnoDestino=document.getElementById("rec-turno-destino").value;
+  if(!grupoOrigen||!grupoDestino||!fechaOriginal||!fechaDestino||!horaDestino||!turnoDestino){msg.textContent="Completa todos los campos y selecciona un día y un turno válido.";return;}
   if(gestorCierres.has(fechaOriginal)){msg.textContent="Esta clase no se puede modificar porque coincide con un día festivo y la academia permanece cerrada. Las clases que coinciden con festivos oficiales no se recuperan.";return;}
+  const fechaOriginalObj=new Date(`${fechaOriginal}T12:00:00`);
+  const diaOriginal=fechaOriginalObj.getDay()===0?7:fechaOriginalObj.getDay();
+  const grupoOrigenObj=gestorGruposDisponibles.find(g=>Number(g.id)===grupoOrigen);
+  const horarioOrigen=grupoOrigenObj?.horarios_grupos?.find(h=>Number(h.dia_semana)===diaOriginal);
+  if(!horarioOrigen){msg.textContent="La fecha seleccionada no corresponde a uno de tus días habituales de clase. Comprueba el grupo y la fecha original.";return;}
+  const horaOriginal=String(horarioOrigen.hora_inicio||"").slice(0,5);
   const ahora=new Date(), limite=new Date(`${fechaOriginal}T10:00:00`);
   let estado="pendiente", respuesta=null;
   if(ahora>=limite){estado="fuera_de_plazo";respuesta="No es posible realizar el cambio solicitado porque la comunicación se ha recibido fuera del plazo establecido. Recuerda que debes avisar antes de las 10:00 de la mañana del día de tu clase.";}
   else {
     const d0=new Date(`${fechaOriginal}T12:00:00`), d1=new Date(`${fechaDestino}T12:00:00`);
     const diff=Math.round((d1-d0)/86400000);
-    if(diff<1||diff>14||fechaOriginal.slice(0,7)!==fechaDestino.slice(0,7)){msg.textContent="La recuperación debe realizarse dentro de las dos semanas siguientes y en el mismo mes.";return;}
+    if(diff<1||diff>14){msg.textContent="La recuperación debe realizarse después de la clase original y dentro de los 14 días siguientes. No se pueden aplazar clases más de dos semanas.";return;}
     if(fechaNoDisponibleGestor(fechaDestino)){msg.textContent="Ese día la academia permanece cerrada. Elige otro día lectivo.";return;}
     const grupo=JSON.parse(document.getElementById("rec-grupo-destino").dataset.grupos||"[]").find(g=>g.id===grupoDestino);
+    const franja=TURNOS_RECUPERACION[turnoDestino];
     const horario=grupo?.horarios_grupos?.find(h=>String(h.hora_inicio).slice(0,5)===String(horaDestino).slice(0,5));
     const dia=(d1.getDay()===0?7:d1.getDay());
-    if(!horario||horario.dia_semana!==dia){msg.textContent="La fecha elegida no coincide con el día habitual de ese grupo.";return;}
+    if(!franja||!horario||Number(horario.dia_semana)!==dia||String(horario.hora_inicio).slice(0,5)!==franja.inicio||String(horario.hora_fin).slice(0,5)!==franja.fin){msg.textContent="La fecha y el turno elegidos no corresponden a un grupo activo. Selecciona otra combinación.";return;}
   }
   // El máximo mensual se aplica sobre recuperaciones ya aceptadas; las solicitudes pendientes
   // no se contabilizan como recuperaciones concedidas.
