@@ -2089,6 +2089,11 @@ header nav a { margin: 0; }
       <div id="admin-resumen-aforo" style="padding:16px;margin:0 0 24px;background:#f4f8ff;border:1px solid #c9def8;border-radius:12px;">
         <h3 style="margin:0 0 8px;color:#17365d;">Ocupación actual de los grupos</h3>
         <p style="margin:0 0 12px;color:#415875;">Recuento automático de alumnos con asignación activa. Los alumnos sin horario asignado no cuentan en ningún grupo.</p>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0;">
+          <button type="button" id="admin-semana-anterior" style="padding:8px 12px;border:1px solid #c9d8e8;border-radius:8px;background:#fff;cursor:pointer;">‹ Semana anterior</button>
+          <strong id="admin-semana-etiqueta" aria-live="polite" style="color:#17365d;">Semana actual</strong>
+          <button type="button" id="admin-semana-siguiente" style="padding:8px 12px;border:1px solid #c9d8e8;border-radius:8px;background:#fff;cursor:pointer;">Semana siguiente ›</button>
+        </div>
         <button type="button" id="admin-actualizar-aforo" style="background:#1769d2;color:#fff;border:0;border-radius:8px;padding:10px 14px;cursor:pointer;">Actualizar ocupación</button>
         <p id="admin-aforo-mensaje" role="status" aria-live="polite"></p>
         <div id="admin-aforo-lista" class="tabla-aforo-contenedor" style="margin-top:14px;overflow-x:auto;"></div>
@@ -2424,6 +2429,9 @@ header nav a { margin: 0; }
       mensaje.textContent = "";
       mostrarZonaPrivada(true);
       if (panelAdmin) { panelAdmin.hidden = false; panelAdmin.style.display = "block"; }
+      // El administrador gestiona las solicitudes desde su panel; no utiliza el formulario del alumno.
+      const panelGestorAlumno = document.getElementById("gestor-recuperaciones-alumno");
+      if (panelGestorAlumno) { panelGestorAlumno.hidden = true; panelGestorAlumno.style.display = "none"; }
       const tituloMateriales = document.querySelector("#contenido-alumnos .titulo-materiales");
       const columnas = document.querySelector("#contenido-alumnos .columnas-materiales");
       if (tituloMateriales) tituloMateriales.style.display = "none";
@@ -2755,9 +2763,26 @@ document.getElementById("form-solicitud-recuperacion")?.addEventListener("submit
   msg.textContent=estado==="fuera_de_plazo"?respuesta:"Solicitud enviada. Queda pendiente de revisión por la administradora."+avisoAforo;
   e.target.reset(); await cargarMisSolicitudesGestor();
 });
+let adminDesfaseSemana = 0;
+function adminFechasSemana(desfase=adminDesfaseSemana){
+  const hoy=new Date();hoy.setHours(12,0,0,0);
+  const dia=(hoy.getDay()+6)%7;
+  const lunes=new Date(hoy);lunes.setDate(hoy.getDate()-dia+desfase*7);
+  const viernes=new Date(lunes);viernes.setDate(lunes.getDate()+4);
+  const fmt=d=>d.toLocaleDateString("es-ES",{day:"2-digit",month:"2-digit",year:"numeric"});
+  return {lunes,viernes,etiqueta:`${fmt(lunes)} – ${fmt(viernes)}`};
+}
+function adminActualizarEtiquetaSemana(){
+  const el=document.getElementById("admin-semana-etiqueta");
+  if(el)el.textContent=adminFechasSemana().etiqueta;
+}
+document.getElementById("admin-semana-anterior")?.addEventListener("click",()=>{adminDesfaseSemana--;adminActualizarEtiquetaSemana();adminCargarResumenAforo();});
+document.getElementById("admin-semana-siguiente")?.addEventListener("click",()=>{adminDesfaseSemana++;adminActualizarEtiquetaSemana();adminCargarResumenAforo();});
+
 async function adminCargarResumenAforo(){
   const zona=document.getElementById("admin-aforo-lista"),msg=document.getElementById("admin-aforo-mensaje");
   if(!zona)return;
+  adminActualizarEtiquetaSemana();
   msg.textContent="Consultando grupos y asignaciones activas…";
   const [{data:grupos,error:e1},{data:horarios,error:e2},{data:relaciones,error:e3}]=await Promise.all([
     supabaseClient.from("grupos").select("id,nombre,capacidad_maxima,activo").eq("activo",true),
@@ -2781,7 +2806,7 @@ async function adminCargarResumenAforo(){
   });
   const ordenados=[...turnos.values()].sort((a,b)=>a.inicio.localeCompare(b.inicio)||a.fin.localeCompare(b.fin));
   const cabeceras=["Lunes","Martes","Miércoles","Jueves","Viernes"];
-  zona.innerHTML=`<table class="tabla-aforo" style="width:100%;min-width:850px;border-collapse:separate;border-spacing:5px;table-layout:fixed;"><thead><tr><th style="width:125px;">Turno</th>${cabeceras.map(d=>`<th>${d}</th>`).join("")}</tr></thead><tbody>${ordenados.map(t=>`<tr><th class="aforo-turno">${escaparGestor(t.inicio)}–${escaparGestor(t.fin)}</th>${dias.map(d=>{const lista=t.porDia.get(d)||[];return `<td>${lista.length?lista.map(g=>{const cap=Number(g.capacidad_maxima)||12,completo=g.ocupacion>=cap;const aviso=g.ocupacion>cap?"Aforo superado":completo?"Completo · solicitudes pendientes de decisión":"Plazas disponibles";return `<div class="aforo-grupo ${completo?"aforo-completo":""}"><strong>${escaparGestor(g.nombre||"Grupo")}</strong><span class="aforo-cifra">${g.ocupacion} / ${cap}</span><small>${aviso}</small></div>`;}).join(""):'<span class="aforo-vacio">—</span>'}</td>`;}).join("")}</tr>`).join("")}</tbody></table>`;
+  zona.innerHTML=`<table class="tabla-aforo" style="width:100%;min-width:850px;border-collapse:separate;border-spacing:5px;table-layout:fixed;"><thead><tr><th style="width:125px;">Turno</th>${cabeceras.map(d=>`<th>${d}</th>`).join("")}</tr></thead><tbody>${ordenados.map(t=>`<tr><th class="aforo-turno">${escaparGestor(t.inicio)}–${escaparGestor(t.fin)}</th>${dias.map(d=>{const lista=t.porDia.get(d)||[];return `<td>${lista.length?lista.map(g=>{const cap=Number(g.capacidad_maxima)||12,completo=g.ocupacion>=cap;const aviso=g.ocupacion>cap?"Aforo superado":completo?"Completo · solicitudes pendientes de decisión":"Plazas disponibles";return `<div class="aforo-grupo ${completo?"aforo-completo":""}"><strong>${escaparGestor(g.nombre||"Grupo")}</strong><span class="aforo-cifra">${g.ocupacion}/${cap}</span><small>${aviso}</small></div>`;}).join(""):'<span class="aforo-vacio">—</span>'}</td>`;}).join("")}</tr>`).join("")}</tbody></table>`;
   const totalActivos=(relaciones||[]).length;
   msg.textContent=`${gruposPorId.size} grupos activos · ${totalActivos} asignaciones activas · distribución por día y turno actualizada desde Supabase.`;
 }
@@ -2805,7 +2830,8 @@ async function adminCargarSolicitudes(){
       <p style="margin:12px 0 4px;"><strong>Clase que quiere cambiar:</strong> ${escaparGestor(x.fecha_clase_original)} · ${String(x.hora_clase_original||"").slice(0,5)}</p>
       <p style="margin:4px 0 12px;"><strong>Fecha y turno solicitados:</strong> ${escaparGestor(x.fecha_solicitada)} · ${String(x.hora_solicitada||"").slice(0,5)} · Grupo ${escaparGestor(x.grupo_destino_id)}</p>
       ${x.mensaje_respuesta?`<div style="padding:9px 11px;background:#f5f7fa;border-radius:8px;margin-bottom:12px;"><strong>Respuesta registrada:</strong> ${escaparGestor(x.mensaje_respuesta)}</div>`:""}
-      ${pendiente?`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;"><button type="button" data-rec-accion="aceptada" data-rec-id="${x.id}" style="background:#187343;color:white;border:0;border-radius:8px;padding:10px 15px;font-weight:700;cursor:pointer;">Aceptar solicitud</button><button type="button" data-rec-toggle="alternativas" data-rec-id="${x.id}" style="background:#1769d2;color:white;border:0;border-radius:8px;padding:10px 15px;font-weight:700;cursor:pointer;">Sugerir alternativas</button><button type="button" data-rec-accion="no_posible" data-rec-id="${x.id}" style="background:#a52b2b;color:white;border:0;border-radius:8px;padding:10px 15px;font-weight:700;cursor:pointer;">Denegar</button></div>
+      ${pendiente?`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;"><button type="button" data-rec-simular="${x.id}" style="background:#6b4db3;color:white;border:0;border-radius:8px;padding:10px 15px;font-weight:700;cursor:pointer;">Vista previa del planning</button><button type="button" data-rec-accion="aceptada" data-rec-id="${x.id}" style="background:#187343;color:white;border:0;border-radius:8px;padding:10px 15px;font-weight:700;cursor:pointer;">Aceptar solicitud</button><button type="button" data-rec-toggle="alternativas" data-rec-id="${x.id}" style="background:#1769d2;color:white;border:0;border-radius:8px;padding:10px 15px;font-weight:700;cursor:pointer;">Sugerir alternativas</button><button type="button" data-rec-accion="no_posible" data-rec-id="${x.id}" style="background:#a52b2b;color:white;border:0;border-radius:8px;padding:10px 15px;font-weight:700;cursor:pointer;">Denegar</button></div>
+      <div id="admin-rec-simulacion-${x.id}" hidden style="padding:13px;margin:10px 0 12px;border:1px solid #cfc4eb;border-radius:10px;background:#faf8ff;"></div>
       <div id="admin-rec-alts-${x.id}" hidden style="padding:13px;border:1px solid #c9d9ed;border-radius:10px;background:#f7faff;">
         <strong>Proponer uno o varios turnos alternativos</strong>
         <p style="margin:5px 0 10px;font-size:13px;color:#42546a;">Elige una fecha posterior a la clase original (máximo 14 días después) y carga los turnos que tengan plazas. Puedes marcar varias opciones.</p>
@@ -2821,6 +2847,41 @@ async function adminCargarSolicitudes(){
 }
 document.getElementById("admin-recargar-solicitudes")?.addEventListener("click",async()=>{await adminCargarResumenAforo();await adminCargarSolicitudes();});
 document.getElementById("admin-rec-lista")?.addEventListener("click",async e=>{
+  const simular=e.target.closest("button[data-rec-simular]");
+  if(simular){
+    const id=simular.dataset.recSimular, panel=document.getElementById(`admin-rec-simulacion-${id}`);
+    if(!panel)return;
+    if(!panel.hidden){panel.hidden=true;return;}
+    panel.hidden=false;panel.innerHTML="<p>Preparando simulación de ocupación…</p>";
+    const {data:grupos,error:e1}=await supabaseClient.from("grupos").select("id,nombre,capacidad_maxima,activo").eq("activo",true);
+    const {data:horarios,error:e2}=await supabaseClient.from("horarios_grupos").select("grupo_id,dia_semana,hora_inicio,hora_fin,activo").eq("activo",true);
+    const {data:asignaciones,error:e3}=await supabaseClient.from("alumnos_academia_grupos").select("grupo_id").eq("activo",true);
+    if(e1||e2||e3){panel.innerHTML="<p>No se ha podido generar la simulación. Comprueba los permisos de lectura.</p>";console.error(e1||e2||e3);return;}
+    const solicitud=(await supabaseClient.from("solicitudes_cambio").select("grupo_origen_id,grupo_destino_id,fecha_clase_original,fecha_solicitada").eq("id",id).maybeSingle()).data;
+    if(!solicitud){panel.innerHTML="<p>No se han podido recuperar los datos de esta solicitud.</p>";return;}
+    const counts=new Map();(asignaciones||[]).forEach(a=>counts.set(a.grupo_id,(counts.get(a.grupo_id)||0)+1));
+    const gm=new Map((grupos||[]).map(g=>[g.id,g]));
+    const origen=solicitud.grupo_origen_id,destino=solicitud.grupo_destino_id;
+    const origenGrupo=gm.get(origen),destinoGrupo=gm.get(destino);
+    if(origenGrupo)counts.set(origen,Math.max(0,(counts.get(origen)||0)-1));
+    if(destinoGrupo)counts.set(destino,(counts.get(destino)||0)+1);
+    const f=new Date(`${solicitud.fecha_solicitada}T12:00:00`),offset=(f.getDay()+6)%7;
+    const semanaLunes=new Date(f);semanaLunes.setDate(f.getDate()-offset);
+    const fmt=d=>d.toLocaleDateString("es-ES",{day:"2-digit",month:"2-digit",year:"numeric"});
+    const fin=new Date(semanaLunes);fin.setDate(semanaLunes.getDate()+4);
+    const dias=[1,2,3,4,5],nombresDias=["Lunes","Martes","Miércoles","Jueves","Viernes"],turnos=new Map();
+    (horarios||[]).forEach(h=>{
+      if(!dias.includes(Number(h.dia_semana)))return;
+      const ini=String(h.hora_inicio||"").slice(0,5),finHora=String(h.hora_fin||"").slice(0,5),key=`${ini}|${finHora}`;
+      if(!turnos.has(key))turnos.set(key,{ini,fin:finHora,porDia:new Map()});
+      const g=gm.get(h.grupo_id);if(!g)return;
+      if(!turnos.get(key).porDia.has(Number(h.dia_semana)))turnos.get(key).porDia.set(Number(h.dia_semana),[]);
+      turnos.get(key).porDia.get(Number(h.dia_semana)).push(g);
+    });
+    const filas=[...turnos.values()].sort((a,b)=>a.ini.localeCompare(b.ini)).map(t=>`<tr><th style="padding:7px;text-align:left;">${t.ini}–${t.fin}</th>${dias.map(d=>`<td style="padding:5px;vertical-align:top;">${(t.porDia.get(d)||[]).map(g=>{const n=counts.get(g.id)||0,cap=Number(g.capacidad_maxima)||12;return `<div style="padding:6px;margin:2px 0;border-radius:6px;background:${n>=cap?"#ffe8e8":n>=cap-2?"#fff4d8":"#eaf7ed"};"><small>${escaparGestor(g.nombre||"Grupo")}</small><br><strong>${n}/${cap}</strong></div>`;}).join("")||"—"}</td>`).join("")}</tr>`).join("");
+    panel.innerHTML=`<strong>Simulación de aceptación</strong><p style="margin:5px 0 10px;">Semana del ${fmt(semanaLunes)} al ${fmt(fin)}. Se descuenta una plaza del grupo de origen y se suma una al grupo de destino. No se guarda ningún cambio.</p><div style="overflow-x:auto;"><table style="width:100%;min-width:650px;border-collapse:collapse;"><thead><tr><th>Turno</th>${nombresDias.map(d=>`<th>${d}</th>`).join("")}</tr></thead><tbody>${filas}</tbody></table></div><p style="font-size:12px;color:#586779;margin-bottom:0;">La vista usa la ocupación actual de las asignaciones activas como referencia; no representa reservas puntuales futuras.</p>`;
+    return;
+  }
   const toggle=e.target.closest("button[data-rec-toggle]");
   if(toggle){const panel=document.getElementById(`admin-rec-alts-${toggle.dataset.recId}`);if(panel)panel.hidden=!panel.hidden;return;}
   const cargar=e.target.closest("button[data-rec-cargar-alts]");
@@ -3117,6 +3178,8 @@ document.getElementById("admin-volver-panel")?.addEventListener("click", async (
       contenido.hidden = true;
     }
   });
+  const panelGestorAlumno = document.getElementById("gestor-recuperaciones-alumno");
+  if (panelGestorAlumno) { panelGestorAlumno.hidden = true; panelGestorAlumno.style.display = "none"; }
   const etiquetaCurso = document.getElementById("curso-alumno");
   if (etiquetaCurso) etiquetaCurso.textContent = "Administración";
   const saludo = document.getElementById("saludo-nombre");
