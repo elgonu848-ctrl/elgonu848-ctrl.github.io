@@ -2061,7 +2061,7 @@ header nav a { margin: 0; }
         </select></label>
         <select id="rec-grupo-destino" hidden aria-hidden="true" tabindex="-1"><option value="">Selecciona grupo de recuperación</option></select>
         <select id="rec-hora-destino" hidden aria-hidden="true" tabindex="-1"><option value="">Selecciona hora</option></select>
-        <button type="submit" style="background:#1769d2;color:#fff;border:0;border-radius:8px;padding:12px 16px;font-weight:bold;cursor:pointer;">Enviar solicitud</button>
+        <button type="submit" style="grid-column:1 / -1;justify-self:center;width:min(100%,290px);background:#1769d2;color:#fff;border:0;border-radius:8px;padding:12px 16px;font-weight:bold;cursor:pointer;">Enviar solicitud</button>
       </form>
       <p id="rec-mensaje" role="status" aria-live="polite"></p>
       <h4>Mis solicitudes</h4><div id="rec-mis-solicitudes"></div>
@@ -2365,7 +2365,7 @@ header nav a { margin: 0; }
       document.getElementById("curso-alumno").textContent = "Administración";
       mostrarZonaPrivada(true);
       if (panelAdmin) { panelAdmin.hidden = false; panelAdmin.style.display = "block"; }
-      const panelGestorAlumno = document.getElementById("gestor-recuperaciones-alumno"); if (panelGestorAlumno) panelGestorAlumno.hidden = true;
+      const panelGestorAlumno = document.getElementById("gestor-recuperaciones-alumno"); if (panelGestorAlumno) { panelGestorAlumno.hidden = true; panelGestorAlumno.style.display = "none"; }
       const tituloMateriales = document.querySelector("#contenido-alumnos .titulo-materiales");
       const columnas = document.querySelector("#contenido-alumnos .columnas-materiales");
       if (tituloMateriales) tituloMateriales.style.display = "none";
@@ -2399,6 +2399,7 @@ header nav a { margin: 0; }
     prepararSeguimientoAlumno(sesion.user.id, alumno);
     mostrarZonaPrivada(true);
     await cargarMateriales(alumno.curso);
+    const panelGestorAlumno = document.getElementById("gestor-recuperaciones-alumno"); if (panelGestorAlumno) { panelGestorAlumno.hidden = false; panelGestorAlumno.style.display = "block"; }
     await inicializarGestorRecuperaciones(alumno.id);
   }
 
@@ -2458,6 +2459,7 @@ header nav a { margin: 0; }
     prepararSeguimientoAlumno(data.user.id, alumno);
     mostrarZonaPrivada(true);
     await cargarMateriales(alumno.curso);
+    const panelGestorAlumno = document.getElementById("gestor-recuperaciones-alumno"); if (panelGestorAlumno) { panelGestorAlumno.hidden = false; panelGestorAlumno.style.display = "block"; }
     await inicializarGestorRecuperaciones(alumno.id);
   });
 
