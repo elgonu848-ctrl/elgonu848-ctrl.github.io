@@ -1967,6 +1967,28 @@ header nav a { margin: 0; }
  .historial-cabecera button{width:100%}
  #pantalla-historial-clases .gestion-historial{padding:14px}
 }
+
+/* Historial: cabecera con contraste y registros en tablas */
+#pantalla-historial-clases .historial-cabecera{background:linear-gradient(110deg,#12345a 0%,#246da8 100%)!important}
+#pantalla-historial-clases .historial-cabecera h3{color:#fff!important;font-size:25px!important;font-weight:800!important;text-shadow:0 1px 2px rgba(0,0,0,.18)}
+#pantalla-historial-clases .historial-cabecera p{color:#f0f7ff!important}
+.tabla-historial-wrap{width:100%;overflow-x:auto;border:1px solid #dce6f1;border-radius:12px;background:#fff;margin:12px 0 22px}
+.tabla-historial-solicitudes{width:100%;min-width:720px;border-collapse:separate;border-spacing:0;font-size:13px;color:#293d53}
+.tabla-historial-solicitudes thead th{padding:13px 12px;background:#eaf3fc;color:#173f6c;text-align:left;font-size:12px;letter-spacing:.35px;border-bottom:1px solid #d7e4f2}
+.tabla-historial-solicitudes tbody td{padding:13px 12px;vertical-align:top;border-bottom:1px solid #edf1f6;line-height:1.45}
+.tabla-historial-solicitudes tbody tr:last-child td{border-bottom:0}
+.tabla-historial-solicitudes tbody tr:nth-child(even){background:#f9fbfe}
+.estado-historial{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:800;white-space:nowrap}
+.estado-historial.pendiente{background:#fff4d8;color:#8a6500}
+.estado-historial.aceptada{background:#e8f7ed;color:#176b38}
+.estado-historial.alternativa{background:#eaf3ff;color:#1559a6}
+.estado-historial.denegada{background:#fff0f0;color:#a12626}
+.historial-sin-registros{padding:17px;border:1px dashed #cbd9e8;border-radius:10px;background:#f8fbff;color:#64758a;text-align:center}
+@media(max-width:760px){
+ #pantalla-historial-clases .historial-cabecera h3{font-size:21px!important}
+ .tabla-historial-solicitudes{min-width:680px}
+}
+
 </style>
 <style id="admin-navegacion-solicitudes">
 #admin-menu-solicitudes button:hover,#admin-volver-solicitudes:hover{filter:brightness(.96);transform:translateY(-1px)}
@@ -2786,25 +2808,29 @@ async function inicializarGestorRecuperaciones(alumnoId) {
 }
 async function cargarMisSolicitudesGestor(){
   const zona=document.getElementById("rec-mis-solicitudes"); if(!zona||!gestorAlumnoActual)return;
-  const {data,error}=await supabaseClient.from("solicitudes_cambio").select("id,fecha_clase_original,hora_clase_original,fecha_solicitada,hora_solicitada,estado,mensaje_respuesta").eq("alumno_id",gestorAlumnoActual).order("created_at",{ascending:false});
-  if(error){zona.textContent="No se han podido cargar tus solicitudes.";return;}
+  const {data,error}=await supabaseClient.from("solicitudes_cambio").select("id,fecha_clase_original,hora_clase_original,fecha_solicitada,hora_solicitada,estado,mensaje_respuesta,created_at").eq("alumno_id",gestorAlumnoActual).order("created_at",{ascending:false});
+  if(error){zona.innerHTML='<div class="historial-sin-registros">No se han podido cargar tus solicitudes.</div>';return;}
   const solicitudes=data||[];
-  zona.innerHTML=solicitudes.length?solicitudes.map(x=>{
-    const estado=x.estado||"pendiente";
-    let titulo="Pendiente de revisión", detalle=x.mensaje_respuesta||"La administradora todavía no ha resuelto tu solicitud.", color="#8a6500", fondo="#fff8e6", borde="#e8c66a";
-    if(estado==="aceptada"){titulo="Aceptado";detalle=x.mensaje_respuesta||"Tu solicitud ha sido aceptada.";color="#176b38";fondo="#edf9f0";borde="#8bc99b";}
-    else if(estado==="alternativa_propuesta"){titulo="Sugerencia alternativa";detalle=x.mensaje_respuesta||"La academia te ha propuesto una alternativa. Consulta la indicación de abajo.";color="#1559a6";fondo="#eef6ff";borde="#8db9e8";}
-    else if(estado==="no_posible"){titulo="Denegado";detalle=x.mensaje_respuesta||"Turno completo.";color="#a12626";fondo="#fff0f0";borde="#e2a0a0";}
-    else if(estado==="fuera_de_plazo"){titulo="Fuera de plazo";detalle=x.mensaje_respuesta||"La solicitud se ha realizado fuera del plazo permitido.";color="#a12626";fondo="#fff0f0";borde="#e2a0a0";}
-    return `<article style="margin:12px 0;padding:15px;border:1px solid #dce4ed;border-radius:12px;background:#fff;box-shadow:0 2px 7px rgba(20,40,70,.06);">
-      <p style="margin:0 0 8px;"><strong>Clase que quieres cambiar:</strong> ${escaparGestor(x.fecha_clase_original)} · ${String(x.hora_clase_original||"").slice(0,5)}</p>
-      <p style="margin:0 0 12px;"><strong>Fecha y turno solicitados:</strong> ${escaparGestor(x.fecha_solicitada)} · ${String(x.hora_solicitada||"").slice(0,5)}</p>
-      <div style="padding:12px 14px;border:2px solid ${borde};border-radius:9px;background:${fondo};">
-        <div style="font-size:15px;font-weight:800;color:${color};margin-bottom:5px;">Resultado de la solicitud: ${titulo}</div>
-        <div style="color:#263445;line-height:1.5;">${escaparGestor(detalle)}</div>
-      </div>
-    </article>`;
-  }).join(""):"Todavía no has enviado solicitudes.";
+  if(!solicitudes.length){zona.innerHTML='<div class="historial-sin-registros">Todavía no has enviado solicitudes de cambio de clase.</div>';return;}
+  const estadoInfo=(estado)=>{
+    if(estado==="aceptada")return ["Aceptada","aceptada"];
+    if(estado==="alternativa_propuesta")return ["Alternativa propuesta","alternativa"];
+    if(estado==="no_posible")return ["Denegada","denegada"];
+    if(estado==="fuera_de_plazo")return ["Fuera de plazo","denegada"];
+    return ["Pendiente","pendiente"];
+  };
+  zona.innerHTML=`<div class="tabla-historial-wrap"><table class="tabla-historial-solicitudes">
+    <thead><tr><th>CLASE ORIGINAL</th><th>FECHA SOLICITADA</th><th>ESTADO</th><th>RESPUESTA DE LA ACADEMIA</th></tr></thead>
+    <tbody>${solicitudes.map(x=>{
+      const [estadoTexto,clase]=estadoInfo(x.estado||"pendiente");
+      const respuesta=x.mensaje_respuesta||((x.estado||"pendiente")==="pendiente"?"La academia todavía no ha revisado esta solicitud.":"No se ha añadido ningún comentario.");
+      return `<tr>
+        <td>${escaparGestor(x.fecha_clase_original)}<br><strong>${String(x.hora_clase_original||"").slice(0,5)}</strong></td>
+        <td>${escaparGestor(x.fecha_solicitada)}<br><strong>${String(x.hora_solicitada||"").slice(0,5)}</strong></td>
+        <td><span class="estado-historial ${clase}">${estadoTexto}</span></td>
+        <td>${escaparGestor(respuesta)}</td>
+      </tr>`;
+    }).join("")}</tbody></table></div>`;
 }
 document.getElementById("btn-normas-recuperacion")?.addEventListener("click",()=>{document.getElementById("modal-normas-recuperacion").hidden=false;});
 document.getElementById("cerrar-normas-recuperacion")?.addEventListener("click",()=>{document.getElementById("modal-normas-recuperacion").hidden=true;});
@@ -2951,8 +2977,18 @@ document.getElementById("form-solicitud-recuperacion")?.addEventListener("submit
 async function cargarMisSolicitudesExtra(){
  const zona=document.getElementById("extra-mis-solicitudes");if(!zona||!gestorAlumnoActual)return;
  const {data,error}=await supabaseClient.from("solicitudes_clase_extra").select("id,fecha_solicitada,turno,estado,mensaje_respuesta,created_at").eq("alumno_id",gestorAlumnoActual).order("created_at",{ascending:false});
- if(error){zona.textContent="No se ha podido cargar el historial de clases extra. Si es la primera vez, la tabla puede estar pendiente de configurar.";console.error(error);return;}
- zona.innerHTML=(data||[]).length?(data||[]).map(x=>{const estado=x.estado||"pendiente",aceptada=estado==="aceptada",denegada=estado==="denegada";const titulo=aceptada?"Aceptada":denegada?"Denegada":"Pendiente de revisión",color=aceptada?"#176b38":denegada?"#a12626":"#8a6500",fondo=aceptada?"#edf9f0":denegada?"#fff0f0":"#fff8e6",borde=aceptada?"#8bc99b":denegada?"#e2a0a0":"#e8c66a";return `<article style="margin:10px 0;padding:14px;border:1px solid #dce4ed;border-radius:10px;background:#fff;"><p style="margin:0 0 8px;"><strong>Día solicitado:</strong> ${escaparGestor(x.fecha_solicitada)} · <strong>Turno:</strong> ${escaparGestor(x.turno)}</p><div style="padding:10px;border:1px solid ${borde};border-radius:8px;background:${fondo};"><strong style="color:${color};">${titulo}</strong>${x.mensaje_respuesta?`<p style="margin:5px 0 0;">${escaparGestor(x.mensaje_respuesta)}</p>`:""}</div></article>`;}).join(""):"Todavía no has solicitado ninguna clase extra.";
+ if(error){zona.innerHTML='<div class="historial-sin-registros">No se ha podido cargar el historial de clases extra.</div>';console.error(error);return;}
+ const solicitudes=data||[];
+ if(!solicitudes.length){zona.innerHTML='<div class="historial-sin-registros">Todavía no has solicitado ninguna clase extra.</div>';return;}
+ zona.innerHTML=`<div class="tabla-historial-wrap"><table class="tabla-historial-solicitudes">
+  <thead><tr><th>DÍA SOLICITADO</th><th>TURNO</th><th>ESTADO</th><th>RESPUESTA DE LA ACADEMIA</th></tr></thead>
+  <tbody>${solicitudes.map(x=>{
+   const estado=x.estado||"pendiente",aceptada=estado==="aceptada",denegada=estado==="denegada";
+   const titulo=aceptada?"Aceptada":denegada?"Denegada":"Pendiente";
+   const clase=aceptada?"aceptada":denegada?"denegada":"pendiente";
+   const respuesta=x.mensaje_respuesta||(aceptada?"Tu solicitud ha sido aceptada.":denegada?"La academia no ha podido aceptar esta solicitud.":"La academia todavía no ha revisado esta solicitud.");
+   return `<tr><td>${escaparGestor(x.fecha_solicitada)}</td><td>${escaparGestor(x.turno)}</td><td><span class="estado-historial ${clase}">${titulo}</span></td><td>${escaparGestor(respuesta)}</td></tr>`;
+  }).join("")}</tbody></table></div>`;
 }
 document.getElementById("form-solicitud-extra")?.addEventListener("submit",async e=>{
  e.preventDefault();const msg=document.getElementById("extra-mensaje");if(!gestorAlumnoActual){msg.textContent="No se ha podido identificar tu cuenta. Vuelve a iniciar sesión.";return;}
