@@ -1989,6 +1989,15 @@ header nav a { margin: 0; }
  .tabla-historial-solicitudes{min-width:680px}
 }
 
+/* Acceso desplegable al horario habitual del alumno */
+.consulta-horario-panel{margin:16px 0 20px;text-align:center}
+.btn-consulta-horario{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:12px 20px;border:1px solid #b9d2ec;border-radius:11px;background:#fff;color:#174a80;font-size:13px;font-weight:800;letter-spacing:.25px;cursor:pointer;box-shadow:0 3px 10px rgba(23,54,93,.06);transition:background .15s ease,box-shadow .15s ease}
+.btn-consulta-horario:hover,.btn-consulta-horario[aria-expanded="true"]{background:#eaf3ff;border-color:#8fb7e3;box-shadow:0 4px 12px rgba(23,105,210,.10)}
+#gestor-grupos-alumno{max-width:680px;margin:12px auto 0!important;padding:16px 20px!important;border:1px solid #d9e6f4;border-radius:13px;background:#fff!important;text-align:left;box-shadow:0 3px 12px rgba(23,54,93,.05)}
+#gestor-grupos-alumno[hidden]{display:none!important}
+#gestor-grupos-alumno strong{display:block;margin-bottom:9px;color:#174a80;font-size:14px}
+#gestor-grupos-alumno ul{margin:0;padding-left:22px;color:#344a63;line-height:1.8}
+@media(max-width:600px){.btn-consulta-horario{width:100%;padding:12px 10px;font-size:12px}#gestor-grupos-alumno{padding:13px!important}}
 </style>
 <style id="admin-navegacion-solicitudes">
 #admin-menu-solicitudes button:hover,#admin-volver-solicitudes:hover{filter:brightness(.96);transform:translateY(-1px)}
@@ -2306,7 +2315,10 @@ header nav a { margin: 0; }
         <p>Si cumplimos esto, aprovecharemos todos al máximo el tiempo de la academia.😊 💪🏼</p>
         <p><strong>Nota:</strong> Esta normativa está sujeta a que exista horario disponible para ser utilizado.</p>
       </div>
-      <div id="gestor-grupos-alumno" style="margin:14px 0;"></div>
+      <div class="consulta-horario-panel">
+        <button type="button" id="btn-consulta-horario" class="btn-consulta-horario" onclick="alternarHorarioHabitual()" aria-expanded="false" aria-controls="gestor-grupos-alumno">🗓️ CONSULTA TU HORARIO HABITUAL</button>
+        <div id="gestor-grupos-alumno" hidden style="margin:14px 0;"></div>
+      </div>
       <div class="gestion-bloque gestion-cambio"><div class="gestion-bloque-titulo"><span>↔️</span><div><h4>CAMBIAR UNA CLASE</h4><p>Si necesitas trasladar una clase habitual a otro día.</p></div></div>
       <form id="form-solicitud-recuperacion" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch;">
         
@@ -2724,9 +2736,20 @@ header nav a { margin: 0; }
 const DIAS_SEMANA_GESTOR = {1:"Lunes",2:"Martes",3:"Miércoles",4:"Jueves",5:"Viernes"};
 const ESTADOS_GESTOR = ["pendiente","fuera_de_plazo","aceptada","alternativa_propuesta","no_posible"];
 
+function alternarHorarioHabitual(){
+  const panel=document.getElementById("gestor-grupos-alumno");
+  const boton=document.getElementById("btn-consulta-horario");
+  if(!panel||!boton)return;
+  const mostrar=panel.hidden;
+  panel.hidden=!mostrar;
+  boton.setAttribute("aria-expanded",String(mostrar));
+  boton.innerHTML=mostrar?"✕ OCULTAR MI HORARIO HABITUAL":"🗓️ CONSULTA TU HORARIO HABITUAL";
+}
 function abrirGestionClases(){
   const t=document.querySelector("#contenido-alumnos .titulo-materiales"),c=document.querySelector("#contenido-alumnos .columnas-materiales"),b=document.getElementById("acceso-gestion-clases"),p=document.getElementById("pantalla-asignatura"),g=document.getElementById("pantalla-gestion-clases"),r=document.getElementById("gestor-recuperaciones-alumno"),h=document.getElementById("pantalla-historial-clases");
   if(t)t.hidden=true;if(c)c.hidden=true;if(b)b.hidden=true;if(p)p.hidden=true;if(g)g.hidden=false;if(h)h.hidden=true;if(r){r.hidden=false;r.style.display="block";}
+  const horario=document.getElementById("gestor-grupos-alumno"),botonHorario=document.getElementById("btn-consulta-horario");
+  if(horario)horario.hidden=true;if(botonHorario){botonHorario.setAttribute("aria-expanded","false");botonHorario.innerHTML="🗓️ CONSULTA TU HORARIO HABITUAL";}
   cargarMisSolicitudesGestor();cargarMisSolicitudesExtra();g?.scrollIntoView({behavior:"smooth",block:"start"});
 }
 function abrirHistorialClases(){
