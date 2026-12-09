@@ -980,12 +980,7 @@ header nav a {
       .botones-cookies-analitica button { flex: 1; }
     }
 
-  
-#form-solicitud-recuperacion > label { min-width:0; }
-@media (max-width: 720px) {
-  #form-solicitud-recuperacion { grid-template-columns:1fr !important; }
-}
-</style>
+  </style>
 <style>\n
 /* Ajuste final de la cabecera de Zona de alumnos */
 #acceso .zona-banner {
@@ -1878,149 +1873,6 @@ header nav a { margin: 0; }
 }
 </style>
 
-<style>
-
-/* Ocupación de grupos: matriz semanal con turnos en filas y días en columnas */
-.tabla-aforo { color:#17365d; font-size:13px; }
-.tabla-aforo thead th { padding:12px 8px; background:#e8f1fc; border:1px solid #d5e2f2; border-radius:8px; font-size:14px; }
-.tabla-aforo tbody th.aforo-turno { padding:10px 8px; background:#f0f4fa; border:1px solid #dbe5f1; border-radius:8px; white-space:nowrap; }
-.tabla-aforo td { padding:5px; vertical-align:top; background:#f8fbff; border:1px solid #e0e9f4; border-radius:8px; }
-.aforo-grupo { display:flex; flex-direction:column; gap:4px; padding:9px 8px; margin:2px 0; background:#fff; border:1px solid #d8e5f5; border-radius:8px; text-align:center; }
-.aforo-grupo.aforo-completo { background:#fff9ed; border-color:#e7c98a; }
-.aforo-cifra { color:#17365d; font-size:18px; font-weight:800; }
-.aforo-grupo small { color:#52657e; line-height:1.3; }
-.aforo-vacio { color:#a0aec0; }
-@media(max-width:700px) { .tabla-aforo { min-width:800px; } }
-
-</style>
-
-<style id="estilos-gestion-clases">
-/* Diseño renovado: pantalla limpia, jerarquía clara y bloques separados */
-#pantalla-gestion-clases{
-  max-width:1080px!important;margin:24px auto!important;padding:26px!important;
-  border:1px solid #dce7f3!important;border-radius:24px!important;
-  background:linear-gradient(180deg,#edf5ff 0%,#f7faff 230px,#f7faff 100%)!important;
-  box-shadow:0 12px 34px rgba(30,65,110,.10)!important;
-}
-#pantalla-gestion-clases>div:first-child{
-  padding:18px 20px!important;margin:-4px -4px 22px!important;
-  border-radius:17px!important;background:linear-gradient(110deg,#17365d,#286da8)!important;
-}
-#pantalla-gestion-clases>div:first-child h3,
-#pantalla-gestion-clases>div:first-child p{color:#fff!important}
-#pantalla-gestion-clases>div:first-child h3{font-size:25px!important;letter-spacing:.1px}
-#pantalla-gestion-clases>div:first-child button{border-color:#fff!important;color:#17365d!important;font-size:13px!important}
-#gestor-recuperaciones-alumno{
-  margin:0!important;padding:0!important;border:0!important;background:transparent!important;
-}
-.gestion-intro{display:flex;align-items:center;gap:15px;margin:0 0 20px;padding:18px 20px;background:#fff;border:1px solid #e0e9f4;border-radius:16px}
-.gestion-intro-icon{display:grid;place-items:center;flex:0 0 52px;width:52px;height:52px;border-radius:15px;background:#e6f1ff;font-size:27px}
-.gestion-intro h3{font-size:22px!important}
-.gestion-intro p{line-height:1.5}
-.gestion-bloque{padding:22px;margin:16px 0;background:#fff;border:1px solid #dfe8f2;border-radius:18px;box-shadow:0 4px 15px rgba(23,54,93,.045)}
-.gestion-bloque-titulo{display:flex;align-items:center;gap:13px;margin:0 0 17px}
-.gestion-bloque-titulo>span{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border-radius:13px;background:#eaf3ff;font-size:23px}
-.gestion-bloque-titulo h4{margin:0!important;color:#174a80!important;font-size:17px!important;letter-spacing:.3px}
-.gestion-bloque-titulo p{margin:5px 0 0;color:#687b91;font-size:14px;line-height:1.45}
-#gestor-grupos-alumno{margin:0 0 18px!important;padding:13px 16px;background:#f5f9fe;border:1px solid #e2ebf5;border-radius:12px}
-#form-solicitud-recuperacion,#form-solicitud-extra{gap:14px!important}
-#form-solicitud-recuperacion label,#form-solicitud-extra label{min-width:0;padding:15px!important;border-color:#dce6f1!important;border-radius:12px!important;background:#f8fbff!important;color:#29425e!important;font-size:12px!important;letter-spacing:.35px}
-#form-solicitud-recuperacion input,#form-solicitud-recuperacion select,#form-solicitud-extra input,#form-solicitud-extra select{min-width:0;min-height:44px;font:inherit;font-size:15px!important;color:#26384d}
-#form-solicitud-recuperacion button,#form-solicitud-extra button{min-height:46px;border-radius:11px!important;box-shadow:0 4px 10px rgba(23,105,210,.16)}
-.gestion-mensaje{min-height:0;margin:12px 0 0;padding:0 3px;color:#315b80;font-weight:600;line-height:1.5}
-.gestion-historial{margin:22px 0 0;padding:20px;background:#fff;border:1px solid #dfe8f2;border-radius:17px}
-.gestion-historial h4{margin:4px 0 12px!important;color:#244b76!important;font-size:16px!important}
-.gestion-historial h4:not(:first-child){margin-top:24px!important;padding-top:18px;border-top:1px solid #e8eef5}
-@media(max-width:760px){
- #pantalla-gestion-clases{padding:13px!important;margin:12px auto!important;border-radius:17px!important}
- #pantalla-gestion-clases>div:first-child{margin:0 0 14px!important;padding:16px!important}
- #pantalla-gestion-clases>div:first-child h3{font-size:21px!important}
- #pantalla-gestion-clases>div:first-child button{width:100%}
- #gestor-recuperaciones-alumno{padding:0!important}
- .gestion-intro{padding:14px;align-items:flex-start}
- .gestion-intro h3{font-size:19px!important}
- .gestion-bloque{padding:15px;margin:12px 0}
- #form-solicitud-recuperacion,#form-solicitud-extra{grid-template-columns:1fr!important}
- #form-solicitud-recuperacion button,#form-solicitud-extra button{grid-column:1!important;width:100%!important}
- .gestion-historial{padding:15px}
-}
-.gestion-acceso-historial{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:22px 0 4px;padding:18px 20px;border:1px solid #dce7f3;border-radius:15px;background:#fff}
-.gestion-acceso-historial span{color:#536b84;font-size:14px;line-height:1.45}
-.gestion-acceso-historial button{padding:13px 22px;border:0;border-radius:10px;background:#173f6c;color:#fff;font-size:14px;font-weight:800;letter-spacing:.3px;cursor:pointer;box-shadow:0 4px 11px rgba(23,63,108,.16)}
-.gestion-acceso-historial button:hover{background:#245b91}
-#pantalla-historial-clases{max-width:1080px;margin:18px auto 28px;padding:24px;border:1px solid #dce7f3;border-radius:22px;background:linear-gradient(180deg,#edf5ff 0%,#f7faff 220px,#f7faff 100%);box-shadow:0 12px 34px rgba(30,65,110,.10)}
-.historial-cabecera{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:0 0 20px;padding:22px 24px;border-radius:17px;background:linear-gradient(110deg,#17365d,#286da8);color:#fff}
-.historial-cabecera>div{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:13px;align-items:center}
-.historial-icono{grid-row:1 / span 2;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.17);font-size:25px}
-.historial-cabecera h3{margin:0;color:#fff;font-size:23px}
-.historial-cabecera p{grid-column:2;margin:5px 0 0;color:#e5f1ff;font-size:14px;line-height:1.5}
-.historial-cabecera button{padding:11px 15px;border:1px solid #fff;border-radius:9px;background:#fff;color:#173f6c;font-size:12px;font-weight:800;cursor:pointer}
-#pantalla-historial-clases .gestion-historial{margin:0;padding:22px;border:1px solid #e0e9f4;border-radius:17px;background:#fff}
-#pantalla-historial-clases .gestion-historial h4{font-size:17px!important;color:#244b76!important}
-#pantalla-historial-clases #rec-mis-solicitudes:empty:after,#pantalla-historial-clases #extra-mis-solicitudes:empty:after{content:"No hay solicitudes registradas en este apartado.";display:block;padding:12px;color:#718096;font-size:14px}
-@media(max-width:760px){
- #pantalla-historial-clases{margin:12px auto;padding:13px;border-radius:17px}
- .gestion-acceso-historial{align-items:stretch;padding:15px}
- .gestion-acceso-historial button{width:100%}
- .historial-cabecera{padding:17px;align-items:stretch}
- .historial-cabecera h3{font-size:20px}
- .historial-cabecera button{width:100%}
- #pantalla-historial-clases .gestion-historial{padding:14px}
-}
-
-/* Historial: cabecera con contraste y registros en tablas */
-#pantalla-historial-clases .historial-cabecera{background:linear-gradient(110deg,#12345a 0%,#246da8 100%)!important}
-#pantalla-historial-clases .historial-cabecera h3{color:#fff!important;font-size:25px!important;font-weight:800!important;text-shadow:0 1px 2px rgba(0,0,0,.18)}
-#pantalla-historial-clases .historial-cabecera p{color:#f0f7ff!important}
-.tabla-historial-wrap{width:100%;overflow-x:auto;border:1px solid #dce6f1;border-radius:12px;background:#fff;margin:12px 0 22px}
-.tabla-historial-solicitudes{width:100%;min-width:720px;border-collapse:separate;border-spacing:0;font-size:13px;color:#293d53}
-.tabla-historial-solicitudes thead th{padding:13px 12px;background:#eaf3fc;color:#173f6c;text-align:left;font-size:12px;letter-spacing:.35px;border-bottom:1px solid #d7e4f2}
-.tabla-historial-solicitudes tbody td{padding:13px 12px;vertical-align:top;border-bottom:1px solid #edf1f6;line-height:1.45}
-.tabla-historial-solicitudes tbody tr:last-child td{border-bottom:0}
-.tabla-historial-solicitudes tbody tr:nth-child(even){background:#f9fbfe}
-.estado-historial{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:800;white-space:nowrap}
-.estado-historial.pendiente{background:#fff4d8;color:#8a6500}
-.estado-historial.aceptada{background:#e8f7ed;color:#176b38}
-.estado-historial.alternativa{background:#eaf3ff;color:#1559a6}
-.estado-historial.denegada{background:#fff0f0;color:#a12626}
-.historial-sin-registros{padding:17px;border:1px dashed #cbd9e8;border-radius:10px;background:#f8fbff;color:#64758a;text-align:center}
-@media(max-width:760px){
- #pantalla-historial-clases .historial-cabecera h3{font-size:21px!important}
- .tabla-historial-solicitudes{min-width:680px}
-}
-
-/* Acceso desplegable al horario habitual del alumno */
-.consulta-horario-panel{margin:16px 0 20px;text-align:center}
-.btn-consulta-horario{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:12px 20px;border:1px solid #b9d2ec;border-radius:11px;background:#fff;color:#174a80;font-size:13px;font-weight:800;letter-spacing:.25px;cursor:pointer;box-shadow:0 3px 10px rgba(23,54,93,.06);transition:background .15s ease,box-shadow .15s ease}
-.btn-consulta-horario:hover,.btn-consulta-horario[aria-expanded="true"]{background:#eaf3ff;border-color:#8fb7e3;box-shadow:0 4px 12px rgba(23,105,210,.10)}
-#gestor-grupos-alumno{max-width:680px;margin:12px auto 0!important;padding:16px 20px!important;border:1px solid #d9e6f4;border-radius:13px;background:#fff!important;text-align:left;box-shadow:0 3px 12px rgba(23,54,93,.05)}
-#gestor-grupos-alumno[hidden]{display:none!important}
-#gestor-grupos-alumno strong{display:block;margin-bottom:9px;color:#174a80;font-size:14px}
-#gestor-grupos-alumno ul{margin:0;padding-left:22px;color:#344a63;line-height:1.8}
-@media(max-width:600px){.btn-consulta-horario{width:100%;padding:12px 10px;font-size:12px}#gestor-grupos-alumno{padding:13px!important}}
-</style>
-<style id="admin-navegacion-solicitudes">
-#admin-menu-solicitudes button:hover,#admin-volver-solicitudes:hover{filter:brightness(.96);transform:translateY(-1px)}
-#admin-pantalla-solicitudes>div:first-child{padding-bottom:14px;border-bottom:1px solid #dce7f3}
-#admin-pantalla-solicitudes #admin-gestor-recuperaciones,
-#admin-pantalla-solicitudes #admin-gestor-clases-extra{box-shadow:0 3px 12px rgba(23,54,93,.05)}
-@media(max-width:600px){
- #admin-menu-solicitudes{padding:15px!important}
- #admin-menu-solicitudes button{width:100%;padding:13px!important}
- #admin-pantalla-solicitudes{padding:12px!important}
- #admin-volver-solicitudes{width:100%}
-}
-</style>
-
-<style id="color-azul-oscuro-titulo-asignaturas">
-/* Mayor contraste para el título principal de la zona del alumno */
-#contenido-alumnos .titulo-materiales h3 {
-  color: #082653 !important;
-  text-shadow: 0 1px 0 rgba(255,255,255,.35) !important;
-  font-weight: 850 !important;
-}
-</style>
-
 </head>
 <body>
   <header>
@@ -2156,8 +2008,6 @@ header nav a { margin: 0; }
       <button id="cerrar-sesion" type="button">⇥ Cerrar sesión</button>
     </div>
 
-
-
     <section id="panel-administrador" hidden style="display:none; margin:20px 0; padding:22px; background:#fff; border:1px solid #d8e5f5; border-radius:16px;">
       <div style="padding:16px;margin-bottom:24px;background:#edf5ff;border:1px solid #c9def8;border-radius:12px;">
         <h3 style="margin:0 0 8px;color:#17365d;">Ver la web como un alumno</h3>
@@ -2177,61 +2027,6 @@ header nav a { margin: 0; }
         <div id="admin-actividad-resumen" style="overflow-x:auto;margin-top:12px;"></div>
         <div id="admin-actividad-ficha" style="margin-top:16px;"></div>
       </div>
-      <section id="admin-gestion-alumnos" style="padding:16px;margin:0 0 24px;background:#f7fbf8;border:1px solid #cfe7d7;border-radius:12px;">
-        <h3 style="margin:0 0 8px;color:#17633f;">Gestión de alumnos</h3>
-        <p style="margin:0 0 12px;color:#415875;">Vincula alumnos que ya tienen una cuenta aprobada, consulta sus grupos, modifica sus datos académicos y da de baja su ficha de la academia sin borrar el historial.</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
-          <button type="button" id="admin-alumnos-recargar" style="background:#16805d;color:#fff;border:0;border-radius:8px;padding:10px 14px;cursor:pointer;">Actualizar listado</button>
-          <input id="admin-alumnos-buscar" type="search" placeholder="Buscar por nombre, correo o curso" style="flex:1;min-width:220px;padding:10px;border:1px solid #cbd9d0;border-radius:8px;">
-        </div>
-        <div id="admin-alumnos-mensaje" role="status" aria-live="polite"></div>
-        <div id="admin-alumnos-lista" style="overflow-x:auto;margin-top:12px;"></div>
-        <details style="margin-top:16px;padding:12px;background:#fff;border:1px solid #dce9df;border-radius:9px;">
-          <summary style="cursor:pointer;font-weight:700;color:#17633f;">Incorporar alumno con cuenta aprobada</summary>
-          <p style="font-size:13px;color:#586779;">Primero debe haberse registrado y su cuenta debe estar aprobada en la web. Desde aquí se crea su ficha en la academia y, opcionalmente, se le asigna un grupo.</p>
-          <label for="admin-alumno-nuevo">Alumno aprobado sin ficha en la academia</label>
-          <select id="admin-alumno-nuevo" style="display:block;width:100%;padding:10px;margin:6px 0 10px;border:1px solid #cbd9d0;border-radius:8px;"><option value="">Cargar alumnos disponibles</option></select>
-          <label for="admin-alumno-grupo-nuevo">Grupo (opcional)</label>
-          <select id="admin-alumno-grupo-nuevo" style="display:block;width:100%;padding:10px;margin:6px 0 10px;border:1px solid #cbd9d0;border-radius:8px;"><option value="">Sin asignar horario por ahora</option></select>
-          <button type="button" id="admin-alumno-incorporar" style="background:#16805d;color:#fff;border:0;border-radius:8px;padding:10px 14px;cursor:pointer;">Incorporar alumno</button>
-        </details>
-      </section>
-      <div id="admin-resumen-aforo" style="padding:16px;margin:0 0 24px;background:#f4f8ff;border:1px solid #c9def8;border-radius:12px;">
-        <h3 style="margin:0 0 8px;color:#17365d;">Ocupación actual de los grupos</h3>
-        <p style="margin:0 0 12px;color:#415875;">Recuento automático de alumnos con asignación activa. Los alumnos sin horario asignado no cuentan en ningún grupo.</p>
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0;">
-          <button type="button" id="admin-semana-anterior" style="padding:8px 12px;border:1px solid #c9d8e8;border-radius:8px;background:#fff;cursor:pointer;">‹ Semana anterior</button>
-          <strong id="admin-semana-etiqueta" aria-live="polite" style="color:#17365d;">Semana actual</strong>
-          <button type="button" id="admin-semana-siguiente" style="padding:8px 12px;border:1px solid #c9d8e8;border-radius:8px;background:#fff;cursor:pointer;">Semana siguiente ›</button>
-        </div>
-        <button type="button" id="admin-actualizar-aforo" style="background:#1769d2;color:#fff;border:0;border-radius:8px;padding:10px 14px;cursor:pointer;">Actualizar ocupación</button>
-        <p id="admin-aforo-mensaje" role="status" aria-live="polite"></p>
-        <div id="admin-aforo-lista" class="tabla-aforo-contenedor" style="margin-top:14px;overflow-x:auto;"></div>
-      </div>
-      <div id="admin-menu-solicitudes" style="padding:20px;margin:0 0 24px;background:linear-gradient(110deg,#edf5ff,#f7fbff);border:1px solid #c9def8;border-radius:14px;">
-        <h3 style="margin:0 0 8px;color:#17365d;">Solicitudes de los alumnos</h3>
-        <p style="margin:0 0 14px;color:#415875;">Accede a las peticiones de cambio de clase y de clases extra. Desde la siguiente pantalla podrás revisar cada alumno, consultar los detalles y aceptar, proponer alternativas o denegar las solicitudes.</p>
-        <button type="button" id="admin-abrir-solicitudes" style="padding:12px 20px;border:0;border-radius:9px;background:#1769d2;color:#fff;font-weight:800;cursor:pointer;">SOLICITUDES DE CAMBIO</button>
-      </div>
-      <section id="admin-pantalla-solicitudes" hidden style="display:none;padding:18px;margin:0 0 24px;background:#f7faff;border:1px solid #d5e3f3;border-radius:15px;">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px;">
-          <div><h3 style="margin:0;color:#17365d;">Gestión de solicitudes</h3><p style="margin:5px 0 0;color:#586b82;">Revisa las solicitudes recibidas y responde a cada alumno.</p></div>
-          <button type="button" id="admin-volver-solicitudes" style="padding:10px 15px;border:1px solid #b8cce3;border-radius:8px;background:#fff;color:#17365d;font-weight:700;cursor:pointer;">← Volver a administración</button>
-        </div>
-      <div id="admin-gestor-recuperaciones" style="padding:16px;margin:0 0 24px;background:#fff8e9;border:1px solid #f0d9a8;border-radius:12px;">
-        <h3 style="margin:0 0 8px;color:#73520b;">Gestión de solicitudes de cambio de clase</h3>
-        <p>Revisa cada petición, consulta la ocupación semanal y acepta, ofrece una única alternativa o deniega indicando el motivo. Las solicitudes a turnos completos permanecen pendientes hasta que tomes una decisión.</p>
-        <button type="button" id="admin-recargar-solicitudes" style="background:#17365d;color:#fff;border:0;border-radius:8px;padding:10px 14px;cursor:pointer;">Actualizar solicitudes</button>
-        <p id="admin-rec-mensaje" role="status" aria-live="polite"></p>
-        <div id="admin-rec-lista"></div>
-      </div>
-      <div id="admin-gestor-clases-extra" style="padding:16px;margin:0 0 24px;background:#f0f8ff;border:1px solid #c9def8;border-radius:12px;">
-        <h3 style="margin:0 0 8px;color:#174a8b;">Solicitudes de clases extra</h3>
-        <p>Revisa las solicitudes y acepta o deniega cada petición. El alumno verá tu respuesta en su zona privada.</p>
-        <button type="button" id="admin-extra-recargar" style="background:#17365d;color:#fff;border:0;border-radius:8px;padding:10px 14px;cursor:pointer;">Actualizar solicitudes de clases extra</button>
-        <p id="admin-extra-mensaje" role="status" aria-live="polite"></p><div id="admin-extra-lista"></div>
-      </div>
-      </section>
       <h3 style="margin-top:0">Administrar orden de materiales</h3>
       <p>Elige el curso y la asignatura. Cambia los números de posición y pulsa Guardar orden.</p>
       <label for="admin-curso">Curso</label>
@@ -2299,84 +2094,6 @@ header nav a { margin: 0; }
       </article>
     </div>
 
-    <div id="acceso-gestion-clases" style="margin:28px 0 8px;text-align:center;">
-      <button type="button" id="btn-abrir-gestion-clases" onclick="abrirGestionClases()" style="padding:14px 28px;border:0;border-radius:12px;background:#1769d2;color:#fff;font-size:17px;font-weight:800;letter-spacing:.3px;cursor:pointer;box-shadow:0 4px 12px rgba(23,105,210,.18);">GESTIÓN DE CLASES</button>
-    </div>
-    <section id="pantalla-gestion-clases" hidden style="margin:20px 0;padding:20px;background:#f3f7fc;border:1px solid #d8e5f5;border-radius:16px;">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
-        <div><h3 style="margin:0;color:#17365d;">Gestión de clases</h3><p style="margin:5px 0 0;color:#53647b;">Solicita un cambio de clase o una clase extra.</p></div>
-        <button type="button" onclick="cerrarGestionClases()" style="padding:10px 16px;border:1px solid #1769d2;border-radius:9px;background:#fff;color:#1769d2;font-weight:700;cursor:pointer;">← VOLVER A MIS ASIGNATURAS</button>
-      </div>
-          <section id="gestor-recuperaciones-alumno" hidden style="margin:20px 0;padding:20px;background:#fff;border:1px solid #d8e5f5;border-radius:16px;">
-      <div class="gestion-intro"><span class="gestion-intro-icon">📅</span><div><h3 style="margin:0;color:#17365d;">Tus gestiones de clase</h3><p style="margin:5px 0 0;color:#5d6f86;">Elige qué necesitas hacer. Revisaremos tu solicitud y podrás consultar aquí nuestra respuesta.</p></div></div>
-      <p>Consulta tus grupos habituales y solicita una recuperación de una clase anulada.</p>
-      <button type="button" id="btn-normas-recuperacion" style="background:#17365d;color:#fff;border:0;border-radius:8px;padding:10px 15px;cursor:pointer;">Normas de cambio de clases</button>
-      <div id="modal-normas-recuperacion" hidden style="margin-top:12px;padding:16px;border:1px solid #c9def8;border-radius:10px;background:#f7fbff;">
-        <button type="button" id="cerrar-normas-recuperacion" style="float:right;">Cerrar ✕</button>
-        <h4>Normas para recuperar clases</h4>
-        <p>Hola a todos 👩🏻‍🏫:</p>
-        <p>Con el fin de organizar bien las clases de aquí a final de curso y que todos nos podamos beneficiar de ello, os recuerdo las normas para poder recuperar las clases previamente anuladas:</p>
-        <ul>
-          <li>Para cambiar o recuperar una clase se ha de avisar por wassap antes de las 10h de la mañana del día que se va a faltar a la clase. Pasada esa hora no se podrán realizar cambios.</li>
-          <li>Las clases anuladas sólo se podrán recuperar durante las 2 semanas siguientes a su anulación y siempre dentro del mes corriente. Por tanto, pasado ese tiempo ya no se podrán aprovechar esas clases.</li>
-          <li>El número máximo de clases a recuperar será de 2 en el mes. Una vez asignado el horario de la clase a recuperar no podrá ser anulada de nuevo.</li>
-          <li>Las fiestas nacionales, autonómicas y locales que coincidan con el horario preestablecido para cada alumno no se recuperan.</li>
-        </ul>
-        <p>Si cumplimos esto, aprovecharemos todos al máximo el tiempo de la academia.😊 💪🏼</p>
-        <p><strong>Nota:</strong> Esta normativa está sujeta a que exista horario disponible para ser utilizado.</p>
-      </div>
-      <div class="consulta-horario-panel">
-        <button type="button" id="btn-consulta-horario" class="btn-consulta-horario" onclick="alternarHorarioHabitual()" aria-expanded="false" aria-controls="gestor-grupos-alumno">🗓️ CONSULTA TU HORARIO HABITUAL</button>
-        <div id="gestor-grupos-alumno" hidden style="margin:14px 0;"></div>
-      </div>
-      <div class="gestion-bloque gestion-cambio"><div class="gestion-bloque-titulo"><span>↔️</span><div><h4>CAMBIAR UNA CLASE</h4><p>Si necesitas trasladar una clase habitual a otro día.</p></div></div>
-      <form id="form-solicitud-recuperacion" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch;">
-        
-        <label style="display:flex;flex-direction:column;justify-content:space-between;gap:9px;padding:13px;border:1px solid #cbd9ea;border-radius:10px;background:#f8fbff;font-weight:600;">CLASE QUE QUIERES CAMBIAR<input id="rec-fecha-original" type="date" required style="box-sizing:border-box;display:block;width:100%;padding:10px;margin-top:5px;border:1px solid #b8c8dc;border-radius:7px;background:#fff;font-weight:400;"></label>
-        <label style="display:flex;flex-direction:column;justify-content:space-between;gap:9px;padding:13px;border:1px solid #cbd9ea;border-radius:10px;background:#f8fbff;font-weight:600;">DÍA AL QUE QUIERES PASAR ESA CLASE<input id="rec-fecha-destino" type="date" required aria-label="Selecciona en el calendario el día al que quieres pasar esa clase" style="box-sizing:border-box;display:block;width:100%;padding:10px;margin-top:5px;border:1px solid #b8c8dc;border-radius:7px;background:#fff;font-weight:400;"></label>
-        <label style="display:flex;flex-direction:column;justify-content:space-between;gap:9px;padding:13px;border:1px solid #cbd9ea;border-radius:10px;background:#f8fbff;font-weight:600;">TURNO DESEADO<select id="rec-turno-destino" required style="box-sizing:border-box;display:block;width:100%;padding:10px;margin-top:5px;border:1px solid #b8c8dc;border-radius:7px;background:#fff;font-weight:400;">
-          <option value="">Selecciona un turno</option>
-          <option value="A">A: de 15:30 a 17:00 h</option>
-          <option value="B">B: de 17:00 a 18:30 h</option>
-          <option value="C">C: de 18:30 a 20:00 h</option>
-          <option value="D">D: de 20:00 a 21:30 h</option>
-        </select></label>
-        <select id="rec-grupo-destino" hidden aria-hidden="true" tabindex="-1"><option value="">Selecciona grupo de recuperación</option></select>
-        <select id="rec-hora-destino" hidden aria-hidden="true" tabindex="-1"><option value="">Selecciona hora</option></select>
-        <button type="submit" style="grid-column:1 / -1;justify-self:center;width:min(100%,290px);background:#1769d2;color:#fff;border:0;border-radius:8px;padding:12px 16px;font-weight:bold;cursor:pointer;">Enviar solicitud</button>
-      </form>
-      <p id="rec-mensaje" class="gestion-mensaje" role="status" aria-live="polite"></p></div>
-      <div class="gestion-bloque gestion-extra"><div class="gestion-bloque-titulo"><span>➕</span><div><h4>SOLICITAR UNA CLASE EXTRA</h4><p>Solicita una clase adicional indicando cuándo te vendría bien.</p></div></div>
-      <p>Indica el día y el turno que prefieres. La solicitud quedará pendiente hasta que la academia la revise.</p>
-      <form id="form-solicitud-extra" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:end;">
-        <label style="display:flex;flex-direction:column;gap:8px;padding:13px;border:1px solid #cbd9ea;border-radius:10px;background:#f8fbff;font-weight:600;">DÍA DESEADO
-          <input id="extra-fecha" type="date" required style="width:100%;padding:10px;border:1px solid #b8c8dc;border-radius:7px;background:#fff;font-weight:400;">
-        </label>
-        <label style="display:flex;flex-direction:column;gap:8px;padding:13px;border:1px solid #cbd9ea;border-radius:10px;background:#f8fbff;font-weight:600;">TURNO DESEADO
-          <select id="extra-turno" required style="width:100%;padding:10px;border:1px solid #b8c8dc;border-radius:7px;background:#fff;font-weight:400;"><option value="">Selecciona un turno</option><option value="A">A: de 15:30 a 17:00 h</option><option value="B">B: de 17:00 a 18:30 h</option><option value="C">C: de 18:30 a 20:00 h</option><option value="D">D: de 20:00 a 21:30 h</option></select>
-        </label>
-        <button type="submit" style="grid-column:1 / -1;justify-self:center;width:min(100%,320px);background:#1769d2;color:#fff;border:0;border-radius:10px;padding:13px 18px;font-weight:bold;cursor:pointer;">Enviar solicitud de clase extra</button>
-      </form>
-      <p id="extra-mensaje" class="gestion-mensaje" role="status" aria-live="polite"></p></div>
-      <div class="gestion-acceso-historial">
-        <span>¿Quieres consultar qué ha pasado con tus solicitudes anteriores?</span>
-        <button type="button" onclick="abrirHistorialClases()">📋 CONSULTA HISTORIAL</button>
-      </div>
-    </section>
-    <section id="pantalla-historial-clases" hidden aria-live="polite">
-      <div class="historial-cabecera">
-        <div><span class="historial-icono">📋</span><h3>Historial de solicitudes</h3><p>Consulta todas tus solicitudes y las respuestas de la academia.</p></div>
-        <button type="button" onclick="volverAGestionDesdeHistorial()">← VOLVER A GESTIÓN DE CLASES</button>
-      </div>
-      <div class="gestion-historial">
-        <h4>↔️ Solicitudes de cambio de clase</h4>
-        <div id="rec-mis-solicitudes"></div>
-        <h4>➕ Solicitudes de clases extra</h4>
-        <div id="extra-mis-solicitudes"></div>
-      </div>
-    </section>
-    </section>
-
     <section id="pantalla-asignatura" class="pantalla-asignatura" hidden aria-live="polite">
       <div class="ruta-asignatura">⌂ <span>Mis asignaturas</span> › <span id="ruta-tipo">Apuntes y documentos</span> › <strong id="ruta-nombre">Matemáticas</strong></div>
       <div class="detalle-cabecera">
@@ -2440,10 +2157,6 @@ header nav a { margin: 0; }
   );
   const ADMIN_UID = "aea3830d-08fb-4293-a7b8-29bb4378a333";
   let adminMaterialesActuales = [];
-  let gestorAlumnoActual = null;
-  let gestorGruposDisponibles = [];
-  let gestorCierres = new Set();
-  let gestorCierresCargados = false;
 
   const formulario = document.getElementById("form-login");
   const formularioRegistro = document.getElementById("form-registro");
@@ -2575,21 +2288,17 @@ header nav a { margin: 0; }
       document.getElementById("curso-alumno").textContent = "Administración";
       mostrarZonaPrivada(true);
       if (panelAdmin) { panelAdmin.hidden = false; panelAdmin.style.display = "block"; }
-      const panelGestorAlumno = document.getElementById("gestor-recuperaciones-alumno"); if (panelGestorAlumno) { panelGestorAlumno.hidden = true; panelGestorAlumno.style.display = "none"; }
       const tituloMateriales = document.querySelector("#contenido-alumnos .titulo-materiales");
       const columnas = document.querySelector("#contenido-alumnos .columnas-materiales");
       if (tituloMateriales) tituloMateriales.style.display = "none";
       if (columnas) columnas.style.display = "none";
       await adminInicializar();
-      await adminCargarResumenAforo();
-      await adminCargarSolicitudes();
-      await adminCargarSolicitudesExtra();
       return;
     }
 
     const { data: alumno, error: errorAlumno } = await supabaseClient
       .from("alumnos")
-      .select("id, curso, nombre, aprobado")
+      .select("curso, nombre, aprobado")
       .eq("user_id", sesion.user.id)
       .maybeSingle();
 
@@ -2610,8 +2319,6 @@ header nav a { margin: 0; }
     prepararSeguimientoAlumno(sesion.user.id, alumno);
     mostrarZonaPrivada(true);
     await cargarMateriales(alumno.curso);
-    const panelGestorAlumno = document.getElementById("gestor-recuperaciones-alumno"); if (panelGestorAlumno) { panelGestorAlumno.hidden = false; panelGestorAlumno.style.display = "block"; }
-    await inicializarGestorRecuperaciones(alumno.id);
   }
 
   comprobarSesion();
@@ -2635,23 +2342,17 @@ header nav a { margin: 0; }
       mensaje.textContent = "";
       mostrarZonaPrivada(true);
       if (panelAdmin) { panelAdmin.hidden = false; panelAdmin.style.display = "block"; }
-      // El administrador gestiona las solicitudes desde su panel; no utiliza el formulario del alumno.
-      const panelGestorAlumno = document.getElementById("gestor-recuperaciones-alumno");
-      if (panelGestorAlumno) { panelGestorAlumno.hidden = true; panelGestorAlumno.style.display = "none"; }
       const tituloMateriales = document.querySelector("#contenido-alumnos .titulo-materiales");
       const columnas = document.querySelector("#contenido-alumnos .columnas-materiales");
       if (tituloMateriales) tituloMateriales.style.display = "none";
       if (columnas) columnas.style.display = "none";
       await adminInicializar();
-      await adminCargarResumenAforo();
-      await adminCargarSolicitudes();
-      await adminCargarSolicitudesExtra();
       return;
     }
 
     const { data: alumno, error: errorAlumno } = await supabaseClient
       .from("alumnos")
-      .select("id, curso, nombre, aprobado")
+      .select("curso, nombre, aprobado")
       .eq("user_id", data.user.id)
       .maybeSingle();
 
@@ -2674,8 +2375,6 @@ header nav a { margin: 0; }
     prepararSeguimientoAlumno(data.user.id, alumno);
     mostrarZonaPrivada(true);
     await cargarMateriales(alumno.curso);
-    const panelGestorAlumno = document.getElementById("gestor-recuperaciones-alumno"); if (panelGestorAlumno) { panelGestorAlumno.hidden = false; panelGestorAlumno.style.display = "block"; }
-    await inicializarGestorRecuperaciones(alumno.id);
   });
 
   formularioRegistro.addEventListener("submit", async function(evento) {
@@ -2742,559 +2441,6 @@ header nav a { margin: 0; }
     formulario.reset();
     mensaje.textContent = "Has cerrado sesión correctamente.";
   });
-// Gestor de recuperaciones integrado en la zona privada.
-const DIAS_SEMANA_GESTOR = {1:"Lunes",2:"Martes",3:"Miércoles",4:"Jueves",5:"Viernes"};
-const ESTADOS_GESTOR = ["pendiente","fuera_de_plazo","aceptada","alternativa_propuesta","no_posible"];
-
-function alternarHorarioHabitual(){
-  const panel=document.getElementById("gestor-grupos-alumno");
-  const boton=document.getElementById("btn-consulta-horario");
-  if(!panel||!boton)return;
-  const mostrar=panel.hidden;
-  panel.hidden=!mostrar;
-  boton.setAttribute("aria-expanded",String(mostrar));
-  boton.innerHTML=mostrar?"✕ OCULTAR MI HORARIO HABITUAL":"🗓️ CONSULTA TU HORARIO HABITUAL";
-}
-function abrirGestionClases(){
-  const t=document.querySelector("#contenido-alumnos .titulo-materiales"),c=document.querySelector("#contenido-alumnos .columnas-materiales"),b=document.getElementById("acceso-gestion-clases"),p=document.getElementById("pantalla-asignatura"),g=document.getElementById("pantalla-gestion-clases"),r=document.getElementById("gestor-recuperaciones-alumno"),h=document.getElementById("pantalla-historial-clases");
-  if(t)t.hidden=true;if(c)c.hidden=true;if(b)b.hidden=true;if(p)p.hidden=true;if(g)g.hidden=false;if(h)h.hidden=true;if(r){r.hidden=false;r.style.display="block";}
-  const horario=document.getElementById("gestor-grupos-alumno"),botonHorario=document.getElementById("btn-consulta-horario");
-  if(horario)horario.hidden=true;if(botonHorario){botonHorario.setAttribute("aria-expanded","false");botonHorario.innerHTML="🗓️ CONSULTA TU HORARIO HABITUAL";}
-  cargarMisSolicitudesGestor();cargarMisSolicitudesExtra();g?.scrollIntoView({behavior:"smooth",block:"start"});
-}
-function abrirHistorialClases(){
-  const r=document.getElementById("gestor-recuperaciones-alumno"),h=document.getElementById("pantalla-historial-clases");
-  if(r){r.hidden=true;r.style.display="none";}if(h)h.hidden=false;
-  cargarMisSolicitudesGestor();cargarMisSolicitudesExtra();h?.scrollIntoView({behavior:"smooth",block:"start"});
-}
-function volverAGestionDesdeHistorial(){
-  const r=document.getElementById("gestor-recuperaciones-alumno"),h=document.getElementById("pantalla-historial-clases");
-  if(h)h.hidden=true;if(r){r.hidden=false;r.style.display="block";}document.getElementById("pantalla-gestion-clases")?.scrollIntoView({behavior:"smooth",block:"start"});
-}
-function cerrarGestionClases(){
-  const t=document.querySelector("#contenido-alumnos .titulo-materiales"),c=document.querySelector("#contenido-alumnos .columnas-materiales"),b=document.getElementById("acceso-gestion-clases"),g=document.getElementById("pantalla-gestion-clases"),r=document.getElementById("gestor-recuperaciones-alumno"),h=document.getElementById("pantalla-historial-clases");
-  if(g)g.hidden=true;if(h)h.hidden=true;if(r){r.hidden=true;r.style.display="none";}if(t)t.hidden=false;if(c)c.hidden=false;if(b)b.hidden=false;document.getElementById("contenido-alumnos")?.scrollIntoView({behavior:"smooth",block:"start"});
-}
-
-function fechaLocalISOGestor(d = new Date()) {
-  const y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,"0"), day=String(d.getDate()).padStart(2,"0");
-  return `${y}-${m}-${day}`;
-}
-function escaparGestor(v) { return String(v ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
-function fechaNoDisponibleGestor(fecha) {
-  if (!fecha) return true;
-  const d=new Date(`${fecha}T12:00:00`), dia=d.getDay();
-  return dia===0 || dia===6 || gestorCierres.has(fecha);
-}
-function formatoGrupoGestor(g) {
-  const h=(g.horarios_grupos||[])[0];
-  if (!h) return g.nombre || `Grupo ${g.id}`;
-  return `${g.nombre || DIAS_SEMANA_GESTOR[h.dia_semana] || "Grupo"} · ${String(h.hora_inicio).slice(0,5)}–${String(h.hora_fin).slice(0,5)}`;
-}
-async function inicializarGestorRecuperaciones(alumnoId) {
-  gestorAlumnoActual=alumnoId;
-  const panel=document.getElementById("gestor-recuperaciones-alumno");
-  if (panel) { panel.hidden=false; panel.style.display="block"; }
-  const msg=document.getElementById("rec-mensaje");
-  if (msg) msg.textContent="Cargando tus grupos y el calendario…";
-  const {data: cierres, error:errC}=await supabaseClient.from("dias_cierre_academia").select("fecha").eq("activo",true);
-  if (!errC) { gestorCierres=new Set((cierres||[]).map(x=>x.fecha)); gestorCierresCargados=true; }
-  else { gestorCierresCargados=false; console.error("No se ha podido cargar el calendario de cierres:",errC); if(msg) msg.textContent="No se ha podido comprobar el calendario de festivos. No puedes enviar solicitudes en este momento; inténtalo más tarde."; }
-  const {data: vinculo,error:e1}=await supabaseClient.from("alumnos_academia").select("id").eq("alumno_web_id",alumnoId).maybeSingle();
-  if (e1) { if(msg) msg.textContent="No se ha podido consultar tu ficha de horarios. Contacta con la academia."; console.error(e1); return; }
-  if (!vinculo) {
-    gestorGruposDisponibles=[];
-    const zonaGrupos=document.getElementById("gestor-grupos-alumno");
-    if(zonaGrupos)zonaGrupos.textContent="Todavía no tienes un horario asignado. La academia podrá incorporarte a tus grupos cuando corresponda.";
-    const formularioRec=document.getElementById("form-solicitud-recuperacion");
-    if(formularioRec)formularioRec.querySelectorAll("input,select,button").forEach(control=>{control.disabled=true;});
-    if(msg)msg.textContent="No tienes clases habituales asignadas actualmente.";
-    await cargarMisSolicitudesGestor();
-    return;
-  }
-  const {data: relaciones,error:e2}=await supabaseClient.from("alumnos_academia_grupos").select("grupo_id").eq("alumno_academia_id",vinculo.id).eq("activo",true);
-  if (e2) { if(msg) msg.textContent="No se han podido consultar tus grupos."; return; }
-  const ids=[...new Set((relaciones||[]).map(x=>x.grupo_id))];
-  const {data:grupos,error:e3}=await supabaseClient.from("grupos").select("id,nombre,capacidad_maxima,activo").in("id",ids.length?ids:[-1]).eq("activo",true);
-  const {data:horarios,error:e4}=await supabaseClient.from("horarios_grupos").select("grupo_id,dia_semana,hora_inicio,hora_fin,activo").eq("activo",true);
-  if(e3||e4){if(msg)msg.textContent="No se han podido cargar los horarios.";return;}
-  gestorGruposDisponibles=(grupos||[]).map(g=>({...g,horarios_grupos:(horarios||[]).filter(h=>h.grupo_id===g.id)}));
-  const destino=document.getElementById("rec-grupo-destino");
-  destino.replaceChildren(new Option("Selecciona grupo de recuperación",""));
-  const {data:todos}=await supabaseClient.from("grupos").select("id,nombre,capacidad_maxima,activo").eq("activo",true);
-  const todosIds=(todos||[]).map(g=>g.id);
-  const {data:todosHorarios}=await supabaseClient.from("horarios_grupos").select("grupo_id,dia_semana,hora_inicio,hora_fin,activo").eq("activo",true).in("grupo_id",todosIds.length?todosIds:[-1]);
-  const todosGrupos=(todos||[]).map(g=>({...g,horarios_grupos:(todosHorarios||[]).filter(h=>h.grupo_id===g.id)}));
-  destino.replaceChildren(new Option("Selecciona grupo de recuperación",""));
-  todosGrupos.forEach(g=>g.horarios_grupos.forEach(h=>destino.add(new Option(`${g.nombre} · ${String(h.hora_inicio).slice(0,5)}–${String(h.hora_fin).slice(0,5)}`,`${g.id}|${h.hora_inicio}`))));
-  destino.dataset.grupos=JSON.stringify(todosGrupos);
-  document.getElementById("rec-fecha-destino").value="";
-  document.getElementById("rec-turno-destino").value="";
-  document.getElementById("rec-grupo-destino").replaceChildren(new Option("",""));
-  document.getElementById("rec-hora-destino").replaceChildren(new Option("",""));
-  document.getElementById("gestor-grupos-alumno").innerHTML=gestorGruposDisponibles.length?`<strong>Tus grupos habituales</strong><ul>${gestorGruposDisponibles.map(g=>`<li>${escaparGestor(formatoGrupoGestor(g))}</li>`).join("")}</ul>`:"No tienes grupos activos asignados. Por ahora no tienes un horario desde el que solicitar recuperaciones. La academia podrá asignarte grupos más adelante.";
-  const formularioRec=document.getElementById("form-solicitud-recuperacion");
-  if(formularioRec){formularioRec.querySelectorAll("input,select,button").forEach(control=>{control.disabled=gestorGruposDisponibles.length===0;});}
-  if(msg)msg.textContent=gestorGruposDisponibles.length?"Recuerda: debes avisar antes de las 10:00 del día de tu clase.":"No tienes clases habituales asignadas actualmente.";
-  await cargarMisSolicitudesGestor();
-  await cargarMisSolicitudesExtra();
-}
-async function cargarMisSolicitudesGestor(){
-  const zona=document.getElementById("rec-mis-solicitudes"); if(!zona||!gestorAlumnoActual)return;
-  const {data,error}=await supabaseClient.from("solicitudes_cambio").select("id,fecha_clase_original,hora_clase_original,fecha_solicitada,hora_solicitada,estado,mensaje_respuesta,created_at").eq("alumno_id",gestorAlumnoActual).order("created_at",{ascending:false});
-  if(error){zona.innerHTML='<div class="historial-sin-registros">No se han podido cargar tus solicitudes.</div>';return;}
-  const solicitudes=data||[];
-  if(!solicitudes.length){zona.innerHTML='<div class="historial-sin-registros">Todavía no has enviado solicitudes de cambio de clase.</div>';return;}
-  const estadoInfo=(estado)=>{
-    if(estado==="aceptada")return ["Aceptada","aceptada"];
-    if(estado==="alternativa_propuesta")return ["Alternativa propuesta","alternativa"];
-    if(estado==="no_posible")return ["Denegada","denegada"];
-    if(estado==="fuera_de_plazo")return ["Fuera de plazo","denegada"];
-    return ["Pendiente","pendiente"];
-  };
-  zona.innerHTML=`<div class="tabla-historial-wrap"><table class="tabla-historial-solicitudes">
-    <thead><tr><th>CLASE ORIGINAL</th><th>FECHA SOLICITADA</th><th>ESTADO</th><th>RESPUESTA DE LA ACADEMIA</th></tr></thead>
-    <tbody>${solicitudes.map(x=>{
-      const [estadoTexto,clase]=estadoInfo(x.estado||"pendiente");
-      const respuesta=x.mensaje_respuesta||((x.estado||"pendiente")==="pendiente"?"La academia todavía no ha revisado esta solicitud.":"No se ha añadido ningún comentario.");
-      return `<tr>
-        <td>${escaparGestor(x.fecha_clase_original)}<br><strong>${String(x.hora_clase_original||"").slice(0,5)}</strong></td>
-        <td>${escaparGestor(x.fecha_solicitada)}<br><strong>${String(x.hora_solicitada||"").slice(0,5)}</strong></td>
-        <td><span class="estado-historial ${clase}">${estadoTexto}</span></td>
-        <td>${escaparGestor(respuesta)}</td>
-      </tr>`;
-    }).join("")}</tbody></table></div>`;
-}
-document.getElementById("btn-normas-recuperacion")?.addEventListener("click",()=>{document.getElementById("modal-normas-recuperacion").hidden=false;});
-document.getElementById("cerrar-normas-recuperacion")?.addEventListener("click",()=>{document.getElementById("modal-normas-recuperacion").hidden=true;});
-// El alumno elige una fecha en el calendario y un turno A–D. El sistema
-// localiza automáticamente el grupo real que imparte ese turno en ese día.
-const TURNOS_RECUPERACION = {
-  A: {inicio:"15:30", fin:"17:00"},
-  B: {inicio:"17:00", fin:"18:30"},
-  C: {inicio:"18:30", fin:"20:00"},
-  D: {inicio:"20:00", fin:"21:30"}
-};
-function actualizarLimiteFechaRecuperacion() {
-  const original=document.getElementById("rec-fecha-original").value;
-  const destino=document.getElementById("rec-fecha-destino");
-  if(!original) {
-    destino.min="";
-    destino.max="";
-    return;
-  }
-  const inicio=new Date(`${original}T12:00:00`);
-  const minimo=new Date(inicio); minimo.setDate(minimo.getDate()+1);
-  const maximo=new Date(inicio); maximo.setDate(maximo.getDate()+14);
-  const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-  destino.min=iso(minimo);
-  destino.max=iso(maximo);
-  if(destino.value && (destino.value<destino.min || destino.value>destino.max)) {
-    destino.value="";
-    document.getElementById("rec-turno-destino").value="";
-    document.getElementById("rec-grupo-destino").value="";
-    document.getElementById("rec-hora-destino").value="";
-    document.getElementById("rec-mensaje").textContent="La nueva fecha debe ser posterior a la clase original y no puede aplazarse más de 14 días. Elige otra fecha.";
-  }
-}
-document.getElementById("rec-fecha-original")?.addEventListener("change",()=>{
-  actualizarLimiteFechaRecuperacion();
-  actualizarDestinoRecuperacion();
-});
-function actualizarDestinoRecuperacion() {
-  const fecha=document.getElementById("rec-fecha-destino").value;
-  const turno=document.getElementById("rec-turno-destino").value;
-  const grupoSelect=document.getElementById("rec-grupo-destino");
-  const horaSelect=document.getElementById("rec-hora-destino");
-  const msg=document.getElementById("rec-mensaje");
-  grupoSelect.value=""; horaSelect.value="";
-  grupoSelect.replaceChildren(new Option("",""));
-  horaSelect.replaceChildren(new Option("",""));
-  if(!fecha || !turno) return;
-  const original=document.getElementById("rec-fecha-original").value;
-  if(original) {
-    const d0=new Date(`${original}T12:00:00`), d1=new Date(`${fecha}T12:00:00`);
-    const diff=Math.round((d1-d0)/86400000);
-    if(diff<1 || diff>14) {
-      msg.textContent="La nueva fecha debe ser posterior a la clase original y no puede aplazarse más de 14 días.";
-      return;
-    }
-  }
-  if(fechaNoDisponibleGestor(fecha)) {
-    msg.textContent="Ese día la academia permanece cerrada. Elige otro día lectivo.";
-    return;
-  }
-  const d=new Date(`${fecha}T12:00:00`);
-  const dia=d.getDay()===0?7:d.getDay();
-  const franja=TURNOS_RECUPERACION[turno];
-  if(!franja) return;
-  const grupos=JSON.parse(grupoSelect.dataset.grupos||"[]");
-  const coincidencias=[];
-  grupos.forEach(g=>(g.horarios_grupos||[]).forEach(h=>{
-    const inicio=String(h.hora_inicio||"").slice(0,5);
-    const fin=String(h.hora_fin||"").slice(0,5);
-    if(Number(h.dia_semana)===dia && inicio===franja.inicio && fin===franja.fin) coincidencias.push({g,h});
-  }));
-  if(!coincidencias.length) {
-    msg.textContent=`No hay un grupo disponible para el turno ${turno} (${franja.inicio}–${franja.fin}) en ese día. Selecciona otra fecha o turno.`;
-    return;
-  }
-  // Si hubiera más de un grupo con el mismo turno, se conserva una opción válida
-  // para la estructura actual de solicitudes; el administrador seguirá revisándola.
-  const {g,h}=coincidencias[0];
-  grupoSelect.add(new Option(String(g.nombre||`Grupo ${g.id}`),`${g.id}|${h.hora_inicio}`));
-  grupoSelect.value=`${g.id}|${h.hora_inicio}`;
-  horaSelect.add(new Option(String(h.hora_inicio).slice(0,5),h.hora_inicio));
-  horaSelect.value=h.hora_inicio;
-  msg.textContent="";
-}
-document.getElementById("rec-fecha-destino")?.addEventListener("change",actualizarDestinoRecuperacion);
-document.getElementById("rec-turno-destino")?.addEventListener("change",actualizarDestinoRecuperacion);
-document.getElementById("form-solicitud-recuperacion")?.addEventListener("submit",async e=>{
-  e.preventDefault(); const msg=document.getElementById("rec-mensaje");
-  if(!gestorCierresCargados){msg.textContent="No se ha podido comprobar el calendario de festivos. No puedes enviar solicitudes en este momento; inténtalo más tarde.";return;}
-  const fechaOriginal=document.getElementById("rec-fecha-original").value;
-  const [grupoDestinoStr]=document.getElementById("rec-grupo-destino").value.split("|"); const grupoDestino=Number(grupoDestinoStr);
-  const fechaDestino=document.getElementById("rec-fecha-destino").value, horaDestino=document.getElementById("rec-hora-destino").value;
-  const turnoDestino=document.getElementById("rec-turno-destino").value;
-  if(!fechaOriginal||!grupoDestino||!fechaDestino||!horaDestino||!turnoDestino){msg.textContent="Selecciona la clase que quieres cambiar, el nuevo día y el turno solicitado.";return;}
-  if(gestorCierres.has(fechaOriginal)){msg.textContent="Esta clase no se puede modificar porque coincide con un día festivo y la academia permanece cerrada. Las clases que coinciden con festivos oficiales no se recuperan.";return;}
-  const fechaOriginalObj=new Date(`${fechaOriginal}T12:00:00`);
-  const diaOriginal=fechaOriginalObj.getDay()===0?7:fechaOriginalObj.getDay();
-  const coincidenciasOrigen=[];
-  gestorGruposDisponibles.forEach(g=>(g.horarios_grupos||[]).forEach(h=>{
-    if(Number(h.dia_semana)===diaOriginal) coincidenciasOrigen.push({grupo:g,horario:h});
-  }));
-  if(!coincidenciasOrigen.length){msg.textContent="La fecha seleccionada no coincide con ninguno de tus días habituales de clase. Selecciona en el calendario un día en el que tengas clase.";return;}
-  if(coincidenciasOrigen.length>1){msg.textContent="Tienes más de una clase habitual ese día. Contacta con la academia para identificar cuál quieres cambiar.";return;}
-  const grupoOrigen=Number(coincidenciasOrigen[0].grupo.id);
-  const horarioOrigen=coincidenciasOrigen[0].horario;
-  const horaOriginal=String(horarioOrigen.hora_inicio||"").slice(0,5);
-  const ahora=new Date(), limite=new Date(`${fechaOriginal}T10:00:00`);
-  let estado="pendiente", respuesta=null;
-  if(ahora>=limite){estado="fuera_de_plazo";respuesta="No es posible realizar el cambio solicitado porque la comunicación se ha recibido fuera del plazo establecido. Recuerda que debes avisar antes de las 10:00 de la mañana del día de tu clase.";}
-  else {
-    const d0=new Date(`${fechaOriginal}T12:00:00`), d1=new Date(`${fechaDestino}T12:00:00`);
-    const diff=Math.round((d1-d0)/86400000);
-    if(diff<1||diff>14){msg.textContent="La recuperación debe realizarse después de la clase original y dentro de los 14 días siguientes. No se pueden aplazar clases más de dos semanas.";return;}
-    if(fechaNoDisponibleGestor(fechaDestino)){msg.textContent="Ese día la academia permanece cerrada. Elige otro día lectivo.";return;}
-    const grupo=JSON.parse(document.getElementById("rec-grupo-destino").dataset.grupos||"[]").find(g=>g.id===grupoDestino);
-    const franja=TURNOS_RECUPERACION[turnoDestino];
-    const horario=grupo?.horarios_grupos?.find(h=>String(h.hora_inicio).slice(0,5)===String(horaDestino).slice(0,5));
-    const dia=(d1.getDay()===0?7:d1.getDay());
-    if(!franja||!horario||Number(horario.dia_semana)!==dia||String(horario.hora_inicio).slice(0,5)!==franja.inicio||String(horario.hora_fin).slice(0,5)!==franja.fin){msg.textContent="La fecha y el turno elegidos no corresponden a un grupo activo. Selecciona otra combinación.";return;}
-  }
-  // El máximo mensual se aplica sobre recuperaciones ya aceptadas; las solicitudes pendientes
-  // no se contabilizan como recuperaciones concedidas.
-  if(estado!=="fuera_de_plazo"){
-    const inicioMes=`${fechaDestino.slice(0,7)}-01`;
-    const finMes=new Date(Number(fechaDestino.slice(0,4)),Number(fechaDestino.slice(5,7)),0);
-    const finMesISO=fechaLocalISOGestor(finMes);
-    const {count,error:errLimite}=await supabaseClient.from("solicitudes_cambio").select("id",{count:"exact",head:true}).eq("alumno_id",gestorAlumnoActual).eq("estado","aceptada").gte("fecha_solicitada",inicioMes).lte("fecha_solicitada",finMesISO);
-    if(errLimite){msg.textContent="No se ha podido comprobar el límite mensual. Inténtalo de nuevo.";return;}
-    if((count||0)>=2){msg.textContent="Ya tienes asignadas dos recuperaciones este mes. No puedes solicitar más.";return;}
-  }
-  // Comprobar aforo orientativo sin rechazar automáticamente: la decisión corresponde a administración.
-  let avisoAforo="";
-  if(estado!=="fuera_de_plazo"){
-    const {count:ocupacion,error:errAforo}=await supabaseClient.from("alumnos_academia_grupos").select("id",{count:"exact",head:true}).eq("grupo_id",grupoDestino).eq("activo",true);
-    if(!errAforo && (ocupacion||0)>=12) avisoAforo=" El grupo aparece completo; la solicitud queda pendiente para que la administradora decida.";
-  }
-  msg.textContent="Enviando solicitud…";
-  const {error}=await supabaseClient.from("solicitudes_cambio").insert({alumno_id:gestorAlumnoActual,grupo_origen_id:grupoOrigen,fecha_clase_original:fechaOriginal,hora_clase_original:horaOriginal,fecha_hora_recepcion:ahora.toISOString(),fecha_solicitada:fechaDestino,hora_solicitada:horaDestino,grupo_destino_id:grupoDestino,estado,mensaje_respuesta:respuesta});
-  if(error){console.error(error);msg.textContent="No se ha podido enviar la solicitud. Comprueba los datos e inténtalo de nuevo.";return;}
-  msg.textContent=estado==="fuera_de_plazo"?respuesta:"Solicitud enviada. Queda pendiente de revisión por la administradora."+avisoAforo;
-  e.target.reset(); await cargarMisSolicitudesGestor();
-});
-
-async function cargarMisSolicitudesExtra(){
- const zona=document.getElementById("extra-mis-solicitudes");if(!zona||!gestorAlumnoActual)return;
- const {data,error}=await supabaseClient.from("solicitudes_clase_extra").select("id,fecha_solicitada,turno,estado,mensaje_respuesta,created_at").eq("alumno_id",gestorAlumnoActual).order("created_at",{ascending:false});
- if(error){zona.innerHTML='<div class="historial-sin-registros">No se ha podido cargar el historial de clases extra.</div>';console.error(error);return;}
- const solicitudes=data||[];
- if(!solicitudes.length){zona.innerHTML='<div class="historial-sin-registros">Todavía no has solicitado ninguna clase extra.</div>';return;}
- zona.innerHTML=`<div class="tabla-historial-wrap"><table class="tabla-historial-solicitudes">
-  <thead><tr><th>DÍA SOLICITADO</th><th>TURNO</th><th>ESTADO</th><th>RESPUESTA DE LA ACADEMIA</th></tr></thead>
-  <tbody>${solicitudes.map(x=>{
-   const estado=x.estado||"pendiente",aceptada=estado==="aceptada",denegada=estado==="denegada";
-   const titulo=aceptada?"Aceptada":denegada?"Denegada":"Pendiente";
-   const clase=aceptada?"aceptada":denegada?"denegada":"pendiente";
-   const respuesta=x.mensaje_respuesta||(aceptada?"Tu solicitud ha sido aceptada.":denegada?"La academia no ha podido aceptar esta solicitud.":"La academia todavía no ha revisado esta solicitud.");
-   return `<tr><td>${escaparGestor(x.fecha_solicitada)}</td><td>${escaparGestor(x.turno)}</td><td><span class="estado-historial ${clase}">${titulo}</span></td><td>${escaparGestor(respuesta)}</td></tr>`;
-  }).join("")}</tbody></table></div>`;
-}
-document.getElementById("form-solicitud-extra")?.addEventListener("submit",async e=>{
- e.preventDefault();const msg=document.getElementById("extra-mensaje");if(!gestorAlumnoActual){msg.textContent="No se ha podido identificar tu cuenta. Vuelve a iniciar sesión.";return;}
- const fecha=document.getElementById("extra-fecha").value,turno=document.getElementById("extra-turno").value;
- if(!fecha||!turno){msg.textContent="Completa el día y el turno deseado.";return;}
- const hoy=fechaLocalISOGestor();if(fecha<hoy){msg.textContent="Elige una fecha de hoy en adelante.";return;}
- const d=new Date(`${fecha}T12:00:00`);if(d.getDay()===0||d.getDay()===6){msg.textContent="La academia no abre los sábados ni domingos. Elige un día de lunes a viernes.";return;}
- if(!gestorCierresCargados){msg.textContent="No se ha podido comprobar el calendario de festivos. Inténtalo más tarde.";return;}
- if(gestorCierres.has(fecha)){msg.textContent="La academia permanece cerrada ese día. Elige otra fecha.";return;}
- msg.textContent="Enviando solicitud…";const {error}=await supabaseClient.from("solicitudes_clase_extra").insert({alumno_id:gestorAlumnoActual,fecha_solicitada:fecha,turno,estado:"pendiente"});
- if(error){console.error(error);msg.textContent="No se ha podido enviar. Comprueba que has ejecutado el SQL de configuración de clases extra y vuelve a intentarlo.";return;}
- msg.textContent="¡Solicitud enviada! Queda pendiente de revisión por la academia.";e.target.reset();await cargarMisSolicitudesExtra();
-});
-
-let adminDesfaseSemana = 0;
-function adminFechasSemana(desfase=adminDesfaseSemana){
-  const hoy=new Date();hoy.setHours(12,0,0,0);
-  const dia=(hoy.getDay()+6)%7;
-  const lunes=new Date(hoy);lunes.setDate(hoy.getDate()-dia+desfase*7);
-  const viernes=new Date(lunes);viernes.setDate(lunes.getDate()+4);
-  const fmt=d=>d.toLocaleDateString("es-ES",{day:"2-digit",month:"2-digit",year:"numeric"});
-  return {lunes,viernes,etiqueta:`${fmt(lunes)} – ${fmt(viernes)}`};
-}
-function adminActualizarEtiquetaSemana(){
-  const el=document.getElementById("admin-semana-etiqueta");
-  if(el)el.textContent=adminFechasSemana().etiqueta;
-}
-document.getElementById("admin-semana-anterior")?.addEventListener("click",()=>{adminDesfaseSemana--;adminActualizarEtiquetaSemana();adminCargarResumenAforo();});
-document.getElementById("admin-semana-siguiente")?.addEventListener("click",()=>{adminDesfaseSemana++;adminActualizarEtiquetaSemana();adminCargarResumenAforo();});
-
-async function adminCargarResumenAforo(){
-  const zona=document.getElementById("admin-aforo-lista"),msg=document.getElementById("admin-aforo-mensaje");
-  if(!zona)return;
-  adminActualizarEtiquetaSemana();
-  msg.textContent="Calculando la ocupación de cada fecha…";
-  const {lunes,viernes}=adminFechasSemana();
-  const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-  const [{data:grupos,error:e1},{data:horarios,error:e2},{data:relaciones,error:e3},{data:cambios,error:e4},{data:cierres,error:e5}]=await Promise.all([
-    supabaseClient.from("grupos").select("id,nombre,capacidad_maxima,activo").eq("activo",true),
-    supabaseClient.from("horarios_grupos").select("grupo_id,dia_semana,hora_inicio,hora_fin,activo").eq("activo",true),
-    supabaseClient.from("alumnos_academia_grupos").select("grupo_id").eq("activo",true),
-    supabaseClient.from("solicitudes_cambio").select("grupo_origen_id,fecha_clase_original,fecha_solicitada,grupo_destino_id,estado").eq("estado","aceptada"),
-    supabaseClient.from("dias_cierre_academia").select("fecha,descripcion").eq("activo",true).gte("fecha",iso(lunes)).lte("fecha",iso(viernes))
-  ]);
-  if(e1||e2||e3||e4||e5){msg.textContent="No se ha podido calcular la ocupación. Comprueba los permisos de lectura.";console.error(e1||e2||e3||e4||e5);return;}
-  const base=new Map();(relaciones||[]).forEach(r=>base.set(r.grupo_id,(base.get(r.grupo_id)||0)+1));
-  const gm=new Map((grupos||[]).map(g=>[g.id,g]));
-  const dias=[1,2,3,4,5],nombresDias=["Lunes","Martes","Miércoles","Jueves","Viernes"];
-  const porDia=new Map();
-  (horarios||[]).forEach(h=>{
-    const d=Number(h.dia_semana);if(!dias.includes(d)||!gm.has(h.grupo_id))return;
-    if(!porDia.has(d))porDia.set(d,[]);
-    porDia.get(d).push(h);
-  });
-  const festivos=new Map((cierres||[]).map(c=>[c.fecha,c.descripcion||"La academia permanece cerrada"]));
-  const fechas=dias.map((_,i)=>{const d=new Date(lunes);d.setDate(lunes.getDate()+i);return d;});
-  const filas=[...new Set((horarios||[]).filter(h=>dias.includes(Number(h.dia_semana))).map(h=>`${String(h.hora_inicio).slice(0,5)}|${String(h.hora_fin).slice(0,5)}`))].sort((a,b)=>a.localeCompare(b));
-  const fmt=d=>d.toLocaleDateString("es-ES",{day:"2-digit",month:"2-digit"});
-  const ocupacionEnFecha=(grupoId,fecha)=>{
-    let n=base.get(grupoId)||0;
-    (cambios||[]).forEach(c=>{
-      if(c.fecha_clase_original===fecha && c.grupo_origen_id===grupoId)n--;
-      if(c.fecha_solicitada===fecha && c.grupo_destino_id===grupoId)n++;
-    });
-    return Math.max(0,n);
-  };
-  zona.innerHTML=`<table class="tabla-aforo" style="width:100%;min-width:850px;border-collapse:separate;border-spacing:5px;table-layout:fixed;"><thead><tr><th style="width:125px;">Turno</th>${fechas.map((d,i)=>`<th>${nombresDias[i]}<br><small>${fmt(d)}</small></th>`).join("")}</tr></thead><tbody>${filas.map(key=>{const [ini,fin]=key.split("|");return `<tr><th class="aforo-turno">${escaparGestor(ini)}–${escaparGestor(fin)}</th>${fechas.map((fecha,i)=>{const fechaISO=iso(fecha);if(festivos.has(fechaISO))return `<td style="padding:7px;background:#f2f3f5;border-radius:8px;color:#7a3440;text-align:center;"><strong>CERRADO</strong><small style="display:block;">${escaparGestor(festivos.get(fechaISO))}</small></td>`;const lista=(porDia.get(i+1)||[]).filter(h=>`${String(h.hora_inicio).slice(0,5)}|${String(h.hora_fin).slice(0,5)}`===key);return `<td>${lista.length?lista.map(h=>{const g=gm.get(h.grupo_id),n=ocupacionEnFecha(g.id,fechaISO),cap=Number(g.capacidad_maxima)||12,clase=n>=cap?"aforo-completo":n>=cap-2?"aforo-casi-completo":"";return `<div class="aforo-grupo ${clase}" style="margin:3px 0;"><strong>${escaparGestor(g.nombre||"Grupo")}</strong><span class="aforo-cifra">${n}/${cap}</span><small>${n>=cap?"Completo":n>=cap-2?"Próximo a completarse":"Plazas disponibles"}</small></div>`;}).join(""):'<span class="aforo-vacio">—</span>'}</td>`;}).join("")}</tr>`;}).join("")}</tbody></table>`;
-  msg.textContent=`${grupos?.length||0} grupos activos. Ocupación por fecha calculada con asignaciones activas, cambios aceptados y festivos. Las solicitudes pendientes no modifican el aforo.`;
-}
-document.getElementById("admin-actualizar-aforo")?.addEventListener("click",adminCargarResumenAforo);
-
-async function adminCargarSolicitudes(){
-  const zona=document.getElementById("admin-rec-lista"),msg=document.getElementById("admin-rec-mensaje"); if(!zona)return;
-  msg.textContent="Cargando solicitudes…";
-  const {data,error}=await supabaseClient.from("solicitudes_cambio").select("id,alumno_id,grupo_origen_id,fecha_clase_original,hora_clase_original,fecha_hora_recepcion,fecha_solicitada,hora_solicitada,grupo_destino_id,estado,mensaje_respuesta").order("created_at",{ascending:false});
-  if(error){msg.textContent="No se han podido cargar las solicitudes. Revisa las políticas de administración.";console.error(error);return;}
-  const pendientes=(data||[]).filter(x=>x.estado==="pendiente");
-  const ids=[...new Set(pendientes.map(x=>x.alumno_id))];
-  const {data:alumnos}=await supabaseClient.from("alumnos").select("id,nombre").in("id",ids.length?ids:[-1]);
-  const nombres=new Map((alumnos||[]).map(a=>[a.id,a.nombre]));
-  zona.innerHTML=pendientes.length?pendientes.map(x=>{
-    const original=new Date(`${x.fecha_clase_original}T12:00:00`),min=new Date(original);min.setDate(min.getDate()+1);const max=new Date(original);max.setDate(max.getDate()+14);
-    const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-    const estadoLabel=({pendiente:"Pendiente",aceptada:"Aceptada",alternativa_propuesta:"Alternativa propuesta",no_posible:"Denegada",fuera_de_plazo:"Fuera de plazo"})[x.estado]||x.estado;
-    const pendiente=x.estado==="pendiente";
-    return `<article style="padding:16px;margin:12px 0;border:1px solid #d9e2ed;border-radius:12px;background:#fff;box-shadow:0 2px 7px rgba(20,40,70,.05);">
-      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;"><strong style="font-size:16px;">${escaparGestor(nombres.get(x.alumno_id)||`Alumno ${x.alumno_id}`)}</strong><span style="padding:5px 10px;border-radius:20px;background:${pendiente?"#fff3d6":x.estado==="aceptada"?"#eaf7ed":x.estado==="no_posible"?"#ffeded":"#edf4ff"};font-weight:700;">${escaparGestor(estadoLabel)}</span></div>
-      <p style="margin:12px 0 4px;"><strong>Clase que quiere cambiar:</strong> ${escaparGestor(x.fecha_clase_original)} · ${String(x.hora_clase_original||"").slice(0,5)}</p>
-      <p style="margin:4px 0 12px;"><strong>Fecha y turno solicitados:</strong> ${escaparGestor(x.fecha_solicitada)} · ${String(x.hora_solicitada||"").slice(0,5)} · Grupo ${escaparGestor(x.grupo_destino_id)}</p>
-      ${x.mensaje_respuesta?`<div style="padding:9px 11px;background:#f5f7fa;border-radius:8px;margin-bottom:12px;"><strong>Respuesta registrada:</strong> ${escaparGestor(x.mensaje_respuesta)}</div>`:""}
-      ${pendiente?`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;"><button type="button" data-rec-simular="${x.id}" style="background:#6b4db3;color:white;border:0;border-radius:8px;padding:10px 15px;font-weight:700;cursor:pointer;">Vista previa del planning</button><button type="button" data-rec-accion="aceptada" data-rec-id="${x.id}" style="background:#187343;color:white;border:0;border-radius:8px;padding:10px 15px;font-weight:700;cursor:pointer;">Aceptar solicitud</button><button type="button" data-rec-toggle="alternativas" data-rec-id="${x.id}" style="background:#1769d2;color:white;border:0;border-radius:8px;padding:10px 15px;font-weight:700;cursor:pointer;">Sugerir alternativas</button><button type="button" data-rec-accion="no_posible" data-rec-id="${x.id}" style="background:#a52b2b;color:white;border:0;border-radius:8px;padding:10px 15px;font-weight:700;cursor:pointer;">Denegar</button></div>
-      <div id="admin-rec-simulacion-${x.id}" hidden style="padding:13px;margin:10px 0 12px;border:1px solid #cfc4eb;border-radius:10px;background:#faf8ff;"></div>
-      <div id="admin-rec-alts-${x.id}" hidden style="padding:13px;border:1px solid #c9d9ed;border-radius:10px;background:#f7faff;">
-        <strong>Proponer un único turno alternativo</strong>
-        <p style="margin:5px 0 10px;font-size:13px;color:#42546a;">Elige una fecha posterior a la clase original (máximo 14 días después) y carga los turnos que tengan plazas. Solo puedes ofrecer una alternativa.</p>
-        <label style="display:block;font-weight:600;margin-bottom:5px;" for="admin-rec-fecha-${x.id}">Fecha alternativa</label>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;"><input type="date" id="admin-rec-fecha-${x.id}" min="${iso(min)}" max="${iso(max)}" value="${escaparGestor(x.fecha_solicitada)}" style="padding:9px;border:1px solid #b9c9dc;border-radius:7px;"><button type="button" data-rec-cargar-alts="${x.id}" style="background:#17365d;color:#fff;border:0;border-radius:7px;padding:10px 13px;cursor:pointer;">Consultar turnos disponibles</button></div>
-        <div id="admin-rec-opciones-${x.id}" style="margin-top:10px;"></div>
-        <label style="display:block;font-weight:600;margin:12px 0 5px;" for="admin-rec-nota-${x.id}">Mensaje para el alumno (opcional)</label><textarea id="admin-rec-nota-${x.id}" rows="2" placeholder="Puedes añadir una explicación breve…" style="width:100%;box-sizing:border-box;padding:9px;border:1px solid #b9c9dc;border-radius:7px;"></textarea>
-        <button type="button" data-rec-guardar-alts="${x.id}" style="margin-top:10px;background:#1769d2;color:white;border:0;border-radius:8px;padding:10px 15px;font-weight:700;cursor:pointer;">Enviar alternativas al alumno</button>
-      </div>`:`<p style="margin:8px 0 0;color:#586779;">Esta solicitud ya tiene una resolución.</p>`}
-    </article>`;
-  }).join(""):"No hay solicitudes pendientes de contestar.";
-  msg.textContent=`Solicitudes pendientes: ${pendientes.length}. Las solicitudes contestadas se consultan en el historial de cada alumno.`;
-}
-
-async function adminCargarSolicitudesExtra(){
- const zona=document.getElementById("admin-extra-lista"),msg=document.getElementById("admin-extra-mensaje");if(!zona)return;msg.textContent="Cargando solicitudes…";
- const {data,error}=await supabaseClient.from("solicitudes_clase_extra").select("id,alumno_id,fecha_solicitada,turno,estado,mensaje_respuesta,created_at").eq("estado","pendiente").order("created_at",{ascending:true});
- if(error){msg.textContent="No se han podido cargar. Ejecuta el SQL de configuración y comprueba las políticas de administración.";console.error(error);return;}
- const ids=[...new Set((data||[]).map(x=>x.alumno_id))];const {data:alumnos,error:ea}=await supabaseClient.from("alumnos").select("id,nombre,apellidos").in("id",ids.length?ids:["00000000-0000-0000-0000-000000000000"]);if(ea)console.error(ea);const nombres=new Map((alumnos||[]).map(a=>[a.id,[a.nombre,a.apellidos].filter(Boolean).join(" ")]));
- zona.innerHTML=(data||[]).length?(data||[]).map(x=>`<article style="padding:15px;margin:10px 0;border:1px solid #d9e2ed;border-radius:10px;background:#fff;"><strong>${escaparGestor(nombres.get(x.alumno_id)||"Alumno")}</strong><p style="margin:8px 0 4px;"><strong>Día solicitado:</strong> ${escaparGestor(x.fecha_solicitada)}</p><p style="margin:4px 0 12px;"><strong>Turno:</strong> ${escaparGestor(x.turno)}</p><div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" data-extra-accion="aceptada" data-extra-id="${x.id}" style="padding:9px 14px;border:0;border-radius:8px;background:#187343;color:white;font-weight:700;cursor:pointer;">Aceptar</button><button type="button" data-extra-accion="denegada" data-extra-id="${x.id}" style="padding:9px 14px;border:0;border-radius:8px;background:#a52b2b;color:white;font-weight:700;cursor:pointer;">Denegar</button></div></article>`).join(""):"No hay solicitudes de clases extra pendientes.";msg.textContent=`Solicitudes pendientes: ${(data||[]).length}.`;
-}
-document.getElementById("admin-extra-recargar")?.addEventListener("click",adminCargarSolicitudesExtra);
-document.getElementById("admin-extra-lista")?.addEventListener("click",async e=>{const b=e.target.closest("button[data-extra-accion]");if(!b)return;const id=Number(b.dataset.extraId),estado=b.dataset.extraAccion;let respuesta=estado==="aceptada"?"Tu solicitud de clase extra ha sido aceptada. La academia confirmará contigo los detalles.":prompt("Indica el motivo de la denegación (opcional):","");if(estado==="denegada"&&respuesta===null)return;const {error}=await supabaseClient.from("solicitudes_clase_extra").update({estado,mensaje_respuesta:respuesta||null,fecha_resolucion:new Date().toISOString()}).eq("id",id);if(error){alert("No se ha podido guardar la respuesta. Comprueba los permisos de administración.");console.error(error);return;}await adminCargarSolicitudesExtra();});
-
-document.getElementById("admin-recargar-solicitudes")?.addEventListener("click",async()=>{await adminCargarResumenAforo();await adminCargarSolicitudes();await adminCargarSolicitudesExtra();});
-document.getElementById("admin-rec-lista")?.addEventListener("click",async e=>{
-  const simular=e.target.closest("button[data-rec-simular]");
-  if(simular){
-    const id=simular.dataset.recSimular, panel=document.getElementById(`admin-rec-simulacion-${id}`);
-    if(!panel)return;
-    if(!panel.hidden){panel.hidden=true;return;}
-    panel.hidden=false;panel.innerHTML="<p>Preparando simulación de ocupación…</p>";
-    const {data:grupos,error:e1}=await supabaseClient.from("grupos").select("id,nombre,capacidad_maxima,activo").eq("activo",true);
-    const {data:horarios,error:e2}=await supabaseClient.from("horarios_grupos").select("grupo_id,dia_semana,hora_inicio,hora_fin,activo").eq("activo",true);
-    const {data:asignaciones,error:e3}=await supabaseClient.from("alumnos_academia_grupos").select("grupo_id").eq("activo",true);
-    if(e1||e2||e3){panel.innerHTML="<p>No se ha podido generar la simulación. Comprueba los permisos de lectura.</p>";console.error(e1||e2||e3);return;}
-    const solicitud=(await supabaseClient.from("solicitudes_cambio").select("grupo_origen_id,grupo_destino_id,fecha_clase_original,fecha_solicitada").eq("id",id).maybeSingle()).data;
-    if(!solicitud){panel.innerHTML="<p>No se han podido recuperar los datos de esta solicitud.</p>";return;}
-    const counts=new Map();(asignaciones||[]).forEach(a=>counts.set(a.grupo_id,(counts.get(a.grupo_id)||0)+1));
-    const gm=new Map((grupos||[]).map(g=>[g.id,g]));
-    const origen=solicitud.grupo_origen_id,destino=solicitud.grupo_destino_id;
-    const origenGrupo=gm.get(origen),destinoGrupo=gm.get(destino);
-    if(origenGrupo)counts.set(origen,Math.max(0,(counts.get(origen)||0)-1));
-    if(destinoGrupo)counts.set(destino,(counts.get(destino)||0)+1);
-    const f=new Date(`${solicitud.fecha_solicitada}T12:00:00`),offset=(f.getDay()+6)%7;
-    const semanaLunes=new Date(f);semanaLunes.setDate(f.getDate()-offset);
-    const fmt=d=>d.toLocaleDateString("es-ES",{day:"2-digit",month:"2-digit",year:"numeric"});
-    const fin=new Date(semanaLunes);fin.setDate(semanaLunes.getDate()+4);
-    const dias=[1,2,3,4,5],nombresDias=["Lunes","Martes","Miércoles","Jueves","Viernes"],turnos=new Map();
-    (horarios||[]).forEach(h=>{
-      if(!dias.includes(Number(h.dia_semana)))return;
-      const ini=String(h.hora_inicio||"").slice(0,5),finHora=String(h.hora_fin||"").slice(0,5),key=`${ini}|${finHora}`;
-      if(!turnos.has(key))turnos.set(key,{ini,fin:finHora,porDia:new Map()});
-      const g=gm.get(h.grupo_id);if(!g)return;
-      if(!turnos.get(key).porDia.has(Number(h.dia_semana)))turnos.get(key).porDia.set(Number(h.dia_semana),[]);
-      turnos.get(key).porDia.get(Number(h.dia_semana)).push(g);
-    });
-    const filas=[...turnos.values()].sort((a,b)=>a.ini.localeCompare(b.ini)).map(t=>`<tr><th style="padding:7px;text-align:left;">${t.ini}–${t.fin}</th>${dias.map(d=>`<td style="padding:5px;vertical-align:top;">${(t.porDia.get(d)||[]).map(g=>{const n=counts.get(g.id)||0,cap=Number(g.capacidad_maxima)||12;return `<div style="padding:6px;margin:2px 0;border-radius:6px;background:${n>=cap?"#ffe8e8":n>=cap-2?"#fff4d8":"#eaf7ed"};"><small>${escaparGestor(g.nombre||"Grupo")}</small><br><strong>${n}/${cap}</strong></div>`;}).join("")||"—"}</td>`).join("")}</tr>`).join("");
-    panel.innerHTML=`<strong>Simulación de aceptación</strong><p style="margin:5px 0 10px;">Semana del ${fmt(semanaLunes)} al ${fmt(fin)}. Se descuenta una plaza del grupo de origen y se suma una al grupo de destino. No se guarda ningún cambio.</p><div style="overflow-x:auto;"><table style="width:100%;min-width:650px;border-collapse:collapse;"><thead><tr><th>Turno</th>${nombresDias.map(d=>`<th>${d}</th>`).join("")}</tr></thead><tbody>${filas}</tbody></table></div><p style="font-size:12px;color:#586779;margin-bottom:0;">La vista usa la ocupación actual de las asignaciones activas como referencia; no representa reservas puntuales futuras.</p>`;
-    return;
-  }
-  const toggle=e.target.closest("button[data-rec-toggle]");
-  if(toggle){const panel=document.getElementById(`admin-rec-alts-${toggle.dataset.recId}`);if(panel)panel.hidden=!panel.hidden;return;}
-  const cargar=e.target.closest("button[data-rec-cargar-alts]");
-  if(cargar){
-    const id=cargar.dataset.recCargarAlts,fecha=document.getElementById(`admin-rec-fecha-${id}`)?.value,zona=document.getElementById(`admin-rec-opciones-${id}`);if(!fecha||!zona)return;
-    const fechaOriginal=cargar.closest("article")?.querySelector("p")?.textContent;
-    const f=new Date(`${fecha}T12:00:00`),dia=f.getDay();
-    if(dia===0||dia===6){zona.innerHTML='<p style="color:#a12626;">La academia no abre los sábados ni domingos. Elige una fecha de lunes a viernes.</p>';return;}
-    const {data:cierres,error:errC}=await supabaseClient.from("dias_cierre_academia").select("fecha").eq("fecha",fecha).limit(1);
-    if(errC){zona.textContent="No se ha podido comprobar si la fecha es festiva. Inténtalo de nuevo.";return;}
-    if(cierres?.length){zona.innerHTML='<p style="color:#a12626;">La academia permanece cerrada ese día. Elige otra fecha.</p>';return;}
-    const diaSemana=dia===0?7:dia;
-    const [{data:horarios,error:e1},{data:grupos,error:e2},{data:asignaciones,error:e3}]=await Promise.all([
-      supabaseClient.from("horarios_grupos").select("grupo_id,dia_semana,hora_inicio,hora_fin,activo").eq("activo",true).eq("dia_semana",diaSemana),
-      supabaseClient.from("grupos").select("id,nombre,capacidad_maxima,activo").eq("activo",true),
-      supabaseClient.from("alumnos_academia_grupos").select("grupo_id").eq("activo",true)
-    ]);
-    if(e1||e2||e3){zona.textContent="No se ha podido consultar la disponibilidad de los turnos.";console.error(e1||e2||e3);return;}
-    const counts=new Map();(asignaciones||[]).forEach(a=>counts.set(a.grupo_id,(counts.get(a.grupo_id)||0)+1));
-    const gm=new Map((grupos||[]).map(g=>[g.id,g]));
-    const disponibles=(horarios||[]).filter(h=>{const g=gm.get(h.grupo_id);return g&&(counts.get(g.id)||0)<(Number(g.capacidad_maxima)||12);});
-    if(!disponibles.length){zona.innerHTML='<p>No hay turnos con plazas disponibles para esa fecha.</p>';return;}
-    zona.innerHTML=`<p style="font-weight:700;margin:8px 0;">Selecciona un único turno alternativo:</p>${disponibles.map(h=>{const g=gm.get(h.grupo_id),n=counts.get(g.id)||0,cap=Number(g.capacidad_maxima)||12;return `<label style="display:flex;gap:8px;align-items:center;padding:8px;margin:5px 0;background:#fff;border:1px solid #dce5ef;border-radius:7px;"><input type="radio" name="rec-alt-${id}" data-rec-alt-opcion="${id}" data-grupo="${g.id}" data-inicio="${String(h.hora_inicio).slice(0,5)}" data-fin="${String(h.hora_fin).slice(0,5)}"><span><strong>${escaparGestor(g.nombre||`Grupo ${g.id}`)}</strong> · ${String(h.hora_inicio).slice(0,5)}–${String(h.hora_fin).slice(0,5)} · ${n}/${cap} plazas ocupadas</span></label>`;}).join("")}`;
-    return;
-  }
-  const guardar=e.target.closest("button[data-rec-guardar-alts]");
-  if(guardar){
-    const id=guardar.dataset.recGuardarAlts,fecha=document.getElementById(`admin-rec-fecha-${id}`)?.value;
-    const opcion=document.querySelector(`input[data-rec-alt-opcion="${id}"]:checked`);
-    if(!fecha||!opcion){alert("Selecciona una fecha y un único turno alternativo.");return;}
-    const label=opcion.closest("label")?.innerText||`Grupo ${opcion.dataset.grupo}`;
-    const nota=document.getElementById(`admin-rec-nota-${id}`)?.value.trim();
-    const hora=opcion.dataset.inicio;
-    const respuesta=`Te proponemos esta alternativa para el ${fecha}:\n• ${label.trim()}${nota?`\n\n${nota}`:""}`;
-    const {error}=await supabaseClient.from("solicitudes_cambio").update({estado:"alternativa_propuesta",fecha_alternativa:fecha,hora_alternativa:hora,mensaje_respuesta:respuesta,fecha_resolucion:new Date().toISOString()}).eq("id",id);
-    if(error){alert("No se pudieron guardar las alternativas. Revisa los permisos de administración.");console.error(error);return;}
-    await adminCargarSolicitudes();return;
-  }
-  const b=e.target.closest("button[data-rec-accion]");if(!b)return;
-  const estado=b.dataset.recAccion,id=Number(b.dataset.recId);let respuesta=null;
-  if(estado==="no_posible"){
-    const motivo=prompt("Motivo de la denegación:\n1. Turno completo\n2. Incumplimiento de la normativa\n3. Otro motivo", "1");if(motivo===null)return;
-    const m=motivo.trim()==="1"?"Turno completo":motivo.trim()==="2"?"Incumplimiento de una de las normas de la normativa de cambio de clases":motivo.trim()==="3"?prompt("Escribe el motivo:"):motivo;
-    if(!m)return;respuesta=m;
-  }
-  if(estado==="aceptada"){
-    // Revalidar la capacidad en el día solicitado antes de confirmar.
-    const {data:sol,error:es}=await supabaseClient.from("solicitudes_cambio").select("grupo_destino_id,fecha_solicitada,grupo_origen_id,fecha_clase_original").eq("id",id).maybeSingle();
-    if(es||!sol){alert("No se pudo comprobar la solicitud. Sigue pendiente.");console.error(es);return;}
-    const [{data:g,error:eg},{data:as,error:ea},{data:aceptadas,error:ec},{data:cierre,error:eh}]=await Promise.all([
-      supabaseClient.from("grupos").select("id,nombre,capacidad_maxima").eq("id",sol.grupo_destino_id).maybeSingle(),
-      supabaseClient.from("alumnos_academia_grupos").select("id").eq("grupo_id",sol.grupo_destino_id).eq("activo",true),
-      supabaseClient.from("solicitudes_cambio").select("id,grupo_origen_id,grupo_destino_id,fecha_clase_original,fecha_solicitada").eq("estado","aceptada").neq("id",id),
-      supabaseClient.from("dias_cierre_academia").select("fecha").eq("fecha",sol.fecha_solicitada).eq("activo",true).limit(1)
-    ]);
-    if(eg||ea||ec||eh){alert("No se pudo verificar el aforo o el calendario. La solicitud sigue pendiente.");console.error(eg||ea||ec||eh);return;}
-    if(cierre?.length){alert("No se puede aceptar: la academia permanece cerrada en la fecha solicitada.");return;}
-    let ocupacion=(as||[]).length;
-    (aceptadas||[]).forEach(c=>{if(c.fecha_clase_original===sol.fecha_solicitada&&String(c.grupo_origen_id)===String(sol.grupo_destino_id))ocupacion--;if(c.fecha_solicitada===sol.fecha_solicitada&&String(c.grupo_destino_id)===String(sol.grupo_destino_id))ocupacion++;});
-    const capacidad=Number(g?.capacidad_maxima)||12;
-    if(ocupacion>=capacidad){alert(`El turno está completo (${ocupacion}/${capacidad}). La solicitud permanecerá pendiente para que puedas proponer una alternativa o denegarla.`);return;}
-    respuesta="Solicitud aceptada. La recuperación queda confirmada.";
-  }
-  const {error}=await supabaseClient.from("solicitudes_cambio").update({estado,mensaje_respuesta:respuesta,fecha_resolucion:new Date().toISOString()}).eq("id",id);
-  if(error){alert("No se pudo actualizar la solicitud. Revisa la consola.");console.error(error);return;}
-  await adminCargarSolicitudes();
-});
-
-// Gestión visual de alumnos: trabaja con cuentas ya aprobadas en public.alumnos.
-async function adminCargarGestionAlumnos(){
-  const zona=document.getElementById('admin-alumnos-lista'),msg=document.getElementById('admin-alumnos-mensaje');if(!zona)return;
-  msg.textContent='Cargando alumnos…';
-  const [{data:aa,error:e1},{data:al,error:e2},{data:grupos,error:e3}]=await Promise.all([
-    supabaseClient.from('alumnos_academia').select('id,nombre_completo,alumno_web_id,activo,created_at'),
-    supabaseClient.from('alumnos').select('id,nombre,apellidos,email,telefono,curso,user_id,aprobado'),
-    supabaseClient.from('grupos').select('id,nombre,capacidad_maxima,activo').eq('activo',true)
-  ]);
-  if(e1||e2||e3){msg.textContent='No se pudo cargar la gestión. Comprueba los permisos RLS de lectura.';console.error(e1||e2||e3);return;}
-  window.__adminAlumnosCache={aa:aa||[],al:al||[],grupos:grupos||[]};
-  const linked=new Set((aa||[]).map(x=>String(x.alumno_web_id)));
-  const disponibles=(al||[]).filter(a=>a.aprobado===true&&!linked.has(String(a.id)));
-  const sel=document.getElementById('admin-alumno-nuevo');if(sel){sel.innerHTML='<option value="">Selecciona un alumno aprobado</option>'+disponibles.map(a=>`<option value="${a.id}">${escaparGestor(`${a.nombre||''} ${a.apellidos||''}`.trim())} · ${escaparGestor(a.email||'')}</option>`).join('');}
-  const sg=document.getElementById('admin-alumno-grupo-nuevo');if(sg){sg.innerHTML='<option value="">Sin asignar horario por ahora</option>'+(grupos||[]).map(g=>`<option value="${g.id}">${escaparGestor(g.nombre)} · capacidad ${Number(g.capacidad_maxima)||12}</option>`).join('');}
-  const q=(document.getElementById('admin-alumnos-buscar')?.value||'').trim().toLocaleLowerCase('es');
-  const rows=(aa||[]).map(x=>{const a=(al||[]).find(y=>String(y.id)===String(x.alumno_web_id));return {x,a};}).filter(({x,a})=>{const t=[x.nombre_completo,a?.nombre,a?.apellidos,a?.email,a?.curso].join(' ').toLocaleLowerCase('es');return !q||t.includes(q);}).sort((u,v)=>(u.x.nombre_completo||'').localeCompare(v.x.nombre_completo||'','es'));
-  if(!rows.length){zona.innerHTML='<p>No hay alumnos que coincidan con la búsqueda.</p>';}
-  else zona.innerHTML=rows.map(({x,a})=>`<article style="padding:12px;margin:8px 0;border:1px solid #dce9df;border-radius:9px;background:#fff;min-width:560px;"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;"><strong>${escaparGestor(x.nombre_completo||`${a?.nombre||''} ${a?.apellidos||''}`)}</strong><span style="font-size:12px;font-weight:700;color:${x.activo?'#16805d':'#a52b2b'};">${x.activo?'ACTIVO':'DE BAJA'}</span></div><div style="font-size:13px;color:#586779;margin:5px 0 10px;">${escaparGestor(a?.email||'Sin correo')} · ${escaparGestor(a?.curso||'Sin curso')} · ${escaparGestor(a?.telefono||'Sin teléfono')}</div><div style="display:flex;gap:7px;flex-wrap:wrap;"><button type="button" data-alumno-editar="${x.id}" style="padding:8px 11px;border:0;border-radius:7px;background:#1769d2;color:white;cursor:pointer;">Editar datos</button><button type="button" data-alumno-grupos="${x.id}" style="padding:8px 11px;border:0;border-radius:7px;background:#596b7d;color:white;cursor:pointer;">Ver/asignar grupos</button><button type="button" data-alumno-historial="${x.id}" style="padding:8px 11px;border:0;border-radius:7px;background:#7352a3;color:white;cursor:pointer;">Historial de solicitudes</button><button type="button" data-alumno-baja="${x.id}" data-activo="${x.activo?'1':'0'}" style="padding:8px 11px;border:0;border-radius:7px;background:${x.activo?'#a52b2b':'#16805d'};color:white;cursor:pointer;">${x.activo?'Dar de baja':'Reactivar'}</button></div><div id="admin-alumno-detalle-${x.id}" style="margin-top:10px;"></div></article>`).join('');
-  msg.textContent=`${rows.length} fichas mostradas · ${disponibles.length} cuentas aprobadas disponibles para incorporar.`;
-}
-document.getElementById('admin-alumnos-recargar')?.addEventListener('click',adminCargarGestionAlumnos);
-document.getElementById('admin-alumnos-buscar')?.addEventListener('input',()=>adminCargarGestionAlumnos());
-document.getElementById('admin-alumno-incorporar')?.addEventListener('click',async()=>{
-  const msg=document.getElementById('admin-alumnos-mensaje'),id=document.getElementById('admin-alumno-nuevo')?.value,grupo=document.getElementById('admin-alumno-grupo-nuevo')?.value;if(!id){msg.textContent='Selecciona un alumno aprobado.';return;}
-  const a=window.__adminAlumnosCache?.al.find(x=>String(x.id)===String(id));if(!a)return;
-  const nombre=`${a.nombre||''} ${a.apellidos||''}`.trim();
-  const {data:link,error}=await supabaseClient.from('alumnos_academia').insert({nombre_completo:nombre,alumno_web_id:a.id,activo:true}).select('id').single();
-  if(error){msg.textContent='No se pudo incorporar. Comprueba permisos RLS y que no exista ya una ficha.';console.error(error);return;}
-  if(grupo){const {error:e}=await supabaseClient.from('alumnos_academia_grupos').insert({alumno_academia_id:link.id,grupo_id:Number(grupo),activo:true,fecha_incorporacion:new Date().toISOString().slice(0,10)});if(e){msg.textContent='La ficha se creó, pero no se pudo asignar el grupo. Puedes asignarlo desde “Ver/asignar grupos”.';console.error(e);await adminCargarGestionAlumnos();return;}}
-  msg.textContent='Alumno incorporado correctamente.';await adminCargarGestionAlumnos();
-});
-document.getElementById('admin-alumnos-lista')?.addEventListener('click',async e=>{
-  const b=e.target.closest('button');if(!b)return;const cache=window.__adminAlumnosCache;if(!cache)return;
-  const id=b.dataset.alumnoEditar||b.dataset.alumnoGrupos||b.dataset.alumnoHistorial||b.dataset.alumnoBaja;if(!id)return;
-  const x=cache.aa.find(z=>String(z.id)===String(id)),a=cache.al.find(z=>String(z.id)===String(x?.alumno_web_id)),panel=document.getElementById(`admin-alumno-detalle-${id}`);if(!x||!panel)return;
-  if(b.dataset.alumnoEditar){if(!a){panel.textContent='No se encuentra la ficha web vinculada.';return;}panel.innerHTML=`<form data-alumno-form="${id}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;"><label>Nombre<input name="nombre" value="${escaparGestor(a.nombre||'')}" required style="display:block;width:100%;padding:8px;box-sizing:border-box;"></label><label>Apellidos<input name="apellidos" value="${escaparGestor(a.apellidos||'')}" required style="display:block;width:100%;padding:8px;box-sizing:border-box;"></label><label>Teléfono<input name="telefono" value="${escaparGestor(a.telefono||'')}" style="display:block;width:100%;padding:8px;box-sizing:border-box;"></label><label>Curso<input name="curso" value="${escaparGestor(a.curso||'')}" required style="display:block;width:100%;padding:8px;box-sizing:border-box;"></label><button type="submit" style="background:#16805d;color:#fff;border:0;border-radius:7px;padding:9px;">Guardar cambios</button></form>`;return;}
-  if(b.dataset.alumnoHistorial){
-    if(!x.alumno_web_id){panel.textContent='Esta ficha no tiene una cuenta web vinculada.';return;}
-    panel.innerHTML='<strong>Historial de solicitudes de cambio</strong><p>Cargando historial…</p>';
-    const {data:solicitudes,error}=await supabaseClient.from('solicitudes_cambio').select('id,fecha_clase_original,hora_clase_original,fecha_solicitada,hora_solicitada,estado,mensaje_respuesta,fecha_alternativa,hora_alternativa,created_at,fecha_resolucion').eq('alumno_id',x.alumno_web_id).order('created_at',{ascending:false});
-    if(error){panel.innerHTML='<strong>Historial de solicitudes</strong><p>No se pudo cargar el historial. Comprueba los permisos RLS.</p>';console.error(error);return;}
-    const estadoTexto={pendiente:'Pendiente',aceptada:'Aceptada',alternativa_propuesta:'Alternativa propuesta',no_posible:'Denegada',fuera_de_plazo:'Fuera de plazo'};
-    if((solicitudes||[]).length){ panel.innerHTML='<strong>Historial de solicitudes de cambio</strong>'+solicitudes.map(z=>`<div style="padding:10px;margin:9px 0;border:1px solid #dce4ed;border-radius:8px;background:#fbfcfe;"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;"><strong>${escaparGestor(estadoTexto[z.estado]||z.estado||'Sin estado')}</strong><small>${z.created_at?new Date(z.created_at).toLocaleString('es-ES'):''}</small></div><p style="margin:7px 0 3px;"><strong>Clase original:</strong> ${escaparGestor(z.fecha_clase_original)} · ${String(z.hora_clase_original||'').slice(0,5)}</p><p style="margin:3px 0;"><strong>Solicitó:</strong> ${escaparGestor(z.fecha_solicitada)} · ${String(z.hora_solicitada||'').slice(0,5)}</p>${z.fecha_alternativa?`<p style="margin:3px 0;"><strong>Alternativa:</strong> ${escaparGestor(z.fecha_alternativa)} · ${String(z.hora_alternativa||'').slice(0,5)}</p>`:''}${z.mensaje_respuesta?`<p style="margin:7px 0 0;"><strong>Respuesta:</strong> ${escaparGestor(z.mensaje_respuesta)}</p>`:''}</div>`).join(''); } else { panel.innerHTML='<strong>Historial de solicitudes de cambio</strong><p>Este alumno todavía no ha enviado solicitudes.</p>'; }
-    return;
-  }
-  if(b.dataset.alumnoGrupos){const {data:rels,error}=await supabaseClient.from('alumnos_academia_grupos').select('id,grupo_id,activo,fecha_incorporacion').eq('alumno_academia_id',id);if(error){panel.textContent='No se pudieron consultar los grupos.';console.error(error);return;}panel.innerHTML=`<strong>Grupos asignados</strong>${(rels||[]).map(r=>{const g=cache.grupos.find(z=>String(z.id)===String(r.grupo_id));return `<div style="padding:6px 0;">${escaparGestor(g?.nombre||`Grupo ${r.grupo_id}`)} · ${r.activo?'Activo':'Inactivo'}</div>`;}).join('')||'<p>Sin grupos asignados.</p>'}<div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px;"><select id="admin-asignar-grupo-${id}" style="padding:8px;">${cache.grupos.map(g=>`<option value="${g.id}">${escaparGestor(g.nombre)}</option>`).join('')}</select><button type="button" data-alumno-anadir-grupo="${id}" style="background:#16805d;color:white;border:0;border-radius:7px;padding:8px;">Asignar grupo</button></div>`;return;}
-  if(b.dataset.alumnoBaja){const activo=b.dataset.activo==='1';if(!confirm(activo?'¿Dar de baja a este alumno? Se desactivarán sus asignaciones, pero no se borrará su historial.':'¿Reactivar la ficha de este alumno?'))return;const {error}=await supabaseClient.from('alumnos_academia').update({activo:!activo}).eq('id',id);if(error){alert('No se pudo actualizar la ficha.');console.error(error);return;}if(activo){const {error:e2}=await supabaseClient.from('alumnos_academia_grupos').update({activo:false}).eq('alumno_academia_id',id);if(e2)console.error(e2);}await adminCargarGestionAlumnos();return;}
-});
-document.getElementById('admin-alumnos-lista')?.addEventListener('submit',async e=>{const f=e.target.closest('form[data-alumno-form]');if(!f)return;e.preventDefault();const id=f.dataset.alumnoForm,x=window.__adminAlumnosCache.aa.find(z=>String(z.id)===String(id));const fd=new FormData(f),payload={nombre:fd.get('nombre').trim(),apellidos:fd.get('apellidos').trim(),telefono:fd.get('telefono').trim(),curso:fd.get('curso').trim()};const {error}=await supabaseClient.from('alumnos').update(payload).eq('id',x.alumno_web_id);if(error){alert('No se pudieron guardar los datos.');console.error(error);return;}await adminCargarGestionAlumnos();});
-document.getElementById('admin-alumnos-lista')?.addEventListener('click',async e=>{const b=e.target.closest('button[data-alumno-anadir-grupo]');if(!b)return;const id=b.dataset.alumnoAnadirGrupo,sel=document.getElementById(`admin-asignar-grupo-${id}`);if(!sel?.value)return;const {error}=await supabaseClient.from('alumnos_academia_grupos').insert({alumno_academia_id:Number(id),grupo_id:Number(sel.value),activo:true,fecha_incorporacion:new Date().toISOString().slice(0,10)});if(error){alert('No se pudo asignar el grupo.');console.error(error);return;}await adminCargarGestionAlumnos();});
-
 async function cargarMateriales(cursoAlumno) {
   const tipos = ["apuntes", "ejercicios"];
   const asignaturas = ["matematicas", "fisica-quimica", "fisica", "quimica", "tecnologia", "lengua", "dibujo", "economia"];
@@ -3435,29 +2581,7 @@ async function cargarMateriales(cursoAlumno) {
   }));
 }
 
-// Navegación del administrador: las solicitudes se abren en una pantalla independiente.
-function adminMostrarPantallaSolicitudes(mostrar){
-  const menu=document.getElementById("admin-menu-solicitudes");
-  const pantalla=document.getElementById("admin-pantalla-solicitudes");
-  if(!menu||!pantalla)return;
-  menu.hidden=mostrar;
-  menu.style.display=mostrar?"none":"block";
-  pantalla.hidden=!mostrar;
-  pantalla.style.display=mostrar?"block":"none";
-  if(mostrar){
-    adminCargarResumenAforo();
-    adminCargarSolicitudes();
-    adminCargarSolicitudesExtra();
-    pantalla.scrollIntoView({behavior:"smooth",block:"start"});
-  }else{
-    document.getElementById("panel-administrador")?.scrollIntoView({behavior:"smooth",block:"start"});
-  }
-}
-document.getElementById("admin-abrir-solicitudes")?.addEventListener("click",()=>adminMostrarPantallaSolicitudes(true));
-document.getElementById("admin-volver-solicitudes")?.addEventListener("click",()=>adminMostrarPantallaSolicitudes(false));
-
 async function adminInicializar() {
-  adminMostrarPantallaSolicitudes(false);
   const cursoSelect = document.getElementById("admin-curso");
   const estado = document.getElementById("admin-mensaje");
   if (!cursoSelect) return;
@@ -3563,8 +2687,6 @@ document.getElementById("admin-volver-panel")?.addEventListener("click", async (
       contenido.hidden = true;
     }
   });
-  const panelGestorAlumno = document.getElementById("gestor-recuperaciones-alumno");
-  if (panelGestorAlumno) { panelGestorAlumno.hidden = true; panelGestorAlumno.style.display = "none"; }
   const etiquetaCurso = document.getElementById("curso-alumno");
   if (etiquetaCurso) etiquetaCurso.textContent = "Administración";
   const saludo = document.getElementById("saludo-nombre");
@@ -4463,19 +3585,6 @@ document.addEventListener("DOMContentLoaded", () => {
   #contenido-alumnos .detalle-archivos .material-asignatura a { align-self: flex-start !important; justify-self: start !important; margin: 0 !important; white-space: normal !important; }
   #contenido-alumnos .asignaturas-acordeon button { text-align: left !important; }
 }
-
-
-/* Encabezado de asignaturas en azul claro, con contraste sobre la fotografía */
-.titulo-materiales h3 {
-  color: #A8D8FF !important;
-  text-shadow: 0 2px 5px rgba(0, 25, 65, 0.95), 0 0 2px rgba(0, 25, 65, 0.95) !important;
-}
-.titulo-materiales p {
-  color: #C5E6FF !important;
-  font-weight: 600 !important;
-  text-shadow: 0 1px 4px rgba(0, 25, 65, 0.98), 0 0 2px rgba(0, 25, 65, 0.95) !important;
-}
-
 </style>
 
 </body>
