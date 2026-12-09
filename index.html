@@ -1893,6 +1893,10 @@ header nav a { margin: 0; }
 @media(max-width:700px) { .tabla-aforo { min-width:800px; } }
 
 </style>
+
+<style id="estilos-gestion-clases">
+@media(max-width:760px){#form-solicitud-recuperacion,#form-solicitud-extra{grid-template-columns:1fr!important;}#form-solicitud-recuperacion button,#form-solicitud-extra button{grid-column:1!important;}#pantalla-gestion-clases{padding:14px!important;}#gestor-recuperaciones-alumno{padding:14px!important;}}
+</style>
 </head>
 <body>
   <header>
@@ -2028,44 +2032,7 @@ header nav a { margin: 0; }
       <button id="cerrar-sesion" type="button">⇥ Cerrar sesión</button>
     </div>
 
-    <section id="gestor-recuperaciones-alumno" hidden style="margin:20px 0;padding:20px;background:#fff;border:1px solid #d8e5f5;border-radius:16px;">
-      <h3 style="margin-top:0;color:#17365d;">Mis clases y recuperaciones</h3>
-      <p>Consulta tus grupos habituales y solicita una recuperación de una clase anulada.</p>
-      <button type="button" id="btn-normas-recuperacion" style="background:#17365d;color:#fff;border:0;border-radius:8px;padding:10px 15px;cursor:pointer;">Normas de cambio de clases</button>
-      <div id="modal-normas-recuperacion" hidden style="margin-top:12px;padding:16px;border:1px solid #c9def8;border-radius:10px;background:#f7fbff;">
-        <button type="button" id="cerrar-normas-recuperacion" style="float:right;">Cerrar ✕</button>
-        <h4>Normas para recuperar clases</h4>
-        <p>Hola a todos 👩🏻‍🏫:</p>
-        <p>Con el fin de organizar bien las clases de aquí a final de curso y que todos nos podamos beneficiar de ello, os recuerdo las normas para poder recuperar las clases previamente anuladas:</p>
-        <ul>
-          <li>Para cambiar o recuperar una clase se ha de avisar por wassap antes de las 10h de la mañana del día que se va a faltar a la clase. Pasada esa hora no se podrán realizar cambios.</li>
-          <li>Las clases anuladas sólo se podrán recuperar durante las 2 semanas siguientes a su anulación y siempre dentro del mes corriente. Por tanto, pasado ese tiempo ya no se podrán aprovechar esas clases.</li>
-          <li>El número máximo de clases a recuperar será de 2 en el mes. Una vez asignado el horario de la clase a recuperar no podrá ser anulada de nuevo.</li>
-          <li>Las fiestas nacionales, autonómicas y locales que coincidan con el horario preestablecido para cada alumno no se recuperan.</li>
-        </ul>
-        <p>Si cumplimos esto, aprovecharemos todos al máximo el tiempo de la academia.😊 💪🏼</p>
-        <p><strong>Nota:</strong> Esta normativa está sujeta a que exista horario disponible para ser utilizado.</p>
-      </div>
-      <div id="gestor-grupos-alumno" style="margin:14px 0;"></div>
-      <h4>Solicitud de cambio de clase</h4>
-      <form id="form-solicitud-recuperacion" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch;">
-        
-        <label style="display:flex;flex-direction:column;justify-content:space-between;gap:9px;padding:13px;border:1px solid #cbd9ea;border-radius:10px;background:#f8fbff;font-weight:600;">CLASE QUE QUIERES CAMBIAR<input id="rec-fecha-original" type="date" required style="box-sizing:border-box;display:block;width:100%;padding:10px;margin-top:5px;border:1px solid #b8c8dc;border-radius:7px;background:#fff;font-weight:400;"></label>
-        <label style="display:flex;flex-direction:column;justify-content:space-between;gap:9px;padding:13px;border:1px solid #cbd9ea;border-radius:10px;background:#f8fbff;font-weight:600;">DÍA AL QUE QUIERES PASAR ESA CLASE<input id="rec-fecha-destino" type="date" required aria-label="Selecciona en el calendario el día al que quieres pasar esa clase" style="box-sizing:border-box;display:block;width:100%;padding:10px;margin-top:5px;border:1px solid #b8c8dc;border-radius:7px;background:#fff;font-weight:400;"></label>
-        <label style="display:flex;flex-direction:column;justify-content:space-between;gap:9px;padding:13px;border:1px solid #cbd9ea;border-radius:10px;background:#f8fbff;font-weight:600;">TURNO DESEADO<select id="rec-turno-destino" required style="box-sizing:border-box;display:block;width:100%;padding:10px;margin-top:5px;border:1px solid #b8c8dc;border-radius:7px;background:#fff;font-weight:400;">
-          <option value="">Selecciona un turno</option>
-          <option value="A">A: de 15:30 a 17:00 h</option>
-          <option value="B">B: de 17:00 a 18:30 h</option>
-          <option value="C">C: de 18:30 a 20:00 h</option>
-          <option value="D">D: de 20:00 a 21:30 h</option>
-        </select></label>
-        <select id="rec-grupo-destino" hidden aria-hidden="true" tabindex="-1"><option value="">Selecciona grupo de recuperación</option></select>
-        <select id="rec-hora-destino" hidden aria-hidden="true" tabindex="-1"><option value="">Selecciona hora</option></select>
-        <button type="submit" style="grid-column:1 / -1;justify-self:center;width:min(100%,290px);background:#1769d2;color:#fff;border:0;border-radius:8px;padding:12px 16px;font-weight:bold;cursor:pointer;">Enviar solicitud</button>
-      </form>
-      <p id="rec-mensaje" role="status" aria-live="polite"></p>
-      <h4>Mis solicitudes</h4><div id="rec-mis-solicitudes"></div>
-    </section>
+
 
     <section id="panel-administrador" hidden style="display:none; margin:20px 0; padding:22px; background:#fff; border:1px solid #d8e5f5; border-radius:16px;">
       <div style="padding:16px;margin-bottom:24px;background:#edf5ff;border:1px solid #c9def8;border-radius:12px;">
@@ -2123,6 +2090,12 @@ header nav a { margin: 0; }
         <button type="button" id="admin-recargar-solicitudes" style="background:#17365d;color:#fff;border:0;border-radius:8px;padding:10px 14px;cursor:pointer;">Actualizar solicitudes</button>
         <p id="admin-rec-mensaje" role="status" aria-live="polite"></p>
         <div id="admin-rec-lista"></div>
+      </div>
+      <div id="admin-gestor-clases-extra" style="padding:16px;margin:0 0 24px;background:#f0f8ff;border:1px solid #c9def8;border-radius:12px;">
+        <h3 style="margin:0 0 8px;color:#174a8b;">Solicitudes de clases extra</h3>
+        <p>Revisa las solicitudes y acepta o deniega cada petición. El alumno verá tu respuesta en su zona privada.</p>
+        <button type="button" id="admin-extra-recargar" style="background:#17365d;color:#fff;border:0;border-radius:8px;padding:10px 14px;cursor:pointer;">Actualizar solicitudes de clases extra</button>
+        <p id="admin-extra-mensaje" role="status" aria-live="polite"></p><div id="admin-extra-lista"></div>
       </div>
       <h3 style="margin-top:0">Administrar orden de materiales</h3>
       <p>Elige el curso y la asignatura. Cambia los números de posición y pulsa Guardar orden.</p>
@@ -2190,6 +2163,71 @@ header nav a { margin: 0; }
         <p class="enlace-ver-todos">▤ <span>Ver todos los ejercicios</span></p>
       </article>
     </div>
+
+    <div id="acceso-gestion-clases" style="margin:28px 0 8px;text-align:center;">
+      <button type="button" id="btn-abrir-gestion-clases" onclick="abrirGestionClases()" style="padding:14px 28px;border:0;border-radius:12px;background:#1769d2;color:#fff;font-size:17px;font-weight:800;letter-spacing:.3px;cursor:pointer;box-shadow:0 4px 12px rgba(23,105,210,.18);">GESTIÓN DE CLASES</button>
+    </div>
+    <section id="pantalla-gestion-clases" hidden style="margin:20px 0;padding:20px;background:#f3f7fc;border:1px solid #d8e5f5;border-radius:16px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+        <div><h3 style="margin:0;color:#17365d;">Gestión de clases</h3><p style="margin:5px 0 0;color:#53647b;">Solicita un cambio de clase o una clase extra.</p></div>
+        <button type="button" onclick="cerrarGestionClases()" style="padding:10px 16px;border:1px solid #1769d2;border-radius:9px;background:#fff;color:#1769d2;font-weight:700;cursor:pointer;">← VOLVER A MIS ASIGNATURAS</button>
+      </div>
+          <section id="gestor-recuperaciones-alumno" hidden style="margin:20px 0;padding:20px;background:#fff;border:1px solid #d8e5f5;border-radius:16px;">
+      <h3 style="margin-top:0;color:#17365d;">Cambios y solicitudes de clases</h3>
+      <p>Consulta tus grupos habituales y solicita una recuperación de una clase anulada.</p>
+      <button type="button" id="btn-normas-recuperacion" style="background:#17365d;color:#fff;border:0;border-radius:8px;padding:10px 15px;cursor:pointer;">Normas de cambio de clases</button>
+      <div id="modal-normas-recuperacion" hidden style="margin-top:12px;padding:16px;border:1px solid #c9def8;border-radius:10px;background:#f7fbff;">
+        <button type="button" id="cerrar-normas-recuperacion" style="float:right;">Cerrar ✕</button>
+        <h4>Normas para recuperar clases</h4>
+        <p>Hola a todos 👩🏻‍🏫:</p>
+        <p>Con el fin de organizar bien las clases de aquí a final de curso y que todos nos podamos beneficiar de ello, os recuerdo las normas para poder recuperar las clases previamente anuladas:</p>
+        <ul>
+          <li>Para cambiar o recuperar una clase se ha de avisar por wassap antes de las 10h de la mañana del día que se va a faltar a la clase. Pasada esa hora no se podrán realizar cambios.</li>
+          <li>Las clases anuladas sólo se podrán recuperar durante las 2 semanas siguientes a su anulación y siempre dentro del mes corriente. Por tanto, pasado ese tiempo ya no se podrán aprovechar esas clases.</li>
+          <li>El número máximo de clases a recuperar será de 2 en el mes. Una vez asignado el horario de la clase a recuperar no podrá ser anulada de nuevo.</li>
+          <li>Las fiestas nacionales, autonómicas y locales que coincidan con el horario preestablecido para cada alumno no se recuperan.</li>
+        </ul>
+        <p>Si cumplimos esto, aprovecharemos todos al máximo el tiempo de la academia.😊 💪🏼</p>
+        <p><strong>Nota:</strong> Esta normativa está sujeta a que exista horario disponible para ser utilizado.</p>
+      </div>
+      <div id="gestor-grupos-alumno" style="margin:14px 0;"></div>
+      <h4>Solicitud de cambio de clase</h4>
+      <form id="form-solicitud-recuperacion" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch;">
+        
+        <label style="display:flex;flex-direction:column;justify-content:space-between;gap:9px;padding:13px;border:1px solid #cbd9ea;border-radius:10px;background:#f8fbff;font-weight:600;">CLASE QUE QUIERES CAMBIAR<input id="rec-fecha-original" type="date" required style="box-sizing:border-box;display:block;width:100%;padding:10px;margin-top:5px;border:1px solid #b8c8dc;border-radius:7px;background:#fff;font-weight:400;"></label>
+        <label style="display:flex;flex-direction:column;justify-content:space-between;gap:9px;padding:13px;border:1px solid #cbd9ea;border-radius:10px;background:#f8fbff;font-weight:600;">DÍA AL QUE QUIERES PASAR ESA CLASE<input id="rec-fecha-destino" type="date" required aria-label="Selecciona en el calendario el día al que quieres pasar esa clase" style="box-sizing:border-box;display:block;width:100%;padding:10px;margin-top:5px;border:1px solid #b8c8dc;border-radius:7px;background:#fff;font-weight:400;"></label>
+        <label style="display:flex;flex-direction:column;justify-content:space-between;gap:9px;padding:13px;border:1px solid #cbd9ea;border-radius:10px;background:#f8fbff;font-weight:600;">TURNO DESEADO<select id="rec-turno-destino" required style="box-sizing:border-box;display:block;width:100%;padding:10px;margin-top:5px;border:1px solid #b8c8dc;border-radius:7px;background:#fff;font-weight:400;">
+          <option value="">Selecciona un turno</option>
+          <option value="A">A: de 15:30 a 17:00 h</option>
+          <option value="B">B: de 17:00 a 18:30 h</option>
+          <option value="C">C: de 18:30 a 20:00 h</option>
+          <option value="D">D: de 20:00 a 21:30 h</option>
+        </select></label>
+        <select id="rec-grupo-destino" hidden aria-hidden="true" tabindex="-1"><option value="">Selecciona grupo de recuperación</option></select>
+        <select id="rec-hora-destino" hidden aria-hidden="true" tabindex="-1"><option value="">Selecciona hora</option></select>
+        <button type="submit" style="grid-column:1 / -1;justify-self:center;width:min(100%,290px);background:#1769d2;color:#fff;border:0;border-radius:8px;padding:12px 16px;font-weight:bold;cursor:pointer;">Enviar solicitud</button>
+      </form>
+      <p id="rec-mensaje" role="status" aria-live="polite"></p>
+      <hr style="margin:26px 0;border:0;border-top:1px solid #e1eaf5;">
+      <h4>Solicitar una clase extra</h4>
+      <p>Indica la asignatura, el día y el turno que prefieres. La solicitud quedará pendiente hasta que la academia la revise.</p>
+      <form id="form-solicitud-extra" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;">
+        <label style="display:flex;flex-direction:column;gap:8px;padding:13px;border:1px solid #cbd9ea;border-radius:10px;background:#f8fbff;font-weight:600;">ASIGNATURA
+          <select id="extra-asignatura" required style="width:100%;padding:10px;border:1px solid #b8c8dc;border-radius:7px;background:#fff;font-weight:400;"><option value="">Selecciona asignatura</option><option>Matemáticas</option><option>Física y Química</option><option>Física</option><option>Química</option><option>Tecnología</option><option>Lengua</option><option>Dibujo</option><option>Economía</option></select>
+        </label>
+        <label style="display:flex;flex-direction:column;gap:8px;padding:13px;border:1px solid #cbd9ea;border-radius:10px;background:#f8fbff;font-weight:600;">DÍA DESEADO
+          <input id="extra-fecha" type="date" required style="width:100%;padding:10px;border:1px solid #b8c8dc;border-radius:7px;background:#fff;font-weight:400;">
+        </label>
+        <label style="display:flex;flex-direction:column;gap:8px;padding:13px;border:1px solid #cbd9ea;border-radius:10px;background:#f8fbff;font-weight:600;">TURNO DESEADO
+          <select id="extra-turno" required style="width:100%;padding:10px;border:1px solid #b8c8dc;border-radius:7px;background:#fff;font-weight:400;"><option value="">Selecciona un turno</option><option value="A">A: de 15:30 a 17:00 h</option><option value="B">B: de 17:00 a 18:30 h</option><option value="C">C: de 18:30 a 20:00 h</option><option value="D">D: de 20:00 a 21:30 h</option></select>
+        </label>
+        <button type="submit" style="grid-column:1 / -1;justify-self:center;width:min(100%,290px);background:#1769d2;color:#fff;border:0;border-radius:8px;padding:12px 16px;font-weight:bold;cursor:pointer;">Enviar solicitud de clase extra</button>
+      </form>
+      <p id="extra-mensaje" role="status" aria-live="polite"></p>
+      <h4>Mis solicitudes de cambio</h4><div id="rec-mis-solicitudes"></div>
+      <h4>Mis solicitudes de clases extra</h4><div id="extra-mis-solicitudes"></div>
+    </section>
+    </section>
 
     <section id="pantalla-asignatura" class="pantalla-asignatura" hidden aria-live="polite">
       <div class="ruta-asignatura">⌂ <span>Mis asignaturas</span> › <span id="ruta-tipo">Apuntes y documentos</span> › <strong id="ruta-nombre">Matemáticas</strong></div>
@@ -2397,6 +2435,7 @@ header nav a { margin: 0; }
       await adminInicializar();
       await adminCargarResumenAforo();
       await adminCargarSolicitudes();
+      await adminCargarSolicitudesExtra();
       return;
     }
 
@@ -2458,6 +2497,7 @@ header nav a { margin: 0; }
       await adminInicializar();
       await adminCargarResumenAforo();
       await adminCargarSolicitudes();
+      await adminCargarSolicitudesExtra();
       return;
     }
 
@@ -2557,6 +2597,17 @@ header nav a { margin: 0; }
 // Gestor de recuperaciones integrado en la zona privada.
 const DIAS_SEMANA_GESTOR = {1:"Lunes",2:"Martes",3:"Miércoles",4:"Jueves",5:"Viernes"};
 const ESTADOS_GESTOR = ["pendiente","fuera_de_plazo","aceptada","alternativa_propuesta","no_posible"];
+
+function abrirGestionClases(){
+  const t=document.querySelector("#contenido-alumnos .titulo-materiales"),c=document.querySelector("#contenido-alumnos .columnas-materiales"),b=document.getElementById("acceso-gestion-clases"),p=document.getElementById("pantalla-asignatura"),g=document.getElementById("pantalla-gestion-clases"),r=document.getElementById("gestor-recuperaciones-alumno");
+  if(t)t.hidden=true;if(c)c.hidden=true;if(b)b.hidden=true;if(p)p.hidden=true;if(g)g.hidden=false;if(r){r.hidden=false;r.style.display="block";}
+  cargarMisSolicitudesGestor();cargarMisSolicitudesExtra();g?.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function cerrarGestionClases(){
+  const t=document.querySelector("#contenido-alumnos .titulo-materiales"),c=document.querySelector("#contenido-alumnos .columnas-materiales"),b=document.getElementById("acceso-gestion-clases"),g=document.getElementById("pantalla-gestion-clases"),r=document.getElementById("gestor-recuperaciones-alumno");
+  if(g)g.hidden=true;if(r){r.hidden=true;r.style.display="none";}if(t)t.hidden=false;if(c)c.hidden=false;if(b)b.hidden=false;document.getElementById("contenido-alumnos")?.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
 function fechaLocalISOGestor(d = new Date()) {
   const y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,"0"), day=String(d.getDate()).padStart(2,"0");
   return `${y}-${m}-${day}`;
@@ -2618,6 +2669,7 @@ async function inicializarGestorRecuperaciones(alumnoId) {
   if(formularioRec){formularioRec.querySelectorAll("input,select,button").forEach(control=>{control.disabled=gestorGruposDisponibles.length===0;});}
   if(msg)msg.textContent=gestorGruposDisponibles.length?"Recuerda: debes avisar antes de las 10:00 del día de tu clase.":"No tienes clases habituales asignadas actualmente.";
   await cargarMisSolicitudesGestor();
+  await cargarMisSolicitudesExtra();
 }
 async function cargarMisSolicitudesGestor(){
   const zona=document.getElementById("rec-mis-solicitudes"); if(!zona||!gestorAlumnoActual)return;
@@ -2782,6 +2834,26 @@ document.getElementById("form-solicitud-recuperacion")?.addEventListener("submit
   msg.textContent=estado==="fuera_de_plazo"?respuesta:"Solicitud enviada. Queda pendiente de revisión por la administradora."+avisoAforo;
   e.target.reset(); await cargarMisSolicitudesGestor();
 });
+
+async function cargarMisSolicitudesExtra(){
+ const zona=document.getElementById("extra-mis-solicitudes");if(!zona||!gestorAlumnoActual)return;
+ const {data,error}=await supabaseClient.from("solicitudes_clase_extra").select("id,asignatura,fecha_solicitada,turno,estado,mensaje_respuesta,created_at").eq("alumno_id",gestorAlumnoActual).order("created_at",{ascending:false});
+ if(error){zona.textContent="No se ha podido cargar el historial de clases extra. Si es la primera vez, la tabla puede estar pendiente de configurar.";console.error(error);return;}
+ zona.innerHTML=(data||[]).length?(data||[]).map(x=>{const estado=x.estado||"pendiente",aceptada=estado==="aceptada",denegada=estado==="denegada";const titulo=aceptada?"Aceptada":denegada?"Denegada":"Pendiente de revisión",color=aceptada?"#176b38":denegada?"#a12626":"#8a6500",fondo=aceptada?"#edf9f0":denegada?"#fff0f0":"#fff8e6",borde=aceptada?"#8bc99b":denegada?"#e2a0a0":"#e8c66a";return `<article style="margin:10px 0;padding:14px;border:1px solid #dce4ed;border-radius:10px;background:#fff;"><p style="margin:0 0 6px;"><strong>${escaparGestor(x.asignatura)}</strong> · ${escaparGestor(x.fecha_solicitada)} · Turno ${escaparGestor(x.turno)}</p><div style="padding:10px;border:1px solid ${borde};border-radius:8px;background:${fondo};"><strong style="color:${color};">${titulo}</strong>${x.mensaje_respuesta?`<p style="margin:5px 0 0;">${escaparGestor(x.mensaje_respuesta)}</p>`:""}</div></article>`;}).join(""):"Todavía no has solicitado ninguna clase extra.";
+}
+document.getElementById("form-solicitud-extra")?.addEventListener("submit",async e=>{
+ e.preventDefault();const msg=document.getElementById("extra-mensaje");if(!gestorAlumnoActual){msg.textContent="No se ha podido identificar tu cuenta. Vuelve a iniciar sesión.";return;}
+ const asignatura=document.getElementById("extra-asignatura").value,fecha=document.getElementById("extra-fecha").value,turno=document.getElementById("extra-turno").value;
+ if(!asignatura||!fecha||!turno){msg.textContent="Completa la asignatura, el día y el turno deseado.";return;}
+ const hoy=fechaLocalISOGestor();if(fecha<hoy){msg.textContent="Elige una fecha de hoy en adelante.";return;}
+ const d=new Date(`${fecha}T12:00:00`);if(d.getDay()===0||d.getDay()===6){msg.textContent="La academia no abre los sábados ni domingos. Elige un día de lunes a viernes.";return;}
+ if(!gestorCierresCargados){msg.textContent="No se ha podido comprobar el calendario de festivos. Inténtalo más tarde.";return;}
+ if(gestorCierres.has(fecha)){msg.textContent="La academia permanece cerrada ese día. Elige otra fecha.";return;}
+ msg.textContent="Enviando solicitud…";const {error}=await supabaseClient.from("solicitudes_clase_extra").insert({alumno_id:gestorAlumnoActual,asignatura,fecha_solicitada:fecha,turno,estado:"pendiente"});
+ if(error){console.error(error);msg.textContent="No se ha podido enviar. Comprueba que has ejecutado el SQL de configuración de clases extra y vuelve a intentarlo.";return;}
+ msg.textContent="¡Solicitud enviada! Queda pendiente de revisión por la academia.";e.target.reset();await cargarMisSolicitudesExtra();
+});
+
 let adminDesfaseSemana = 0;
 function adminFechasSemana(desfase=adminDesfaseSemana){
   const hoy=new Date();hoy.setHours(12,0,0,0);
@@ -2873,7 +2945,18 @@ async function adminCargarSolicitudes(){
   }).join(""):"No hay solicitudes pendientes de contestar.";
   msg.textContent=`Solicitudes pendientes: ${pendientes.length}. Las solicitudes contestadas se consultan en el historial de cada alumno.`;
 }
-document.getElementById("admin-recargar-solicitudes")?.addEventListener("click",async()=>{await adminCargarResumenAforo();await adminCargarSolicitudes();});
+
+async function adminCargarSolicitudesExtra(){
+ const zona=document.getElementById("admin-extra-lista"),msg=document.getElementById("admin-extra-mensaje");if(!zona)return;msg.textContent="Cargando solicitudes…";
+ const {data,error}=await supabaseClient.from("solicitudes_clase_extra").select("id,alumno_id,asignatura,fecha_solicitada,turno,estado,mensaje_respuesta,created_at").eq("estado","pendiente").order("created_at",{ascending:true});
+ if(error){msg.textContent="No se han podido cargar. Ejecuta el SQL de configuración y comprueba las políticas de administración.";console.error(error);return;}
+ const ids=[...new Set((data||[]).map(x=>x.alumno_id))];const {data:alumnos,error:ea}=await supabaseClient.from("alumnos").select("id,nombre,apellidos").in("id",ids.length?ids:["00000000-0000-0000-0000-000000000000"]);if(ea)console.error(ea);const nombres=new Map((alumnos||[]).map(a=>[a.id,[a.nombre,a.apellidos].filter(Boolean).join(" ")]));
+ zona.innerHTML=(data||[]).length?(data||[]).map(x=>`<article style="padding:15px;margin:10px 0;border:1px solid #d9e2ed;border-radius:10px;background:#fff;"><strong>${escaparGestor(nombres.get(x.alumno_id)||"Alumno")}</strong><p style="margin:8px 0 4px;"><strong>Asignatura:</strong> ${escaparGestor(x.asignatura)}</p><p style="margin:4px 0;"><strong>Día solicitado:</strong> ${escaparGestor(x.fecha_solicitada)}</p><p style="margin:4px 0 12px;"><strong>Turno:</strong> ${escaparGestor(x.turno)}</p><div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" data-extra-accion="aceptada" data-extra-id="${x.id}" style="padding:9px 14px;border:0;border-radius:8px;background:#187343;color:white;font-weight:700;cursor:pointer;">Aceptar</button><button type="button" data-extra-accion="denegada" data-extra-id="${x.id}" style="padding:9px 14px;border:0;border-radius:8px;background:#a52b2b;color:white;font-weight:700;cursor:pointer;">Denegar</button></div></article>`).join(""):"No hay solicitudes de clases extra pendientes.";msg.textContent=`Solicitudes pendientes: ${(data||[]).length}.`;
+}
+document.getElementById("admin-extra-recargar")?.addEventListener("click",adminCargarSolicitudesExtra);
+document.getElementById("admin-extra-lista")?.addEventListener("click",async e=>{const b=e.target.closest("button[data-extra-accion]");if(!b)return;const id=Number(b.dataset.extraId),estado=b.dataset.extraAccion;let respuesta=estado==="aceptada"?"Tu solicitud de clase extra ha sido aceptada. La academia confirmará contigo los detalles.":prompt("Indica el motivo de la denegación (opcional):","");if(estado==="denegada"&&respuesta===null)return;const {error}=await supabaseClient.from("solicitudes_clase_extra").update({estado,mensaje_respuesta:respuesta||null,fecha_resolucion:new Date().toISOString()}).eq("id",id);if(error){alert("No se ha podido guardar la respuesta. Comprueba los permisos de administración.");console.error(error);return;}await adminCargarSolicitudesExtra();});
+
+document.getElementById("admin-recargar-solicitudes")?.addEventListener("click",async()=>{await adminCargarResumenAforo();await adminCargarSolicitudes();await adminCargarSolicitudesExtra();});
 document.getElementById("admin-rec-lista")?.addEventListener("click",async e=>{
   const simular=e.target.closest("button[data-rec-simular]");
   if(simular){
